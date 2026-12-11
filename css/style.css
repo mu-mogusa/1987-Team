@@ -42,31 +42,32 @@ a { color: inherit; }
 img { display: block; max-width: 100%; }
 
 .page {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: var(--gap);
   display: flex;
   flex-direction: column;
-  gap: var(--gap);
+}
+/* 滿版：背景貼齊螢幕兩側，內容在大螢幕上置中、最寬 1200px */
+.hero, .roster-section, .topic, .profile-card, .profile-bio, .profile-top, .profile-nav, .footer {
+  padding-left: max(var(--gap), calc((100% - 1200px) / 2));
+  padding-right: max(var(--gap), calc((100% - 1200px) / 2));
 }
 
 /* ===== 主視覺橫幅 ===== */
 .hero {
   background: var(--panel) center / cover no-repeat;
-  min-height: clamp(240px, 42vw, 420px);
+  min-height: clamp(320px, 60vh, 640px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 40px 20px;
+  padding-top: 60px;
+  padding-bottom: 60px;
   position: relative;
-  box-shadow: 0 20px 50px rgba(0,0,0,.45);
 }
 .hero::before {
   content: "EST. 1987";
   position: absolute;
-  top: 18px; left: 18px;
+  top: 24px; left: max(var(--gap), calc((100% - 1200px) / 2));
   font-size: .75rem;
   font-weight: 700;
   letter-spacing: .3em;
@@ -79,13 +80,13 @@ img { display: block; max-width: 100%; }
   content: "";
   position: absolute;
   left: 0; right: 0; bottom: 0;
-  height: 8px;
+  height: 10px;
   background: repeating-linear-gradient(-45deg, var(--ink) 0 14px, #e0c341 14px 28px);
 }
 .hero.has-image { color: #fff; }
 .hero-title {
   margin: 0;
-  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  font-size: clamp(2.6rem, 8vw, 5rem);
   font-weight: 900;
   letter-spacing: .04em;
 }
@@ -96,6 +97,7 @@ img { display: block; max-width: 100%; }
 }
 
 /* ===== 人員名冊 ===== */
+.roster-section { padding-top: 36px; padding-bottom: 28px; }
 .section-head {
   display: flex;
   align-items: center;
@@ -163,19 +165,16 @@ img { display: block; max-width: 100%; }
 }
 
 /* ===== 主題專區 ===== */
-.topics {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap);
-}
+.topics { display: flex; flex-direction: column; }
+.topic:nth-child(even) { background: #b8c0cb; }  /* 交錯深淺，取代間隔 */
 .topic {
   background: var(--panel);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(20px, 4vw, 48px);
   align-items: center;
-  padding: clamp(24px, 4vw, 40px);
-  box-shadow: 0 20px 50px rgba(0,0,0,.45);
+  padding-top: clamp(40px, 7vw, 90px);
+  padding-bottom: clamp(40px, 7vw, 90px);
 }
 .topic.reverse .topic-img { order: -1; }
 .topic-text { display: flex; flex-direction: column; align-items: flex-start; }
@@ -222,15 +221,16 @@ img { display: block; max-width: 100%; }
   transition: background .2s, color .2s;
 }
 .back-link:hover { background: var(--accent); color: #fff; }
-#profile { display: flex; flex-direction: column; gap: var(--gap); }
+#profile { display: flex; flex-direction: column; }
+.profile-top { padding-top: 20px; padding-bottom: 20px; }
 .profile-card {
   background: var(--panel);
   display: grid;
   grid-template-columns: minmax(180px, 300px) 1fr;
   gap: clamp(20px, 4vw, 48px);
   align-items: center;
-  padding: clamp(24px, 4vw, 40px);
-  box-shadow: 0 20px 50px rgba(0,0,0,.45);
+  padding-top: clamp(40px, 6vw, 80px);
+  padding-bottom: clamp(40px, 6vw, 80px);
 }
 .profile-avatar {
   width: 100%;
@@ -265,13 +265,15 @@ img { display: block; max-width: 100%; }
 .profile-head .staff-role { color: #555; }
 .profile-info dd { margin: 0; font-weight: 700; }
 .profile-bio {
-  background: var(--panel);
-  padding: clamp(24px, 4vw, 40px);
-  box-shadow: 0 20px 50px rgba(0,0,0,.45);
+  background: #b8c0cb;
+  padding-top: clamp(32px, 5vw, 60px);
+  padding-bottom: clamp(32px, 5vw, 60px);
 }
 .profile-bio .topic-title { font-size: 1.6rem; border-bottom-width: 6px; }
 .profile-bio p { font-size: 1.05rem; margin: 0 0 12px; }
 .profile-nav {
+  padding-top: 24px;
+  padding-bottom: 8px;
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -284,7 +286,8 @@ img { display: block; max-width: 100%; }
   text-align: center;
   font-size: .85rem;
   color: var(--muted);
-  padding: 12px 0 4px;
+  padding-top: 20px;
+  padding-bottom: 24px;
   letter-spacing: .1em;
 }
 .footer a { text-decoration: none; }
