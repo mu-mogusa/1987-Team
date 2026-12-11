@@ -1,0 +1,245 @@
+/* ===== 基本設定 ===== */
+:root {
+  --panel: #c8cfd9;        /* 灰藍色區塊 */
+  --ink: #111;             /* 主文字 / 線條 / 按鈕 */
+  --bg: #fff;
+  --dot: #e3e6ea;
+  --radius: 14px;
+  --gap: clamp(16px, 2.5vw, 28px);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  line-height: 1.7;
+}
+
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* ===== 主視覺橫幅 ===== */
+.hero {
+  background: var(--panel) center / cover no-repeat;
+  min-height: clamp(240px, 42vw, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+.hero.has-image { color: #fff; }
+.hero-title {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+.hero-subtitle {
+  margin: 8px 0 0;
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  font-weight: 700;
+}
+
+/* ===== 人員名冊 ===== */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.section-title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 900;
+  border-left: 6px solid var(--ink);
+  padding-left: 12px;
+}
+.roster-arrows button {
+  width: 40px; height: 40px;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  margin-left: 6px;
+}
+.roster-arrows button:hover { opacity: .8; }
+
+.roster {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 6px 4px 16px;
+  scrollbar-width: thin;
+}
+.staff-card {
+  flex: 0 0 clamp(150px, 22%, 210px);
+  scroll-snap-align: start;
+  text-decoration: none;
+  text-align: center;
+  transition: transform .2s;
+}
+.staff-card:hover { transform: translateY(-6px); }
+.staff-avatar {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 8px 18px rgba(31, 127, 216, .25);
+  margin-bottom: 10px;
+}
+.staff-role {
+  display: block;
+  font-size: .85rem;
+  color: #555;
+}
+.staff-name {
+  display: block;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* ===== 主題專區 ===== */
+.topics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.topic {
+  background: var(--panel);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 40px);
+}
+.topic.reverse .topic-img { order: -1; }
+.topic-text { display: flex; flex-direction: column; align-items: flex-start; }
+.topic-title {
+  margin: 0 0 18px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.3;
+  width: 100%;
+  padding-bottom: 14px;
+  border-bottom: 8px solid var(--ink);
+}
+.topic-desc {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.topic-btn {
+  margin-top: 36px;
+  display: inline-block;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 48px;
+  font-size: .95rem;
+  transition: opacity .2s;
+}
+.topic-btn:hover { opacity: .8; }
+.topic-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* ===== 個人介紹頁 ===== */
+.back-link {
+  align-self: flex-start;
+  text-decoration: none;
+  font-weight: 700;
+  background: var(--ink);
+  color: #fff;
+  padding: 8px 18px;
+}
+.profile-card {
+  background: var(--panel);
+  display: grid;
+  grid-template-columns: minmax(180px, 300px) 1fr;
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 40px);
+}
+.profile-avatar {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 28px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+}
+.profile-name {
+  margin: 0;
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.3;
+}
+.profile-summary {
+  margin: 6px 0 18px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.profile-info {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.profile-info div {
+  background: rgba(255, 255, 255, .55);
+  padding: 8px 12px;
+  border-left: 4px solid var(--ink);
+}
+.profile-info dt { font-size: .8rem; color: #555; }
+.profile-info dd { margin: 0; font-weight: 700; }
+.profile-bio {
+  background: var(--panel);
+  padding: clamp(24px, 4vw, 40px);
+}
+.profile-bio .topic-title { font-size: 1.6rem; border-bottom-width: 6px; }
+.profile-bio p { font-size: 1.05rem; margin: 0 0 12px; }
+.profile-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.profile-nav a { text-decoration: none; font-weight: 700; }
+.profile-nav a:hover { text-decoration: underline; }
+.profile-missing { text-align: center; padding: 80px 20px; background: var(--panel); }
+
+.footer {
+  text-align: center;
+  font-size: .85rem;
+  color: #666;
+  padding: 12px 0 4px;
+}
+.footer a { text-decoration: none; }
+
+/* ===== 手機版 ===== */
+@media (max-width: 720px) {
+  .topic, .profile-card { grid-template-columns: 1fr; }
+  .topic.reverse .topic-img, .topic .topic-img { order: -1; }
+  .staff-card { flex-basis: 42%; }
+  .profile-avatar { max-width: 260px; margin: 0 auto; }
+}

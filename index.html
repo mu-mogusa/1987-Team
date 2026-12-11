@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1987瘋人院</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <!-- 主視覺橫幅 -->
+    <header class="hero" id="hero">
+      <h1 class="hero-title" id="hero-title"></h1>
+      <p class="hero-subtitle" id="hero-subtitle"></p>
+    </header>
+
+    <!-- 醫院人員名冊 -->
+    <section class="roster-section">
+      <div class="section-head">
+        <h2 class="section-title">醫院人員名冊</h2>
+        <div class="roster-arrows">
+          <button id="roster-prev" aria-label="上一頁">‹</button>
+          <button id="roster-next" aria-label="下一頁">›</button>
+        </div>
+      </div>
+      <div class="roster" id="roster"></div>
+    </section>
+
+    <!-- 主題專區 -->
+    <section class="topics" id="topics"></section>
+
+    <footer class="footer">© <span id="year"></span> 1987瘋人院</footer>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
