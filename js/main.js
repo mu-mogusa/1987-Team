@@ -8,7 +8,6 @@
 
   /* 主視覺 */
   document.title = site.title || document.title;
-  $("hero-eyebrow").textContent = site.eyebrow || "";
   $("hero-title").textContent = site.title || "";
   Motion.split($("hero-title"));
   $("hero-subtitle").textContent = site.subtitle || "";
@@ -24,15 +23,12 @@
   $("marquee").innerHTML = `<div class="marquee-track">${unit.repeat(4)}${unit.repeat(4)}</div>`;
 
   /* 成員名冊 */
-  $("members-title").textContent = site.membersTitle || "團隊成員";
-  $("members-count").textContent = pad2(staff.length);
   const roster = $("roster");
   roster.innerHTML = staff.map((p, i) => `
     <a class="member" href="person.html?id=${encodeURIComponent(p.id)}" data-reveal style="--d:${i * 90}ms" data-cursor="查看">
       <div class="member-card" data-tilt>
         <div class="member-media"><img src="${esc(imgOr(p.avatar, avatarFallback(p.name)))}" alt="${esc(p.name)}" loading="lazy" draggable="false"></div>
         <div class="member-glare"></div>
-        <span class="member-arrow">↗</span>
         <div class="member-meta">
           <span class="member-no">${pad2(i + 1)}</span>
           <span class="member-name">${esc(p.name)}</span>
@@ -72,7 +68,6 @@
   roster.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; } }, true);
 
   /* 主題專區（自動左右交錯） */
-  $("topics-title").textContent = site.topicsTitle || "主題專區";
   $("topics").innerHTML = topics.map((t, i) => {
     const desc = Array.isArray(t.description) ? t.description : [t.description || ""];
     const ext = /^https?:/.test(t.link || "");

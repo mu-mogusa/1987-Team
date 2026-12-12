@@ -75,29 +75,6 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 html.loaded .curtain { transform: translateY(-100%); transition-delay: .25s; }
 html.leaving .curtain { transform: translateY(0); transition-delay: 0s; transition-duration: .75s; }
 
-/* ===== 導覽列 ===== */
-.nav {
-  position: fixed; top: 0; left: 0; right: 0;
-  z-index: 50;
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 24px var(--pad);
-  mix-blend-mode: difference;
-  transition: transform .7s var(--ease), padding .5s var(--ease);
-}
-.nav.hide { transform: translateY(-120%); }
-.nav.solid { padding-top: 16px; padding-bottom: 16px; }
-.nav-logo { font-weight: 800; font-size: 1.1rem; letter-spacing: -.02em; }
-.nav-links { display: flex; gap: 32px; font-size: .92rem; }
-.nav-links a, .link-line { position: relative; }
-.nav-links a::after, .link-line::after {
-  content: "";
-  position: absolute; left: 0; right: 0; bottom: -4px;
-  height: 1px; background: currentColor;
-  transform: scaleX(0); transform-origin: right;
-  transition: transform .6s var(--ease);
-}
-.nav-links a:hover::after, .link-line:hover::after { transform: scaleX(1); transform-origin: left; }
-
 /* ===== 主視覺 ===== */
 .hero {
   position: relative;
@@ -147,14 +124,6 @@ html.leaving .curtain { transform: translateY(0); transition-delay: 0s; transiti
 html.loaded .char > span { transform: none; }
 .hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
 .hero-subtitle { margin: 0; max-width: 520px; font-size: clamp(1rem, 1.5vw, 1.22rem); color: var(--soft); }
-.scroll-hint { display: flex; align-items: center; gap: 14px; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-.scroll-hint i { position: relative; width: 1px; height: 52px; background: var(--line); overflow: hidden; }
-.scroll-hint i::after {
-  content: ""; position: absolute; left: 0; top: -50%;
-  width: 1px; height: 50%; background: var(--text);
-  animation: scrollLine 2.2s var(--ease-io) infinite;
-}
-@keyframes scrollLine { to { top: 100%; } }
 
 .fade-up {
   opacity: 0; transform: translateY(26px);
@@ -178,7 +147,7 @@ html.loaded .fade-up { opacity: 1; transform: none; }
 
 /* ===== 區塊標題 ===== */
 .section { padding: 15vh var(--pad); }
-.section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 56px; }
+.section-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 56px; }
 .section-title {
   margin: .35em 0 0;
   font-size: clamp(2.6rem, 6.5vw, 6rem);
@@ -258,15 +227,6 @@ html.loaded .fade-up { opacity: 1; transform: none; }
   opacity: 0; transition: opacity .6s;
 }
 .member:hover .member-glare { opacity: 1; }
-.member-arrow {
-  position: absolute; top: 18px; right: 18px; z-index: 3;
-  width: 46px; height: 46px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--text); color: var(--bg); font-weight: 700;
-  transform: scale(0) rotate(-90deg);
-  transition: transform .7s var(--ease);
-}
-.member:hover .member-arrow { transform: scale(1) rotate(0); }
 .member-meta { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 24px; display: grid; gap: 2px; transform: translateZ(30px); }
 .member-no { font-size: .75rem; letter-spacing: .18em; color: var(--accent); }
 .member-name { font-size: clamp(1.25rem, 1.6vw, 1.55rem); font-weight: 700; letter-spacing: -.01em; }
@@ -283,7 +243,6 @@ html.loaded .fade-up { opacity: 1; transform: none; }
 }
 
 /* ===== 主題專區 ===== */
-.topics-head { padding-bottom: 8vh; border-top: 1px solid var(--line); }
 .topic { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; border-top: 1px solid var(--line); }
 .topic:nth-child(even) { background: var(--bg-2); }
 .topic.reverse .topic-media { order: -1; }
@@ -343,6 +302,14 @@ html.loaded .fade-up { opacity: 1; transform: none; }
 }
 .footer-row { display: flex; justify-content: space-between; gap: 20px; margin-top: 48px; font-size: .88rem; color: var(--muted); }
 .footer-small .footer-row { margin-top: 0; }
+.link-line { position: relative; }
+.link-line::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px;
+  height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right;
+  transition: transform .6s var(--ease);
+}
+.link-line:hover::after { transform: scaleX(1); transform-origin: left; }
 .footer-row a:hover { color: var(--text); }
 
 /* ===== 游標 ===== */
@@ -430,7 +397,6 @@ html.loaded .fade-up { opacity: 1; transform: none; }
 
 /* ===== 手機 / 平板 ===== */
 @media (max-width: 860px) {
-  .nav-links { gap: 20px; }
   .topic, .p-hero, .p-bio { grid-template-columns: 1fr; }
   .topic { min-height: 0; }
   .topic .topic-media, .topic.reverse .topic-media { order: -1; min-height: 0; aspect-ratio: 4 / 3; }

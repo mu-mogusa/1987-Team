@@ -19,11 +19,8 @@ window.SITE_DATA = {
   /* ---------- 網站與主視覺 ---------- */
   site: {
     title: "1987 Team",
-    eyebrow: "Since 1987",                      // 主標題上方的小字
     subtitle: "一群相信好作品會說話的人。在這裡認識我們的成員，以及我們正在做的事。",
-    bannerImage: "",                            // 主視覺背景圖，例如 "images/banner.jpg"，留空為動態漸層
-    membersTitle: "團隊成員",
-    topicsTitle: "主題專區"
+    bannerImage: ""                          // 主視覺背景圖，例如 "images/banner.jpg"，留空為動態漸層
   },
 
   /* ---------- 成員名冊 ---------- */

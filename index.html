@@ -15,15 +15,6 @@
   <!-- 換頁布幕 -->
   <div class="curtain" aria-hidden="true"><span class="curtain-logo" data-site-title>1987 Team</span></div>
 
-  <!-- 導覽列 -->
-  <header class="nav">
-    <a class="nav-logo" href="#top" data-site-title>1987 Team</a>
-    <nav class="nav-links">
-      <a href="#members">成員</a>
-      <a href="#topics-section">專區</a>
-    </nav>
-  </header>
-
   <main id="top">
     <!-- 主視覺 -->
     <section class="hero">
@@ -32,11 +23,9 @@
       </div>
       <div class="hero-spot" aria-hidden="true"></div>
       <div class="hero-inner">
-        <span class="eyebrow fade-up" style="--d:.35s" id="hero-eyebrow"></span>
         <h1 class="hero-title" id="hero-title"></h1>
         <div class="hero-bottom">
           <p class="hero-subtitle fade-up" style="--d:1.1s" id="hero-subtitle"></p>
-          <a class="scroll-hint fade-up" style="--d:1.3s" href="#members"><i></i>Scroll</a>
         </div>
       </div>
     </section>
@@ -49,7 +38,6 @@
       <div class="section-head">
         <div>
           <span class="eyebrow" data-reveal>Members</span>
-          <h2 class="section-title" data-reveal style="--d:80ms"><span id="members-title"></span><sup id="members-count"></sup></h2>
         </div>
         <div class="roster-ctrl" data-reveal style="--d:160ms">
           <button class="circle-btn" id="roster-prev" aria-label="上一位" data-magnetic="0.35">←</button>
@@ -62,10 +50,6 @@
 
     <!-- 主題專區 -->
     <section id="topics-section">
-      <div class="section topics-head">
-        <span class="eyebrow" data-reveal>Featured</span>
-        <h2 class="section-title" data-reveal style="--d:80ms" id="topics-title"></h2>
-      </div>
       <div class="topics" id="topics"></div>
     </section>
   </main>
