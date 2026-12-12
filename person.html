@@ -3,19 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>人員介紹</title>
+  <title>成員介紹</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <noscript><style>.curtain{display:none}</style></noscript>
 </head>
 <body>
-  <main class="page">
-    <div class="profile-top"><a class="back-link" href="index.html">← 返回名冊</a></div>
-    <div id="profile"></div>
-    <footer class="footer"><a href="index.html">1987瘋人院</a></footer>
-  </main>
+  <div class="curtain" aria-hidden="true"><span class="curtain-logo" data-site-title>1987 Team</span></div>
 
+  <header class="nav">
+    <a class="nav-logo" href="index.html" data-site-title>1987 Team</a>
+    <nav class="nav-links">
+      <a href="index.html#members">成員</a>
+      <a href="index.html#topics-section">專區</a>
+    </nav>
+  </header>
+
+  <main id="profile"></main>
+
+  <footer class="footer footer-small">
+    <div class="footer-row">
+      <span>© <span data-year></span> <span data-site-title>1987 Team</span></span>
+      <a href="index.html" class="link-line">回到首頁</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/common.js"></script>
   <script src="js/person.js"></script>
