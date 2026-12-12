@@ -7,7 +7,8 @@
   <meta name="description" content="1987 Team — 團隊成員與主題專區">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+TC:wght@400;600;900&family=Noto+Serif+JP:wght@400;600;900&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
   <noscript><style>.curtain{display:none}</style></noscript>
 </head>
@@ -19,7 +20,6 @@
     <!-- 主視覺 -->
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
-        <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
       </div>
       <div class="hero-spot" aria-hidden="true"></div>
       <div class="hero-inner">
@@ -39,13 +39,25 @@
         <div>
           <span class="eyebrow" data-reveal>Members</span>
         </div>
-        <div class="roster-ctrl" data-reveal style="--d:160ms">
-          <button class="circle-btn" id="roster-prev" aria-label="上一位" data-magnetic="0.35">←</button>
-          <button class="circle-btn" id="roster-next" aria-label="下一位" data-magnetic="0.35">→</button>
+        <div class="head-actions" data-reveal style="--d:160ms">
+          <div class="lang" data-lang>
+            <button class="circle-btn lang-btn" aria-haspopup="true" aria-expanded="false" data-i18n-aria="lang"><span data-lang-cur>中</span></button>
+            <div class="lang-menu" role="menu">
+              <button role="menuitemradio" data-set-lang="zh" lang="zh-Hant">中文</button>
+              <button role="menuitemradio" data-set-lang="en" lang="en">English</button>
+              <button role="menuitemradio" data-set-lang="ja" lang="ja">日本語</button>
+            </div>
+          </div>
+          <button class="circle-btn theme-toggle" data-theme-toggle data-i18n-aria="theme" aria-label="切換深色 / 淺色">
+            <span class="ic ic-moon" aria-hidden="true">☾</span><span class="ic ic-sun" aria-hidden="true">☀</span>
+          </button>
         </div>
       </div>
-      <div class="roster" id="roster"></div>
-      <div class="roster-progress" id="roster-progress"><span></span></div>
+      <div class="roster-wrap">
+        <div class="roster" id="roster"></div>
+        <button class="roster-arrow prev" id="roster-prev" data-i18n-aria="prev" aria-label="上一位"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+        <button class="roster-arrow next" id="roster-next" data-i18n-aria="next" aria-label="下一位"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
     </section>
 
     <!-- 主題專區 -->
@@ -58,7 +70,7 @@
     <p class="footer-big" data-reveal data-site-title>1987 Team</p>
     <div class="footer-row">
       <span>© <span data-year></span> <span data-site-title>1987 Team</span></span>
-      <a href="#top" class="link-line">回到頂部 ↑</a>
+      <a href="#top" class="link-line" data-i18n="top">回到頂部 ↑</a>
     </div>
   </footer>
 

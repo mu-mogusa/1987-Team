@@ -3,18 +3,78 @@
   const data = window.SITE_DATA || {};
   const site = data.site || {};
   const staff = data.staff || [];
-  const topics = data.topics || [];
   const $ = (id) => document.getElementById(id);
 
   /* 主視覺 */
   document.title = site.title || document.title;
   $("hero-title").textContent = site.title || "";
   Motion.split($("hero-title"));
-  $("hero-subtitle").textContent = site.subtitle || "";
+  $("hero-subtitle").textContent = L(site, "subtitle") || "";
   if (site.bannerImage) {
     const bg = document.querySelector(".hero-bg");
     bg.style.backgroundImage = `linear-gradient(rgba(10,10,11,.35),rgba(10,10,11,.75)),url("${site.bannerImage}")`;
     bg.classList.add("has-image");
+  } else {
+    starfield(document.querySelector(".hero-bg"));
+  }
+
+  /* 星空：用 canvas 畫大小、亮度不一的星星，輕輕閃爍 */
+  function starfield(box) {
+    const cv = document.createElement("canvas");
+    cv.className = "stars";
+    box.appendChild(cv);
+    const ctx = cv.getContext("2d");
+    const tints = ["255,250,240", "255,250,240", "255,250,240", "236,200,150", "200,212,235"];   // 暖白、古銅、淡藍
+    let stars = [], w = 0, h = 0;
+
+    const build = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = box.clientWidth; h = box.clientHeight;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({ length: Math.round(w * h / 2200) }, () => {
+        const big = Math.random() < 0.04;
+        return {
+          x: Math.random() * w, y: Math.random() * h,
+          r: big ? 1.3 + Math.random() * 1.1 : 0.3 + Math.random() * 0.9,
+          a: 0.35 + Math.random() * 0.65,
+          s: 0.4 + Math.random() * 1.6,          // 閃爍速度
+          p: Math.random() * Math.PI * 2,        // 閃爍相位
+          c: tints[(Math.random() * tints.length) | 0],
+          big
+        };
+      });
+    };
+
+    const draw = (t) => {
+      ctx.clearRect(0, 0, w, h);
+      for (const s of stars) {
+        const tw = Motion.reduce ? 1 : 0.65 + 0.35 * Math.sin(t / 1000 * s.s + s.p);
+        const a = s.a * tw;
+        ctx.fillStyle = `rgba(${s.c},${a})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        if (s.big) {                              // 亮星加一圈光暈和十字光芒
+          const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 6);
+          g.addColorStop(0, `rgba(${s.c},${a * 0.35})`); g.addColorStop(1, `rgba(${s.c},0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 6, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = `rgba(${s.c},${a * 0.4})`; ctx.lineWidth = 0.6;
+          ctx.beginPath();
+          ctx.moveTo(s.x - s.r * 7, s.y); ctx.lineTo(s.x + s.r * 7, s.y);
+          ctx.moveTo(s.x, s.y - s.r * 7); ctx.lineTo(s.x, s.y + s.r * 7);
+          ctx.stroke();
+        }
+      }
+    };
+
+    build(); draw(0);
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); draw(performance.now()); }, 150); });
+    if (Motion.reduce) return;
+    const loop = (t) => {
+      if (window.scrollY < innerHeight * 1.2) draw(t);   // 捲離主視覺就暫停，省效能
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
   }
 
   /* 跑馬燈 */
@@ -23,35 +83,33 @@
   $("marquee").innerHTML = `<div class="marquee-track">${unit.repeat(4)}${unit.repeat(4)}</div>`;
 
   /* 成員名冊 */
+  // 英文名：取自 data.js 的 info 欄位「英文名」
+  const enName = (p) => ((p.info || []).find((f) => f.label === "英文名") || {}).value || "";
   const roster = $("roster");
   roster.innerHTML = staff.map((p, i) => `
-    <a class="member" href="person.html?id=${encodeURIComponent(p.id)}" data-reveal style="--d:${i * 90}ms" data-cursor="查看">
+    <a class="member" href="person.html?id=${encodeURIComponent(p.id)}" data-reveal style="--d:${i * 90}ms">
       <div class="member-card" data-tilt>
         <div class="member-media"><img src="${esc(imgOr(p.avatar, avatarFallback(p.name)))}" alt="${esc(p.name)}" loading="lazy" draggable="false"></div>
         <div class="member-glare"></div>
         <div class="member-meta">
-          <span class="member-no">${pad2(i + 1)}</span>
           <span class="member-name">${esc(p.name)}</span>
-          <span class="member-role">${esc(p.role)}</span>
+          <span class="member-en">${esc(enName(p))}</span>
         </div>
       </div>
     </a>`).join("");
 
-  /* 名冊：箭頭、滑鼠拖曳、進度條 */
-  const step = () => (roster.querySelector(".member")?.offsetWidth || 300) + 20;
+  /* 名冊：箭頭、滑鼠拖曳 */
+  const step = () => (roster.querySelector(".member")?.offsetWidth || 300) + 34;   // 34 = 卡片間距
   $("roster-prev").onclick = () => roster.scrollBy({ left: -step(), behavior: "smooth" });
   $("roster-next").onclick = () => roster.scrollBy({ left: step(), behavior: "smooth" });
-  const prog = $("roster-progress");
-  const updProg = () => {
+  const updCtrl = () => {   // 捲到最左 / 最右時，隱藏那一側的箭頭
     const max = roster.scrollWidth - roster.clientWidth;
-    const visible = roster.clientWidth / roster.scrollWidth;
-    prog.style.setProperty("--w", `${Math.min(1, visible) * 100}%`);
-    prog.style.setProperty("--x", `${max > 0 ? (roster.scrollLeft / max) * (1 - visible) * 100 / visible : 0}%`);
-    document.querySelector(".roster-ctrl").classList.toggle("idle", max <= 2);
+    $("roster-prev").classList.toggle("off", roster.scrollLeft <= 2);
+    $("roster-next").classList.toggle("off", roster.scrollLeft >= max - 2);
   };
-  roster.addEventListener("scroll", updProg, { passive: true });
-  addEventListener("resize", updProg);
-  requestAnimationFrame(updProg);
+  roster.addEventListener("scroll", updCtrl, { passive: true });
+  addEventListener("resize", updCtrl);
+  requestAnimationFrame(updCtrl);
 
   let drag = null, moved = false;
   roster.addEventListener("pointerdown", (e) => {
@@ -67,30 +125,39 @@
   addEventListener("pointerup", () => { drag = null; roster.classList.remove("dragging"); });
   roster.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; } }, true);
 
-  /* 主題專區（自動左右交錯） */
+  /* 主題專區：讀取 data/topics.json，有幾筆就依序往下排幾個區塊（自動左右交錯） */
+  const renderTopics = (topics) => {
   $("topics").innerHTML = topics.map((t, i) => {
-    const desc = Array.isArray(t.description) ? t.description : [t.description || ""];
+    const title = L(t, "title"), text = L(t, "description"), label = T("viewMore");   // 按鈕一律「前往查看」
+    const desc = Array.isArray(text) ? text : [text || ""];
     const ext = /^https?:/.test(t.link || "");
-    const btn = t.buttonText ? `
+    const btn = t.link ? `
       <div data-reveal style="--d:${300 + desc.length * 80}ms">
-        <a class="btn" href="${esc(t.link || "#")}" data-magnetic="0.25"${ext ? ' target="_blank" rel="noopener"' : ""}>
-          <span class="btn-fill"></span><span class="btn-label">${esc(t.buttonText)}</span><span class="btn-arrow">→</span>
+        <a class="btn" href="${esc(t.link || "#")}"${ext ? ' target="_blank" rel="noopener"' : ""}>
+          <span class="btn-fill"></span><span class="btn-label">${esc(label)}</span><span class="btn-arrow">→</span>
         </a>
       </div>` : "";
     return `
     <article class="topic${i % 2 ? " reverse" : ""}">
       <div class="topic-text">
-        <span class="eyebrow" data-reveal>${pad2(i + 1)} / ${pad2(topics.length)}</span>
-        <h3 class="topic-title" data-reveal style="--d:80ms">${esc(t.title)}</h3>
+        <h3 class="topic-title" data-reveal style="--d:80ms">${esc(title)}</h3>
         <span class="topic-line" data-reveal style="--d:180ms"></span>
         ${desc.map((d, j) => `<p class="topic-desc" data-reveal style="--d:${240 + j * 80}ms">${esc(d)}</p>`).join("")}
         ${btn}
       </div>
-      <div class="topic-media" data-reveal="clip" data-parallax-box>
-        <div class="media-zoom"><img src="${esc(imgOr(t.image, imageFallback(t.title + i)))}" alt="${esc(t.title)}" loading="lazy" data-parallax="0.12"></div>
+      <div class="topic-photo">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="topic-media" data-reveal="clip" data-parallax-box>
+          <div class="media-zoom"><img src="${esc(imgOr(t.image, imageFallback(t.title + i)))}" alt="${esc(title)}" loading="lazy" data-parallax="0.12"></div>
+        </div>
       </div>
     </article>`;
   }).join("");
+  };
 
-  Motion.init();
+  fetch("data/topics.json", { cache: "no-cache" })
+    .then((r) => r.json())
+    .then((list) => renderTopics(Array.isArray(list) ? list : []))
+    .catch((e) => console.error("讀不到 data/topics.json（格式錯誤，或直接用檔案開啟而不是透過網址）", e))
+    .finally(() => Motion.init());
 })();

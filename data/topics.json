@@ -1,0 +1,44 @@
+[
+  {
+    "title": "關於我們",
+    "description": "我們是一個小而精的創意團隊，從品牌、設計到開發，陪你把想法完整地做出來。",
+    "image": "",
+    "link": "#members",
+    "en": {
+      "title": "About Us",
+      "description": "We're a small, focused creative team — from branding and design to development, we help bring your ideas fully to life."
+    },
+    "ja": {
+      "title": "私たちについて",
+      "description": "少数精鋭のクリエイティブチーム。ブランド、デザインから開発まで、あなたのアイデアを最後まで形にします。"
+    }
+  },
+  {
+    "title": "我們的作品",
+    "description": "每一個作品，都是一次與客戶一起找答案的過程。",
+    "image": "",
+    "link": "#",
+    "en": {
+      "title": "Our Work",
+      "description": "Every project is a journey of finding answers together with our clients."
+    },
+    "ja": {
+      "title": "私たちの作品",
+      "description": "一つひとつの作品は、クライアントと共に答えを探す旅です。"
+    }
+  },
+  {
+    "title": "加入我們",
+    "description": "如果你也相信好作品會說話，我們很想認識你。",
+    "image": "",
+    "link": "#",
+    "en": {
+      "title": "Join Us",
+      "description": "If you also believe good work speaks for itself, we'd love to meet you."
+    },
+    "ja": {
+      "title": "仲間になる",
+      "description": "良い作品は自ら語ると信じるなら、ぜひお会いしたいです。"
+    }
+  }
+]

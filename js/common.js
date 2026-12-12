@@ -9,43 +9,72 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
 const pad2 = (n) => String(n).padStart(2, "0");
 const svgUri = (svg) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 const hueOf = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) % 360; return h; };
+/* 預設圖色系跟著標題：深藍 或 金黃 */
+const PALETTE = {
+  navy: { light: "hsl(214,28%,86%)", mid: "hsl(214,26%,66%)", soft: "hsl(214,30%,91%)" },   // 墨藍
+  gold: { light: "hsl(32,45%,85%)",  mid: "hsl(32,42%,62%)",  soft: "hsl(36,50%,91%)" }    // 古銅
+};
+const INK = "#1f3a5f";   // 墨藍
+const tone = (s) => hueOf(s) % 2 ? "navy" : "gold";
 const imgOr = (src, fallback) => (src && String(src).trim()) ? src : fallback;
 
-/* 成員預設圖：依名字產生漸層 + 名字第一個字 */
+/* ===== 多語言：中文（預設）/ English / 日本語，選擇記在 localStorage "lang" ===== */
+const LANGS = {
+  zh: { html: "zh-Hant", short: "中", name: "中文", ui: {
+    top: "回到頂部 ↑", home: "回到首頁", back: "返回成員", notFound: "找不到這位成員", backList: "回到成員列表",
+    theme: "切換深色 / 淺色", prev: "上一位", next: "下一位", lang: "切換語言", profile: "成員介紹", viewMore: "前往查看" } },
+  en: { html: "en", short: "EN", name: "English", ui: {
+    top: "Back to top ↑", home: "Home", back: "Back to members", notFound: "Member not found", backList: "Back to members",
+    theme: "Toggle dark / light", prev: "Previous", next: "Next", lang: "Change language", profile: "Member", viewMore: "View more" } },
+  ja: { html: "ja", short: "日", name: "日本語", ui: {
+    top: "トップへ戻る ↑", home: "ホームへ", back: "メンバー一覧へ", notFound: "メンバーが見つかりません", backList: "メンバー一覧へ戻る",
+    theme: "ダーク / ライト切替", prev: "前へ", next: "次へ", lang: "言語を切り替える", profile: "メンバー紹介", viewMore: "詳しく見る" } }
+};
+const LANG = (() => { try { const l = localStorage.getItem("lang"); return LANGS[l] ? l : "zh"; } catch (e) { return "zh"; } })();
+document.documentElement.lang = LANGS[LANG].html;
+const T = (k) => LANGS[LANG].ui[k] ?? LANGS.zh.ui[k];                                    // 介面文字
+const L = (o, k) => (o && o[LANG] && o[LANG][k] != null) ? o[LANG][k] : (o ? o[k] : "");   // data.js 的翻譯，沒填就用中文
+
+/* 成員預設圖：依名字產生粉彩紙 + 手寫風的名字第一個字 */
 function avatarFallback(name) {
-  const h = hueOf(name);
+  const c = PALETTE[tone(name)];
   const ch = [...String(name || "?").trim()][0] || "?";
   return svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="hsl(${h},40%,20%)"/><stop offset="1" stop-color="hsl(${(h + 50) % 360},45%,7%)"/>
+      <stop offset="0" stop-color="${c.light}"/><stop offset="1" stop-color="${c.mid}"/>
     </linearGradient>
     <radialGradient id="r" cx=".25" cy=".15" r=".9">
-      <stop offset="0" stop-color="hsl(${h},85%,62%)" stop-opacity=".55"/><stop offset="1" stop-color="hsl(${h},85%,62%)" stop-opacity="0"/>
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="300" height="400" fill="url(#g)"/><rect width="300" height="400" fill="url(#r)"/>
-  <text x="150" y="250" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif"
-        font-weight="900" font-size="170" fill="#fff" fill-opacity=".92">${esc(ch)}</text>
+  <rect x="58" y="108" width="184" height="184" rx="14" fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width="3" stroke-dasharray="6 9" stroke-linecap="round"/>
+  <text x="150" y="252" text-anchor="middle" font-family="Noto Serif TC, PMingLiU, serif"
+        font-weight="700" font-size="150" fill="${INK}" fill-opacity=".9">${esc(ch)}</text>
 </svg>`);
 }
 
-/* 主題預設圖：柔和的漸層光暈 */
+/* 主題預設圖：方格紙上的粉彩色塊 */
 function imageFallback(seed) {
-  const h = hueOf(seed);
+  const t = tone(seed), c = PALETTE[t], o = PALETTE[t === "navy" ? "gold" : "navy"];
   return svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
-  <defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="90"/></filter></defs>
-  <rect width="800" height="800" fill="#0e0e10"/>
+  <defs>
+    <filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="${INK}" stroke-opacity=".08" stroke-width="2"/></pattern>
+  </defs>
+  <rect width="800" height="800" fill="#f6f1e6"/>
   <g filter="url(#b)">
-    <circle cx="240" cy="280" r="230" fill="hsl(${h},85%,55%)"/>
-    <circle cx="560" cy="540" r="260" fill="hsl(${(h + 70) % 360},70%,45%)"/>
-    <circle cx="620" cy="190" r="150" fill="hsl(${(h + 180) % 360},75%,60%)" opacity=".7"/>
+    <circle cx="260" cy="300" r="210" fill="${c.mid}"/>
+    <circle cx="560" cy="540" r="240" fill="${o.light}"/>
+    <circle cx="620" cy="200" r="140" fill="${c.soft}"/>
   </g>
+  <rect width="800" height="800" fill="url(#grid)"/>
 </svg>`);
 }
 
 /* =========================================================
- *  Motion：絲滑捲動、進場動畫、視差、游標、磁吸、3D 傾斜、換頁
+ *  Motion：絲滑捲動、進場動畫、視差、游標、3D 傾斜、換頁
  * ========================================================= */
 const Motion = (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -163,6 +192,17 @@ const Motion = (() => {
   function cursor() {
     if (reduce || !fine) return;
     const dot = Object.assign(document.createElement("div"), { className: "cursor-dot" });
+    // 白色簡約羽毛：筆管末端在左上角 (2,2) 當點擊位置，羽毛是直的、兩側接近對稱，主軸往右偏 28°（對齊一般滑鼠箭頭尾巴的方向）
+    // 只有輪廓（兩側斜裂）、根部細絨和一小段筆管，羽片中間不畫梗
+    dot.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="translate(2 2) rotate(152) scale(0.9) translate(-0.00 -36.00)">
+
+        <path class="down" d="M0.00,27.90 Q-2.25,28.50 -1.65,30.15 M0.00,29.40 Q-1.95,29.92 -1.95,31.35 M0.00,30.90 Q-1.50,31.30 -1.80,32.40 M0.00,28.50 Q2.10,29.06 1.68,30.60 M0.00,30.00 Q1.72,30.46 1.84,31.73 M0.00,31.50 Q1.35,31.86 1.71,32.85"/>
+
+        <path class="quill" d="M0.00,29.10 0.00,30.25 0.00,31.40 0.00,32.55 0.00,33.70 0.00,34.85 0.00,36.00"/>
+
+        <path class="vane" d="M0.00,0.00 -0.09,0.25 -0.19,0.50 -0.28,0.75 -0.38,1.00 -0.47,1.25 -0.57,1.50 -0.67,1.75 -0.76,2.00 -0.86,2.25 -0.95,2.50 -1.04,2.75 -1.13,3.00 -1.22,3.25 -1.31,3.50 -1.40,3.75 -1.49,4.00 -1.57,4.25 -1.66,4.50 -1.74,4.75 -1.82,5.00 -1.90,5.25 -1.98,5.50 -2.06,5.75 -2.13,6.00 -2.21,6.25 -2.28,6.50 -2.35,6.75 -2.42,7.00 -2.49,7.25 -2.56,7.50 -2.63,7.75 -2.69,8.00 -2.76,8.25 -2.82,8.50 -2.88,8.75 -2.94,9.00 -2.99,9.25 -3.05,9.50 -3.10,9.75 -3.15,10.00 -3.20,10.25 -3.25,10.50 -3.30,10.75 -3.35,11.00 -3.39,11.25 -3.43,11.50 -3.47,11.75 -3.51,12.00 -3.55,12.25 -3.58,12.50 -3.59,12.75 -3.57,13.00 -3.56,13.25 -3.54,13.50 -3.52,13.75 -3.49,14.00 -3.47,14.25 -3.44,14.50 -3.41,14.75 -3.37,14.88 -1.56,17.70 -3.83,15.00 -3.83,15.00 -3.37,14.88 -1.56,17.70 -3.83,15.00 -3.85,15.25 -3.86,15.50 -3.87,15.75 -3.88,16.00 -3.89,16.25 -3.90,16.50 -3.90,16.75 -3.90,17.00 -3.90,17.25 -3.90,17.50 -3.89,17.75 -3.88,18.00 -3.88,18.25 -3.86,18.50 -3.85,18.75 -3.83,19.00 -3.82,19.25 -3.80,19.50 -3.77,19.75 -3.75,20.00 -3.72,20.25 -3.69,20.50 -3.66,20.75 -3.63,21.00 -3.59,21.25 -3.55,21.50 -3.51,21.75 -3.47,22.00 -3.42,22.25 -3.37,22.50 -3.32,22.75 -3.26,23.00 -3.21,23.25 -3.15,23.50 -3.08,23.75 -3.02,24.00 -2.95,24.25 -2.88,24.50 -2.80,24.75 -2.72,25.00 -2.64,25.25 -2.55,25.50 -2.47,25.75 -2.37,26.00 -2.28,26.25 -2.18,26.50 -2.07,26.75 -1.96,27.00 -1.85,27.25 -1.73,27.50 -1.60,27.75 -1.47,28.00 -1.34,28.25 -1.19,28.50 -1.04,28.75 -0.88,29.00 -0.70,29.25 -0.51,29.50 -0.30,29.75 0.00,30.00 0.00,30.00 0.28,29.75 0.49,29.50 0.67,29.25 0.83,29.00 0.99,28.75 1.13,28.50 1.27,28.25 1.40,28.00 1.52,27.75 1.64,27.50 1.75,27.25 1.86,27.00 1.96,26.75 2.06,26.50 2.16,26.25 2.25,26.00 2.34,25.75 2.42,25.50 2.50,25.25 2.58,25.00 2.66,24.75 2.73,24.50 2.80,24.25 2.86,24.00 2.93,23.75 2.99,23.50 3.04,23.25 3.10,23.00 3.15,22.75 3.20,22.50 3.24,22.25 3.29,22.00 3.33,21.75 3.37,21.50 3.41,21.25 3.44,21.00 3.47,20.75 3.50,20.50 3.53,20.25 3.56,20.00 3.58,19.75 3.60,19.50 3.62,19.25 3.62,19.20 1.70,21.30 3.20,19.08 3.24,19.00 3.30,18.75 3.35,18.50 3.41,18.25 3.46,18.00 3.52,17.75 3.57,17.50 3.62,17.25 3.66,17.00 3.70,16.75 3.70,16.50 3.69,16.25 3.68,16.00 3.68,15.75 3.66,15.50 3.65,15.25 3.64,15.00 3.62,14.75 3.60,14.50 3.58,14.25 3.56,14.00 3.54,13.75 3.51,13.50 3.49,13.25 3.46,13.00 3.43,12.75 3.40,12.50 3.36,12.25 3.33,12.00 3.29,11.75 3.25,11.50 3.22,11.25 3.17,11.00 3.14,10.80 1.57,13.20 2.74,10.68 2.76,10.75 2.76,10.50 2.76,10.25 2.75,10.00 2.74,9.75 2.73,9.50 2.72,9.25 2.70,9.00 2.68,8.75 2.66,8.50 2.61,8.25 2.55,8.00 2.49,7.75 2.43,7.50 2.37,7.25 2.30,7.00 2.23,6.75 2.17,6.50 2.10,6.25 2.02,6.00 1.95,5.75 1.88,5.50 1.80,5.25 1.73,5.00 1.65,4.75 1.57,4.50 1.49,4.25 1.41,4.00 1.33,3.75 1.24,3.50 1.16,3.25 1.07,3.00 0.99,2.75 0.90,2.50 0.81,2.25 0.72,2.00 0.63,1.75 0.54,1.50 0.45,1.25 0.36,1.00 0.27,0.75 0.18,0.50 0.09,0.25 0.00,0.00Z"/>
+
+      </g></svg>`;
     const ring = Object.assign(document.createElement("div"), { className: "cursor-ring" });
     document.body.append(dot, ring);
     root.classList.add("has-cursor");
@@ -179,24 +219,13 @@ const Motion = (() => {
     document.addEventListener("mouseover", (e) => {
       const t = e.target.closest("a, button, [data-cursor]");
       const label = t && t.dataset.cursor;
-      ring.classList.toggle("hover", !!t && !label);
+      dot.classList.toggle("hover", !!t);
       ring.classList.toggle("label", !!label);
       ring.dataset.label = label || "";
     });
-    document.addEventListener("mouseleave", () => { mx = my = -100; });
-  }
-
-  /* 磁吸按鈕 */
-  function magnetic() {
-    if (reduce || !fine) return;
-    document.querySelectorAll("[data-magnetic]").forEach((el) => {
-      const s = parseFloat(el.dataset.magnetic) || 0.3;
-      el.addEventListener("mousemove", (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.transform = `translate3d(${(e.clientX - r.left - r.width / 2) * s}px,${(e.clientY - r.top - r.height / 2) * s}px,0)`;
-      });
-      el.addEventListener("mouseleave", () => { el.style.transform = ""; });
-    });
+    addEventListener("mousedown", () => dot.classList.add("down"));
+    addEventListener("mouseup", () => dot.classList.remove("down"));
+    document.addEventListener("mouseleave", () => { mx = my = -100; dot.style.transform = "translate3d(-100px,-100px,0)"; });
   }
 
   /* 卡片 3D 傾斜 + 反光 */
@@ -233,12 +262,56 @@ const Motion = (() => {
     });
   }
 
+  /* 深色 / 淺色切換（預設淺色，記住選擇） */
+  function theme() {
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dark = root.dataset.theme !== "dark";
+        if (dark) root.dataset.theme = "dark"; else delete root.dataset.theme;
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+      });
+    });
+  }
+
+  /* 語言選單：按下展開，選了就帶布幕轉場重新載入 */
+  function language() {
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = T(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", T(el.dataset.i18nAria)); });
+    document.querySelectorAll("[data-lang]").forEach((box) => {
+      const btn = box.querySelector(".lang-btn");
+      box.querySelector("[data-lang-cur]").textContent = LANGS[LANG].short;
+      box.querySelectorAll("[data-set-lang]").forEach((b) => {
+        const on = b.dataset.setLang === LANG;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-checked", on);
+        b.addEventListener("click", () => {
+          if (on) return close();
+          try { localStorage.setItem("lang", b.dataset.setLang); } catch (e) {}
+          close();
+          if (reduce) return location.reload();
+          root.classList.add("leaving");
+          setTimeout(() => location.reload(), 750);
+        });
+      });
+      const close = () => { box.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); };
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = !box.classList.contains("open");
+        box.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", open);
+      });
+      document.addEventListener("click", (e) => { if (!box.contains(e.target)) close(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    });
+  }
+
   function init() {
+    language();
     document.querySelectorAll("[data-site-title]").forEach((el) => {
       el.textContent = (window.SITE_DATA && SITE_DATA.site && SITE_DATA.site.title) || el.textContent;
     });
     document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
-    smooth(); transitions(); hero(); nav(); parallax(); cursor(); magnetic(); tilt();
+    theme(); smooth(); transitions(); hero(); nav(); parallax(); cursor(); tilt();
     setTimeout(reveal, reduce ? 0 : 450);   // 等開場布幕拉開後再開始進場
   }
 

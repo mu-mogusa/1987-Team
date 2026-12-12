@@ -1,17 +1,17 @@
 /* =========================================================
  *  1987 Team — 網站資料檔
  *  ---------------------------------------------------------
- *  你只需要編輯這個檔案，就能新增 / 修改成員與主題專區。
+ *  這個檔案管理網站標題與成員；主題專區請編輯 data/topics.json。
  *
  *  ◆ 新增成員：在 staff 陣列裡複製一整段 { ... }，貼在後面，
  *    每段之間要用逗號 , 隔開，並給它一個「不重複」的 id。
- *  ◆ 新增主題：在 topics 陣列裡做同樣的事。
- *    主題區塊會自動「左文右圖 / 左圖右文」交錯排列。
  *  ◆ 圖片：把圖片放進 images/ 資料夾，然後填 "images/檔名.jpg"。
  *    也可以直接填完整網址 "https://..."。
  *    留空 "" 會自動產生一張漸層預設圖（成員會顯示名字第一個字）。
  *    成員照片建議直式 3:4，主題圖片建議橫式或方形、寬 1600px 以上。
  *  ◆ 文字裡如果要用雙引號，請改用「」或 \"。
+ *  ◆ 多語言：每段資料裡的 en:{...}（英文）、ja:{...}（日文）是翻譯，
+ *    欄位名稱和中文一樣；沒填翻譯的欄位會直接顯示中文。
  * ========================================================= */
 
 window.SITE_DATA = {
@@ -19,8 +19,10 @@ window.SITE_DATA = {
   /* ---------- 網站與主視覺 ---------- */
   site: {
     title: "1987 Team",
-    subtitle: "一群相信好作品會說話的人。在這裡認識我們的成員，以及我們正在做的事。",
-    bannerImage: ""                          // 主視覺背景圖，例如 "images/banner.jpg"，留空為動態漸層
+    subtitle: "我們各自從遙遠的星系出發，在同一片夜空下相遇。這裡記下每一顆星的名字，和我們一起點亮的光。",
+    bannerImage: "",                         // 主視覺背景圖，例如 "images/banner.jpg"，留空為動態漸層
+    en: { subtitle: "We set out from distant galaxies and met beneath the same night sky. Here we keep the name of every star, and the light we kindle together." },
+    ja: { subtitle: "私たちはそれぞれ遠い銀河から旅立ち、同じ夜空の下で出会った。ここに、一つひとつの星の名前と、共に灯した光を記す。" }
   },
 
   /* ---------- 成員名冊 ---------- */
@@ -39,7 +41,19 @@ window.SITE_DATA = {
       bio: [                                    // 詳細介紹，每一段一個字串
         "1987 Team 的發起人，負責團隊的整體方向與創意把關。",
         "相信每一個專案都值得被認真對待，從第一次會議到最後一個像素。"
-      ]
+      ],
+      en: {
+        role: "Founder / Creative Director",
+        summary: "Turning vague ideas into a clear direction.",
+        info: [{ label: "English name", value: "Leo" }, { label: "Expertise", value: "Brand Strategy" }, { label: "Joined", value: "2019" }],
+        bio: ["The founder of 1987 Team, guiding the overall direction and creative quality.", "Believes every project deserves care — from the first meeting to the very last pixel."]
+      },
+      ja: {
+        role: "創業者 / クリエイティブディレクター",
+        summary: "ぼんやりした発想を、はっきりした方向へ。",
+        info: [{ label: "英語名", value: "Leo" }, { label: "専門", value: "ブランド戦略" }, { label: "加入", value: "2019" }],
+        bio: ["1987 Team の発起人。チーム全体の方向性とクリエイティブの品質を担う。", "最初の打ち合わせから最後の1ピクセルまで、すべてのプロジェクトに真剣に向き合う。"]
+      }
     },
     {
       id: "mia",
@@ -55,7 +69,19 @@ window.SITE_DATA = {
       bio: [
         "負責品牌視覺、介面設計與動態影像。",
         "喜歡在留白裡找答案，堅持細節會讓作品被記住。"
-      ]
+      ],
+      en: {
+        role: "Visual Designer",
+        summary: "Someone who tells stories through layout.",
+        info: [{ label: "English name", value: "Mia" }, { label: "Expertise", value: "Visual / Motion Design" }, { label: "Joined", value: "2020" }],
+        bio: ["Leads brand visuals, interface design and motion graphics.", "Finds answers in white space, and believes care for detail makes work memorable."]
+      },
+      ja: {
+        role: "ビジュアルデザイナー",
+        summary: "レイアウトで物語を語る人。",
+        info: [{ label: "英語名", value: "Mia" }, { label: "専門", value: "ビジュアル / モーションデザイン" }, { label: "加入", value: "2020" }],
+        bio: ["ブランドビジュアル、UIデザイン、モーショングラフィックスを担当。", "余白の中に答えを探し、細部へのこだわりが作品を記憶に残すと信じている。"]
+      }
     },
     {
       id: "kai",
@@ -71,7 +97,19 @@ window.SITE_DATA = {
       bio: [
         "把設計稿變成真正可以使用的網站與產品。",
         "在意每一毫秒的流暢度，也在意每一個使用者的感受。"
-      ]
+      ],
+      en: {
+        role: "Front-end Engineer",
+        summary: "Making things move — and move just right.",
+        info: [{ label: "English name", value: "Kai" }, { label: "Expertise", value: "Interactive Web / Animation" }, { label: "Joined", value: "2021" }],
+        bio: ["Turns design mockups into websites and products people can actually use.", "Cares about every millisecond of smoothness, and about how every user feels."]
+      },
+      ja: {
+        role: "フロントエンドエンジニア",
+        summary: "画面を動かす、ちょうどいい具合に。",
+        info: [{ label: "英語名", value: "Kai" }, { label: "専門", value: "インタラクティブWeb / アニメーション" }, { label: "加入", value: "2021" }],
+        bio: ["デザインを、実際に使えるウェブサイトやプロダクトへと形にする。", "1ミリ秒の滑らかさにも、一人ひとりのユーザーの感覚にもこだわる。"]
+      }
     },
     {
       id: "ivy",
@@ -86,7 +124,19 @@ window.SITE_DATA = {
       ],
       bio: [
         "團隊與客戶之間的橋樑，負責時程、需求與所有的「然後呢？」。"
-      ]
+      ],
+      en: {
+        role: "Project Planner",
+        summary: "Making sure everything happens on time — and happens well.",
+        info: [{ label: "English name", value: "Ivy" }, { label: "Expertise", value: "Planning / Communication" }, { label: "Joined", value: "2021" }],
+        bio: ["The bridge between the team and our clients — in charge of schedules, requirements and every “what next?”."]
+      },
+      ja: {
+        role: "プロジェクトプランナー",
+        summary: "すべてを時間通りに、きちんと実現させる。",
+        info: [{ label: "英語名", value: "Ivy" }, { label: "専門", value: "企画 / コミュニケーション" }, { label: "加入", value: "2021" }],
+        bio: ["チームとクライアントの架け橋。スケジュール、要件、そしてすべての「それで次は？」を担当。"]
+      }
     },
     {
       id: "ray",
@@ -102,32 +152,21 @@ window.SITE_DATA = {
       bio: [
         "負責團隊所有的影像內容，從產品攝影到品牌短片。",
         "相信一張好照片，勝過一千字的說明。"
-      ]
-    }
-  ],
-
-  /* ---------- 主題專區 ---------- */
-  topics: [
-    {
-      title: "關於我們",
-      description: "我們是一個小而精的創意團隊，從品牌、設計到開發，陪你把想法完整地做出來。",
-      image: "",                 // 例如 "images/about.jpg"
-      buttonText: "認識團隊",
-      link: "#members"           // 按鈕連結：網址、站內頁面，或 "#members" 回到成員區
-    },
-    {
-      title: "我們的作品",
-      description: "每一個作品，都是一次與客戶一起找答案的過程。",
-      image: "",
-      buttonText: "查看作品",
-      link: "#"
-    },
-    {
-      title: "加入我們",
-      description: "如果你也相信好作品會說話，我們很想認識你。",
-      image: "",
-      buttonText: "聯絡我們",
-      link: "#"
+      ],
+      en: {
+        role: "Photography / Video",
+        summary: "Before the shutter, see the light.",
+        info: [{ label: "English name", value: "Ray" }, { label: "Expertise", value: "Photography / Editing" }, { label: "Joined", value: "2022" }],
+        bio: ["Handles all of the team's visual content, from product photography to brand films.", "Believes one good photo is worth a thousand words."]
+      },
+      ja: {
+        role: "撮影 / 映像",
+        summary: "シャッターを切る前に、光を見る。",
+        info: [{ label: "英語名", value: "Ray" }, { label: "専門", value: "撮影 / 編集" }, { label: "加入", value: "2022" }],
+        bio: ["製品撮影からブランドムービーまで、チームの映像コンテンツすべてを担当。", "一枚の良い写真は、千の言葉に勝ると信じている。"]
+      }
     }
   ]
+
+  /* 主題專區已搬到 data/topics.json */
 };
