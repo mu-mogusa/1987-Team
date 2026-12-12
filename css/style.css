@@ -107,7 +107,7 @@ html.leaving .curtain { transform: translateY(0); transition-delay: 0s; transiti
 .hero-inner { will-change: transform, opacity; }
 .hero-title {
   margin: .15em 0 .25em;
-  font-size: clamp(4.2rem, 17vw, 18rem);
+  font-size: clamp(4.2rem, 10vw, 12rem);
   font-weight: 800;
   line-height: .88;
   letter-spacing: -.055em;
