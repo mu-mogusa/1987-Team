@@ -9,7 +9,8 @@
   color-scheme: light;
   --bg: #f3ead8;                        /* 羊皮紙 */
   --bg-2: #ece1ca;                      /* 橫線紙（稍深的羊皮紙） */
-  --card: #faf4e6;                      /* 拍立得 / 相框白邊 */
+  --card: #fdfaf3;                      /* 拍立得 / 相框白邊（更白） */
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .24 0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");   /* 紙的纖維雜訊質感 */
   --frame: var(--card);                 /* 主題/個人頁相框邊、成員卡 */
   --member-card: var(--card);           /* 成員卡底色 */
   --frame-ink: var(--text);             /* 相框上的字 */
@@ -59,8 +60,9 @@ html[data-theme="dark"] {
   --bg: #2a3245;                        /* 夜晚的墨藍紙（不要太黑） */
   --bg-2: #30394d;
   --card: #353e52;
-  --frame: #a4a8b0;                     /* 深色主題：相框淺灰（主題圖、個人頁、成員卡） */
-  --member-card: #434d63;               /* 成員卡：比背景亮一階的藍灰，名字才能用亮色 */
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .11 0 0 0 0 .15 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .9 0 0 0 0 .82 0 0 0 .45 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");   /* 深色紙紋：深色纖維 + 淺色亮點 */
+  --frame: #646a7a;                     /* 深色主題：相框淺灰（主題圖、個人頁、成員卡） */
+  --member-card: #646a7a;               /* 成員卡：比背景亮一階的藍灰，名字才能用亮色 */
   --frame-ink: #f3ead8;                 /* 成員名字：亮米白 */
   --frame-ink-2: #d6e2f4;               /* 成員英文名：月光藍白 */
   --text: #ece3cf;
@@ -229,6 +231,7 @@ html.loaded .char > span { transform: none; }
 .hero-bottom { display: flex; justify-content: center; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
 .hero-subtitle {
   margin: 0; max-width: 600px;
+  font-family: "Iansui", var(--body);   /* 副標：芫荽 */
   font-size: clamp(1.1rem, 1.7vw, 1.4rem);
   color: rgba(243, 234, 216, .78);
   text-wrap: balance;   /* 斷行時兩行長度平均 */
@@ -444,7 +447,7 @@ html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
   padding: 12px 12px 0;
   border-radius: 2px;
   overflow: hidden;
-  background: var(--member-card);
+  background: var(--paper), var(--member-card);   /* 紙紋疊在卡片底色上 */
   box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 18px 28px -14px var(--shadow);
   transform-style: preserve-3d;
   transition: transform .9s var(--ease), box-shadow .6s;
@@ -511,7 +514,8 @@ html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
 .topic:nth-child(even) .topic-photo .tape { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .25) 0 6px, transparent 6px 12px), var(--tape-b); }
 .topic-media {
   position: relative; flex: 1; overflow: hidden; min-height: 60vh;
-  border: 14px solid var(--frame); border-bottom-width: 40px;
+  border: 14px solid transparent; border-bottom-width: 40px;
+  background: var(--paper) border-box, var(--frame) border-box;   /* 相框邊：底色 + 紙紋 */
 }
 
 /* ===== 按鈕：古書標籤的雙線框（外框細線 + 內縮一圈細線），墨藍實心；滑過只放大、不換顏色，點擊時彈下去 ===== */
@@ -592,7 +596,8 @@ html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
 .p-photo .tape { top: calc(12vh - 16px); left: calc(5vw + 14px); right: calc(3vw + 14px); background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .25) 0 6px, transparent 6px 12px), var(--tape-b); }
 .p-media {
   position: relative; flex: 1; overflow: hidden; min-height: 60vh;
-  border: 14px solid var(--frame); border-bottom-width: 48px;
+  border: 14px solid transparent; border-bottom-width: 48px;
+  background: var(--paper) border-box, var(--frame) border-box;
 }
 .p-info {
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
