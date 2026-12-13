@@ -10,7 +10,11 @@
   --bg: #f3ead8;                        /* 羊皮紙 */
   --bg-2: #ece1ca;                      /* 橫線紙（稍深的羊皮紙） */
   --card: #faf4e6;                      /* 拍立得 / 相框白邊 */
-  --frame: var(--card);                 /* 主題/個人頁相框邊 */
+  --frame: var(--card);                 /* 主題/個人頁相框邊、成員卡 */
+  --member-card: var(--card);           /* 成員卡底色 */
+  --frame-ink: var(--text);             /* 相框上的字 */
+  --dot-ink: var(--arrow);              /* 點點底主題的標題與線 */
+  --frame-ink-2: var(--yellow);         /* 相框上的英文名：古銅 */
   --text: #23293a;                      /* 墨水（帶藍的黑） */
   --soft: #4a4a52;
   --muted: #8a8172;
@@ -51,10 +55,13 @@ html:lang(ja) {
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #15171d;                        /* 夜晚的墨色紙 */
-  --bg-2: #1a1d24;
-  --card: #23262e;
-  --frame: #6e7178;                     /* 深色主題：相框灰 */
+  --bg: #2a3245;                        /* 夜晚的墨藍紙（不要太黑） */
+  --bg-2: #30394d;
+  --card: #353e52;
+  --frame: #a4a8b0;                     /* 深色主題：相框淺灰（主題圖、個人頁、成員卡） */
+  --member-card: #434d63;               /* 成員卡：比背景亮一階的藍灰，名字才能用亮色 */
+  --frame-ink: #f3ead8;                 /* 成員名字：亮米白 */
+  --frame-ink-2: #e0b673;               /* 成員英文名：金 */
   --text: #ece3cf;
   --soft: #c9bfa9;
   --muted: #8c8471;
@@ -63,9 +70,10 @@ html[data-theme="dark"] {
   --dot: rgba(236, 227, 207, .12);
   --grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M0 .5H26M.5 0V26' stroke='rgba(236,227,207,.11)' stroke-width='1' stroke-dasharray='4 2.5' fill='none'/%3E%3C/svg%3E");
   --rule: rgba(200, 170, 120, .12);
-  --arrow: #c8955a;
-  --bg-3: #181d27;
-  --dot-3: rgba(159, 179, 209, .16);
+  --arrow: #e0b673;                     /* 深色：亮金（黃） */
+  --bg-3: #54422d;                      /* 點點底主題：深咖啡 */
+  --dot-3: rgba(232, 190, 120, .22);     /* 金色點點 */
+  --dot-ink: #d6e2f4;                   /* 深咖啡底上的標題與線：淺藍（藍黃互搭） */
   --margin-line: rgba(200, 150, 90, .35);
   --hl: rgba(200, 150, 90, .3);
   --spot: rgba(255, 255, 255, .05);
@@ -74,8 +82,8 @@ html[data-theme="dark"] {
   --tape-b: rgba(110, 130, 170, .4);
   --shadow: rgba(0, 0, 0, .55);
   --accent: #9fb3d1;               /* 深色底上提亮的墨藍 */
-  --title-ink: #ece3cf;
-  --yellow: #c8955a;
+  --title-ink: #e0b673;                 /* 標題：金色，配墨藍底 = 藍黃互搭 */
+  --yellow: #e0b673;
 }
 
 * { box-sizing: border-box; }
@@ -135,6 +143,8 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   margin-right: 6px;
 }
 
+html[data-theme="dark"] .eyebrow { color: var(--accent); }   /* 深色：MEMBERS 字跟前面的方框符號同色 */
+
 /* 紙膠帶 */
 .tape {
   position: absolute; z-index: 5;
@@ -150,7 +160,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   position: fixed; inset: 0;
   z-index: 200;
   display: grid; place-items: center;
-  background: var(--text); color: var(--bg);
+  background: #23293a; color: #f3ead8;   /* 深淺色模式都用同一張墨藍卡片 */
   pointer-events: none;
   transform-origin: 100% 0;   /* 以右上角為軸：像發牌一樣，卡片從右上方轉下來蓋住螢幕 */
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .55);
@@ -432,7 +442,7 @@ html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
   padding: 12px 12px 0;
   border-radius: 2px;
   overflow: hidden;
-  background: var(--card);
+  background: var(--member-card);
   box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 18px 28px -14px var(--shadow);
   transform-style: preserve-3d;
   transition: transform .9s var(--ease), box-shadow .6s;
@@ -451,9 +461,9 @@ html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
   opacity: 0; transition: opacity .6s;
 }
 .member:hover .member-glare { opacity: 1; }
-.member-meta { position: relative; z-index: 3; padding: 16px 6px 20px; display: grid; justify-items: center; text-align: center; color: var(--text); transform: translateZ(30px); }
+.member-meta { position: relative; z-index: 3; padding: 16px 6px 20px; display: grid; justify-items: center; text-align: center; color: var(--frame-ink); transform: translateZ(30px); }
 .member-name { font-size: clamp(1.3rem, 1.6vw, 1.55rem); font-weight: 700; }
-.member-en { font-family: var(--display); font-size: 1.05rem; font-weight: 400; letter-spacing: .08em; color: var(--muted); }   /* 英文名：跟 1987 同字體 */
+.member-en { font-family: var(--display); font-size: 1.05rem; font-weight: 400; letter-spacing: .08em; color: var(--frame-ink-2); }   /* 英文名：跟 1987 同字體，古銅色 */
 .member-name, .member-en { transition: transform .8s var(--ease); }
 .member:hover .member-name, .member:hover .member-en { transform: translateY(-3px); }
 
@@ -488,9 +498,13 @@ html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
 .topic-line[data-reveal].in { clip-path: inset(0 0 0 0); }
 .topic-desc { margin: 0 0 12px; max-width: 540px; font-family: "Iansui", var(--body); font-size: clamp(1.08rem, 1.35vw, 1.25rem); color: var(--soft); text-indent: 2em; }   /* 說明文字：芫荽，段首空兩個全形字 */
 html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
-.topic:nth-child(odd) .topic-title { color: var(--arrow); }
-.topic:nth-child(odd) .topic-line[data-reveal] { background: var(--arrow); }   /* 藍底主題：字改深咖啡 */
+.topic:nth-child(odd) .topic-title { color: var(--dot-ink); }
+.topic:nth-child(odd) .topic-line[data-reveal] { background: var(--dot-ink); }   /* 藍底主題：字改深咖啡 */
 .topic:nth-child(odd) .topic-desc { color: color-mix(in srgb, var(--arrow) 88%, var(--bg-3)); }
+html[data-theme="dark"] .topic-desc { color: var(--text); }   /* 深色格子底：說明用米白，跟 MEMBERS 字同色 */
+html[data-theme="dark"] .topic:nth-child(even) .topic-title { color: var(--text); }   /* 標題也米白 */
+html[data-theme="dark"] .topic:nth-child(even) .topic-line[data-reveal] { background: var(--text); }   /* 分隔線也米白 */
+html[data-theme="dark"] .topic:nth-child(odd) .topic-desc { color: color-mix(in srgb, var(--dot-ink) 88%, var(--bg-3)); }   /* 咖啡底＝淺藍 */
 
 /* 貼上去的照片 */
 .topic-photo, .p-photo { filter: drop-shadow(0 16px 18px var(--shadow)); }   /* 陰影放外層，才不會被進場的 clip-path 裁掉 */
