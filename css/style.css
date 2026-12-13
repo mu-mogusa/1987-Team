@@ -13,7 +13,8 @@
   --frame: var(--card);                 /* 主題/個人頁相框邊、成員卡 */
   --member-card: var(--card);           /* 成員卡底色 */
   --frame-ink: var(--text);             /* 相框上的字 */
-  --dot-ink: var(--arrow);              /* 點點底主題的標題與線 */
+  --topic-ink: var(--title-ink);        /* 主題標題、分隔線：深藍 */
+  --topic-desc: color-mix(in srgb, var(--title-ink) 85%, transparent);   /* 主題說明：深藍稍淡 */
   --frame-ink-2: var(--yellow);         /* 相框上的英文名：古銅 */
   --text: #23293a;                      /* 墨水（帶藍的黑） */
   --soft: #4a4a52;
@@ -61,7 +62,7 @@ html[data-theme="dark"] {
   --frame: #a4a8b0;                     /* 深色主題：相框淺灰（主題圖、個人頁、成員卡） */
   --member-card: #434d63;               /* 成員卡：比背景亮一階的藍灰，名字才能用亮色 */
   --frame-ink: #f3ead8;                 /* 成員名字：亮米白 */
-  --frame-ink-2: #e0b673;               /* 成員英文名：金 */
+  --frame-ink-2: #d6e2f4;               /* 成員英文名：月光藍白 */
   --text: #ece3cf;
   --soft: #c9bfa9;
   --muted: #8c8471;
@@ -71,9 +72,10 @@ html[data-theme="dark"] {
   --grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M0 .5H26M.5 0V26' stroke='rgba(236,227,207,.11)' stroke-width='1' stroke-dasharray='4 2.5' fill='none'/%3E%3C/svg%3E");
   --rule: rgba(200, 170, 120, .12);
   --arrow: #e0b673;                     /* 深色：亮金（黃） */
-  --bg-3: #54422d;                      /* 點點底主題：深咖啡 */
+  --bg-3: #403222;                      /* 點點底主題：深咖啡 */
   --dot-3: rgba(232, 190, 120, .22);     /* 金色點點 */
-  --dot-ink: #d6e2f4;                   /* 深咖啡底上的標題與線：淺藍（藍黃互搭） */
+  --topic-ink: var(--text);             /* 主題標題、分隔線：淺黃（米白） */
+  --topic-desc: var(--text);            /* 主題說明：淺黃 */
   --margin-line: rgba(200, 150, 90, .35);
   --hl: rgba(200, 150, 90, .3);
   --spot: rgba(255, 255, 255, .05);
@@ -81,7 +83,7 @@ html[data-theme="dark"] {
   --tape-a: rgba(190, 140, 80, .5);
   --tape-b: rgba(110, 130, 170, .4);
   --shadow: rgba(0, 0, 0, .55);
-  --accent: #9fb3d1;               /* 深色底上提亮的墨藍 */
+  --accent: #ece3cf;               /* 深色：按鈕、MEMBERS 與符號都用淺黃（米白） */
   --title-ink: #e0b673;                 /* 標題：金色，配墨藍底 = 藍黃互搭 */
   --yellow: #e0b673;
 }
@@ -498,13 +500,9 @@ html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
 .topic-line[data-reveal].in { clip-path: inset(0 0 0 0); }
 .topic-desc { margin: 0 0 12px; max-width: 540px; font-family: "Iansui", var(--body); font-size: clamp(1.08rem, 1.35vw, 1.25rem); color: var(--soft); text-indent: 2em; }   /* 說明文字：芫荽，段首空兩個全形字 */
 html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
-.topic:nth-child(odd) .topic-title { color: var(--dot-ink); }
-.topic:nth-child(odd) .topic-line[data-reveal] { background: var(--dot-ink); }   /* 藍底主題：字改深咖啡 */
-.topic:nth-child(odd) .topic-desc { color: color-mix(in srgb, var(--arrow) 88%, var(--bg-3)); }
-html[data-theme="dark"] .topic-desc { color: var(--text); }   /* 深色格子底：說明用米白，跟 MEMBERS 字同色 */
-html[data-theme="dark"] .topic:nth-child(even) .topic-title { color: var(--text); }   /* 標題也米白 */
-html[data-theme="dark"] .topic:nth-child(even) .topic-line[data-reveal] { background: var(--text); }   /* 分隔線也米白 */
-html[data-theme="dark"] .topic:nth-child(odd) .topic-desc { color: color-mix(in srgb, var(--dot-ink) 88%, var(--bg-3)); }   /* 咖啡底＝淺藍 */
+.topic .topic-title { color: var(--topic-ink); }   /* 所有主題：標題、分隔線、說明同一色（淺色＝深藍、深色＝淺黃） */
+.topic .topic-line[data-reveal] { background: var(--topic-ink); }
+.topic .topic-desc { color: var(--topic-desc); }
 
 /* 貼上去的照片 */
 .topic-photo, .p-photo { filter: drop-shadow(0 16px 18px var(--shadow)); }   /* 陰影放外層，才不會被進場的 clip-path 裁掉 */
