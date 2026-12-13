@@ -87,7 +87,7 @@
   const enName = (p) => ((p.info || []).find((f) => f.label === "英文名") || {}).value || "";
   const roster = $("roster");
   roster.innerHTML = staff.map((p, i) => `
-    <a class="member" href="person.html?id=${encodeURIComponent(p.id)}" data-reveal style="--d:${i * 90}ms">
+    <${MEMBER_PAGES ? `a href="person.html?id=${encodeURIComponent(p.id)}"` : "div"} class="member" data-reveal style="--d:${i * 90}ms">
       <div class="member-card" data-tilt>
         <div class="member-media"><img src="${esc(imgOr(p.avatar, avatarFallback(p.name)))}" alt="${esc(p.name)}" loading="lazy" draggable="false"></div>
         <div class="member-glare"></div>
@@ -96,7 +96,7 @@
           <span class="member-en">${esc(enName(p))}</span>
         </div>
       </div>
-    </a>`).join("");
+    </${MEMBER_PAGES ? "a" : "div"}>`).join("");
 
   /* 名冊：箭頭、滑鼠拖曳 */
   const step = () => (roster.querySelector(".member")?.offsetWidth || 300) + 34;   // 34 = 卡片間距

@@ -17,6 +17,8 @@ const PALETTE = {
 const INK = "#1f3a5f";   // 墨藍
 const tone = (s) => hueOf(s) % 2 ? "navy" : "gold";
 const imgOr = (src, fallback) => (src && String(src).trim()) ? src : fallback;
+/* 成員個人頁是否開放：data.js 的 site.memberPages（true 開放 / false 鎖住） */
+const MEMBER_PAGES = !!(window.SITE_DATA && SITE_DATA.site && SITE_DATA.site.memberPages);
 
 /* ===== 多語言：中文（預設）/ English / 日本語，選擇記在 localStorage "lang" ===== */
 const LANGS = {

@@ -6,6 +6,7 @@
   const id = new URLSearchParams(location.search).get("id");
   const idx = staff.findIndex((p) => String(p.id) === id);
   const root = document.getElementById("profile");
+  if (!MEMBER_PAGES) { location.replace("index.html#members"); return; }   // 個人頁尚未開放：直接回首頁名冊
 
   if (idx < 0) {
     root.innerHTML = `
