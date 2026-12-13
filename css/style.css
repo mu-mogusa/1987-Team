@@ -10,6 +10,7 @@
   --bg: #f3ead8;                        /* 羊皮紙 */
   --bg-2: #ece1ca;                      /* 橫線紙（稍深的羊皮紙） */
   --card: #faf4e6;                      /* 拍立得 / 相框白邊 */
+  --frame: var(--card);                 /* 主題/個人頁相框邊 */
   --text: #23293a;                      /* 墨水（帶藍的黑） */
   --soft: #4a4a52;
   --muted: #8a8172;
@@ -53,6 +54,7 @@ html[data-theme="dark"] {
   --bg: #15171d;                        /* 夜晚的墨色紙 */
   --bg-2: #1a1d24;
   --card: #23262e;
+  --frame: #6e7178;                     /* 深色主題：相框灰 */
   --text: #ece3cf;
   --soft: #c9bfa9;
   --muted: #8c8471;
@@ -451,7 +453,7 @@ html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
 .member:hover .member-glare { opacity: 1; }
 .member-meta { position: relative; z-index: 3; padding: 16px 6px 20px; display: grid; justify-items: center; text-align: center; color: var(--text); transform: translateZ(30px); }
 .member-name { font-size: clamp(1.3rem, 1.6vw, 1.55rem); font-weight: 700; }
-.member-en { font-family: var(--hand); font-size: 1rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }   /* 英文名 */
+.member-en { font-family: var(--display); font-size: 1.05rem; font-weight: 400; letter-spacing: .08em; color: var(--muted); }   /* 英文名：跟 1987 同字體 */
 .member-name, .member-en { transition: transform .8s var(--ease); }
 .member:hover .member-name, .member:hover .member-en { transform: translateY(-3px); }
 
@@ -475,16 +477,20 @@ html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
   font-weight: 900; line-height: 1.15;   /* 中文標題走明體 Noto Serif TC，老上海感 */
   color: var(--title-ink);
 }
-.topic-head { width: fit-content; max-width: 100%; }   /* 寬度 = 標題寬，底下的線跟著對齊 */
+.topic-head { width: 100%; max-width: 540px; }   /* 跟說明文字框一樣寬，底下的分隔線跟著對齊 */
 .topic-line[data-reveal] {
   display: block; width: 100%; height: 3px; margin: 28px 0 32px;   /* 跟標題一樣長 */
-  background: var(--accent); border-radius: 3px;
+  background: var(--title-ink); border-radius: 3px;   /* 跟標題同色 */
   opacity: 1; filter: none; transform: none;
   clip-path: inset(0 100% 0 0);
   transition: clip-path 1.6s var(--ease-io) var(--d, 0s);
 }
 .topic-line[data-reveal].in { clip-path: inset(0 0 0 0); }
-.topic-desc { margin: 0 0 12px; max-width: 540px; font-size: clamp(1.08rem, 1.35vw, 1.25rem); color: var(--soft); }
+.topic-desc { margin: 0 0 12px; max-width: 540px; font-family: "Iansui", var(--body); font-size: clamp(1.08rem, 1.35vw, 1.25rem); color: var(--soft); text-indent: 2em; }   /* 說明文字：芫荽，段首空兩個全形字 */
+html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
+.topic:nth-child(odd) .topic-title { color: var(--arrow); }
+.topic:nth-child(odd) .topic-line[data-reveal] { background: var(--arrow); }   /* 藍底主題：字改深咖啡 */
+.topic:nth-child(odd) .topic-desc { color: color-mix(in srgb, var(--arrow) 88%, var(--bg-3)); }
 
 /* 貼上去的照片 */
 .topic-photo, .p-photo { filter: drop-shadow(0 16px 18px var(--shadow)); }   /* 陰影放外層，才不會被進場的 clip-path 裁掉 */
@@ -493,7 +499,7 @@ html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
 .topic:nth-child(even) .topic-photo .tape { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .25) 0 6px, transparent 6px 12px), var(--tape-b); }
 .topic-media {
   position: relative; flex: 1; overflow: hidden; min-height: 60vh;
-  border: 14px solid var(--card); border-bottom-width: 40px;
+  border: 14px solid var(--frame); border-bottom-width: 40px;
 }
 
 /* ===== 按鈕：古書標籤的雙線框（外框細線 + 內縮一圈細線），墨藍實心；滑過只放大、不換顏色，點擊時彈下去 ===== */
@@ -574,7 +580,7 @@ html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
 .p-photo .tape { top: calc(12vh - 16px); left: calc(5vw + 14px); right: calc(3vw + 14px); background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .25) 0 6px, transparent 6px 12px), var(--tape-b); }
 .p-media {
   position: relative; flex: 1; overflow: hidden; min-height: 60vh;
-  border: 14px solid var(--card); border-bottom-width: 48px;
+  border: 14px solid var(--frame); border-bottom-width: 48px;
 }
 .p-info {
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
