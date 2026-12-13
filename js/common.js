@@ -246,6 +246,7 @@ const Motion = (() => {
   /* 換頁轉場 */
   function transitions() {
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("loaded")));
+    setTimeout(() => { root.style.background = ""; }, 1500);   // 布幕收走後，拿掉開場時暫塗的底色
     addEventListener("pageshow", (e) => { if (e.persisted) root.classList.remove("leaving"); });
     if (reduce) return;
     document.addEventListener("click", (e) => {
@@ -258,6 +259,7 @@ const Motion = (() => {
       if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
       e.preventDefault();
       root.classList.add("leaving");
+      try { sessionStorage.setItem("nav", "1"); } catch (err) {}
       setTimeout(() => { location.href = a.href; }, 750);
     });
   }
@@ -290,6 +292,7 @@ const Motion = (() => {
           close();
           if (reduce) return location.reload();
           root.classList.add("leaving");
+          try { sessionStorage.setItem("nav", "1"); } catch (err) {}
           setTimeout(() => location.reload(), 750);
         });
       });

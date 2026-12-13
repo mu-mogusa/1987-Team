@@ -1,44 +1,30 @@
 [
   {
-    "title": "關於我們",
-    "description": "我們是一個小而精的創意團隊，從品牌、設計到開發，陪你把想法完整地做出來。",
-    "image": "",
-    "link": "#members",
+    "title": "魔法研究生☆大冒險",
+    "description": "一款課堂用的多人角色扮演遊戲，帶大家體驗現實治療理論。每位學生用手機或電腦加入、抽一張任務卡，在每一幕故事裡做出選擇，承擔 HP 與 SAN 的代價。最後看誰完成了自己的目標，再一起討論選擇背後的需求與後果。",
+    "image": "images/topics/magic-grad-adventure.png",
+    "link": "https://campus-valuation-premium-august.trycloudflare.com/",
     "en": {
-      "title": "About Us",
-      "description": "We're a small, focused creative team — from branding and design to development, we help bring your ideas fully to life."
+      "title": "Magic Graduate ☆ Adventure",
+      "description": "A multiplayer classroom RPG that brings Reality Therapy to life. Students join from a phone or computer and draw a secret mission card. In every scene they make choices that cost HP and SAN. At the end, the class sees who reached their goal and talks about the needs and consequences behind each choice."
     },
     "ja": {
-      "title": "私たちについて",
-      "description": "少数精鋭のクリエイティブチーム。ブランド、デザインから開発まで、あなたのアイデアを最後まで形にします。"
+      "title": "魔法研究生☆大冒険",
+      "description": "リアリティセラピーを体験できる、授業向けのマルチプレイRPG。学生はスマホやパソコンから参加して任務カードを1枚引き、各シーンで選択をしてHPとSANの代償を負います。最後に誰が目標を達成したかを確かめ、選択の裏にある欲求と結果をみんなで話し合います。"
     }
   },
   {
-    "title": "我們的作品",
-    "description": "每一個作品，都是一次與客戶一起找答案的過程。",
-    "image": "",
-    "link": "#",
+    "title": "幽名犬心 Pet Cafe",
+    "description": "一場為拯救寵物餐廳而展開的奇幻冒險。與狗狗建立羈絆、挑戰重重關卡、蒐集線索，揭開魔王與公主之間不為人知的秘密。適合 2～4 人遊玩的 CoC 7th 歡樂向 TRPG 劇本，遊玩時間約 3 小時。",
+    "image": "images/topics/pet-cafe.png",
+    "link": "https://ruby-cheddar-046.notion.site/Pet-Cafe-2db8b0b9bca88015b029f00c179b0287",
     "en": {
-      "title": "Our Work",
-      "description": "Every project is a journey of finding answers together with our clients."
+      "title": "幽名犬心 Pet Cafe",
+      "description": "A whimsical adventure to save a struggling pet cafe. Bond with your canine companions, overcome challenges, gather clues, and uncover the hidden secret between the Demon King and the princess. A lighthearted Call of Cthulhu 7th Edition TRPG scenario for 2–4 players, with an estimated playtime of 3 hours."
     },
     "ja": {
-      "title": "私たちの作品",
-      "description": "一つひとつの作品は、クライアントと共に答えを探す旅です。"
-    }
-  },
-  {
-    "title": "加入我們",
-    "description": "如果你也相信好作品會說話，我們很想認識你。",
-    "image": "",
-    "link": "#",
-    "en": {
-      "title": "Join Us",
-      "description": "If you also believe good work speaks for itself, we'd love to meet you."
-    },
-    "ja": {
-      "title": "仲間になる",
-      "description": "良い作品は自ら語ると信じるなら、ぜひお会いしたいです。"
+      "title": "幽名犬心 Pet Cafe",
+      "description": "経営難に陥ったペットカフェを救うために始まる、愉快で不思議な冒険。犬たちとの絆を深め、数々の試練を乗り越え、手がかりを集めながら、魔王と姫の間に隠された秘密を解き明かそう。2～4人向け、プレイ時間約3時間のクトゥルフ神話TRPG第7版シナリオです。"
     }
   }
 ]

@@ -140,15 +140,17 @@
     return `
     <article class="topic${i % 2 ? " reverse" : ""}">
       <div class="topic-text">
-        <h3 class="topic-title" data-reveal style="--d:80ms">${esc(title)}</h3>
-        <span class="topic-line" data-reveal style="--d:180ms"></span>
+        <div class="topic-head">
+          <h3 class="topic-title" data-reveal style="--d:80ms">${esc(title)}</h3>
+          <span class="topic-line" data-reveal style="--d:180ms"></span>
+        </div>
         ${desc.map((d, j) => `<p class="topic-desc" data-reveal style="--d:${240 + j * 80}ms">${esc(d)}</p>`).join("")}
         ${btn}
       </div>
       <div class="topic-photo">
         <span class="tape" aria-hidden="true"></span>
-        <div class="topic-media" data-reveal="clip" data-parallax-box>
-          <div class="media-zoom"><img src="${esc(imgOr(t.image, imageFallback(t.title + i)))}" alt="${esc(title)}" loading="lazy" data-parallax="0.12"></div>
+        <div class="topic-media" data-reveal="clip">
+          <div class="media-zoom"><img src="${esc(imgOr(t.image, imageFallback(t.title + i)))}" alt="${esc(title)}" loading="lazy"></div>
         </div>
       </div>
     </article>`;

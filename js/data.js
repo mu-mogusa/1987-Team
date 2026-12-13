@@ -28,13 +28,13 @@ window.SITE_DATA = {
   /* ---------- 成員名冊 ---------- */
   staff: [
     {
-      id: "leo",                                // 網址用的代號（英數字，不可重複）
-      name: "林子豪",
+      id: "mogusa",                                // 網址用的代號（英數字，不可重複）
+      name: "茂谷紗 姆",
       role: "創辦人 / 創意總監",
-      avatar: "",                               // 照片，例如 "images/leo.jpg"
+      avatar: "images/member/mogusa.webp",                               // 照片，例如 "images/leo.jpg"
       summary: "把模糊的想法，變成清楚的方向。",   // 一句話簡介
       info: [                                   // 個人資料欄位，可自由增減
-        { label: "英文名", value: "Leo" },
+        { label: "英文名", value: "Mogusa Mu" },
         { label: "專長", value: "品牌策略" },
         { label: "加入", value: "2019" }
       ],
@@ -45,24 +45,24 @@ window.SITE_DATA = {
       en: {
         role: "Founder / Creative Director",
         summary: "Turning vague ideas into a clear direction.",
-        info: [{ label: "English name", value: "Leo" }, { label: "Expertise", value: "Brand Strategy" }, { label: "Joined", value: "2019" }],
+        info: [{ label: "English name", value: "Mogusa Mu" }, { label: "Expertise", value: "Brand Strategy" }, { label: "Joined", value: "2019" }],
         bio: ["The founder of 1987 Team, guiding the overall direction and creative quality.", "Believes every project deserves care — from the first meeting to the very last pixel."]
       },
       ja: {
         role: "創業者 / クリエイティブディレクター",
         summary: "ぼんやりした発想を、はっきりした方向へ。",
-        info: [{ label: "英語名", value: "Leo" }, { label: "専門", value: "ブランド戦略" }, { label: "加入", value: "2019" }],
+        info: [{ label: "英語名", value: "Mogusa Mu" }, { label: "専門", value: "ブランド戦略" }, { label: "加入", value: "2019" }],
         bio: ["1987 Team の発起人。チーム全体の方向性とクリエイティブの品質を担う。", "最初の打ち合わせから最後の1ピクセルまで、すべてのプロジェクトに真剣に向き合う。"]
       }
     },
     {
-      id: "mia",
-      name: "陳若晴",
+      id: "yeee",
+      name: "亞音",
       role: "視覺設計師",
-      avatar: "",
+      avatar: "images/member/yeee.webp",
       summary: "用排版說故事的人。",
       info: [
-        { label: "英文名", value: "Mia" },
+        { label: "英文名", value: "Yeee" },
         { label: "專長", value: "視覺 / 動態設計" },
         { label: "加入", value: "2020" }
       ],
@@ -73,24 +73,24 @@ window.SITE_DATA = {
       en: {
         role: "Visual Designer",
         summary: "Someone who tells stories through layout.",
-        info: [{ label: "English name", value: "Mia" }, { label: "Expertise", value: "Visual / Motion Design" }, { label: "Joined", value: "2020" }],
+        info: [{ label: "English name", value: "Yeee" }, { label: "Expertise", value: "Visual / Motion Design" }, { label: "Joined", value: "2020" }],
         bio: ["Leads brand visuals, interface design and motion graphics.", "Finds answers in white space, and believes care for detail makes work memorable."]
       },
       ja: {
         role: "ビジュアルデザイナー",
         summary: "レイアウトで物語を語る人。",
-        info: [{ label: "英語名", value: "Mia" }, { label: "専門", value: "ビジュアル / モーションデザイン" }, { label: "加入", value: "2020" }],
+        info: [{ label: "英語名", value: "Yeee" }, { label: "専門", value: "ビジュアル / モーションデザイン" }, { label: "加入", value: "2020" }],
         bio: ["ブランドビジュアル、UIデザイン、モーショングラフィックスを担当。", "余白の中に答えを探し、細部へのこだわりが作品を記憶に残すと信じている。"]
       }
     },
     {
-      id: "kai",
-      name: "王凱",
+      id: "liwei",
+      name: "立委",
       role: "前端工程師",
-      avatar: "",
+      avatar: "images/member/liwei.webp",
       summary: "讓畫面動起來，而且動得剛剛好。",
       info: [
-        { label: "英文名", value: "Kai" },
+        { label: "英文名", value: "Li Wei" },
         { label: "專長", value: "互動網頁 / 動畫" },
         { label: "加入", value: "2021" }
       ],
@@ -101,51 +101,24 @@ window.SITE_DATA = {
       en: {
         role: "Front-end Engineer",
         summary: "Making things move — and move just right.",
-        info: [{ label: "English name", value: "Kai" }, { label: "Expertise", value: "Interactive Web / Animation" }, { label: "Joined", value: "2021" }],
+        info: [{ label: "English name", value: "Li Wei" }, { label: "Expertise", value: "Interactive Web / Animation" }, { label: "Joined", value: "2021" }],
         bio: ["Turns design mockups into websites and products people can actually use.", "Cares about every millisecond of smoothness, and about how every user feels."]
       },
       ja: {
         role: "フロントエンドエンジニア",
         summary: "画面を動かす、ちょうどいい具合に。",
-        info: [{ label: "英語名", value: "Kai" }, { label: "専門", value: "インタラクティブWeb / アニメーション" }, { label: "加入", value: "2021" }],
+        info: [{ label: "英語名", value: "Li Wei" }, { label: "専門", value: "インタラクティブWeb / アニメーション" }, { label: "加入", value: "2021" }],
         bio: ["デザインを、実際に使えるウェブサイトやプロダクトへと形にする。", "1ミリ秒の滑らかさにも、一人ひとりのユーザーの感覚にもこだわる。"]
       }
     },
     {
-      id: "ivy",
-      name: "張以薇",
-      role: "專案企劃",
-      avatar: "",
-      summary: "讓每件事都準時、而且好好地發生。",
-      info: [
-        { label: "英文名", value: "Ivy" },
-        { label: "專長", value: "企劃 / 溝通" },
-        { label: "加入", value: "2021" }
-      ],
-      bio: [
-        "團隊與客戶之間的橋樑，負責時程、需求與所有的「然後呢？」。"
-      ],
-      en: {
-        role: "Project Planner",
-        summary: "Making sure everything happens on time — and happens well.",
-        info: [{ label: "English name", value: "Ivy" }, { label: "Expertise", value: "Planning / Communication" }, { label: "Joined", value: "2021" }],
-        bio: ["The bridge between the team and our clients — in charge of schedules, requirements and every “what next?”."]
-      },
-      ja: {
-        role: "プロジェクトプランナー",
-        summary: "すべてを時間通りに、きちんと実現させる。",
-        info: [{ label: "英語名", value: "Ivy" }, { label: "専門", value: "企画 / コミュニケーション" }, { label: "加入", value: "2021" }],
-        bio: ["チームとクライアントの架け橋。スケジュール、要件、そしてすべての「それで次は？」を担当。"]
-      }
-    },
-    {
-      id: "ray",
-      name: "許睿",
+      id: "after",
+      name: "After",
       role: "攝影 / 影像",
-      avatar: "",
+      avatar: "images/member/after.webp",
       summary: "按下快門前，先看見光。",
       info: [
-        { label: "英文名", value: "Ray" },
+        { label: "英文名", value: "After" },
         { label: "專長", value: "攝影 / 剪輯" },
         { label: "加入", value: "2022" }
       ],
@@ -156,14 +129,41 @@ window.SITE_DATA = {
       en: {
         role: "Photography / Video",
         summary: "Before the shutter, see the light.",
-        info: [{ label: "English name", value: "Ray" }, { label: "Expertise", value: "Photography / Editing" }, { label: "Joined", value: "2022" }],
+        info: [{ label: "English name", value: "After" }, { label: "Expertise", value: "Photography / Editing" }, { label: "Joined", value: "2022" }],
         bio: ["Handles all of the team's visual content, from product photography to brand films.", "Believes one good photo is worth a thousand words."]
       },
       ja: {
         role: "撮影 / 映像",
         summary: "シャッターを切る前に、光を見る。",
-        info: [{ label: "英語名", value: "Ray" }, { label: "専門", value: "撮影 / 編集" }, { label: "加入", value: "2022" }],
+        info: [{ label: "英語名", value: "After" }, { label: "専門", value: "撮影 / 編集" }, { label: "加入", value: "2022" }],
         bio: ["製品撮影からブランドムービーまで、チームの映像コンテンツすべてを担当。", "一枚の良い写真は、千の言葉に勝ると信じている。"]
+      }
+    },
+    {
+      id: "mrmoon",
+      name: "月亮先生",
+      role: "專案企劃",
+      avatar: "images/member/mrmoon.webp",
+      summary: "讓每件事都準時、而且好好地發生。",
+      info: [
+        { label: "英文名", value: "Mr. Moon" },
+        { label: "專長", value: "企劃 / 溝通" },
+        { label: "加入", value: "2021" }
+      ],
+      bio: [
+        "團隊與客戶之間的橋樑，負責時程、需求與所有的「然後呢？」。"
+      ],
+      en: {
+        role: "Project Planner",
+        summary: "Making sure everything happens on time — and happens well.",
+        info: [{ label: "English name", value: "Mr. Moon" }, { label: "Expertise", value: "Planning / Communication" }, { label: "Joined", value: "2021" }],
+        bio: ["The bridge between the team and our clients — in charge of schedules, requirements and every “what next?”."]
+      },
+      ja: {
+        role: "プロジェクトプランナー",
+        summary: "すべてを時間通りに、きちんと実現させる。",
+        info: [{ label: "英語名", value: "Mr. Moon" }, { label: "専門", value: "企画 / コミュニケーション" }, { label: "加入", value: "2021" }],
+        bio: ["チームとクライアントの架け橋。スケジュール、要件、そしてすべての「それで次は？」を担当。"]
       }
     }
   ]

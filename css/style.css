@@ -77,6 +77,9 @@ html[data-theme="dark"] {
 }
 
 * { box-sizing: border-box; }
+/* 隱藏右側捲軸（仍可正常捲動）：避免換頁前後畫面寬度不同，轉場卡片位置跳動 */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
@@ -147,18 +150,17 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   display: grid; place-items: center;
   background: var(--text); color: var(--bg);
   pointer-events: none;
+  transform-origin: 100% 0;   /* 以右上角為軸：像發牌一樣，卡片從右上方轉下來蓋住螢幕 */
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .55);
   transition: transform 1.1s var(--ease-io);
 }
 .curtain-logo {
   font-family: var(--display);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 400;
-  opacity: 0;
-  animation: logoIn .7s var(--ease) .05s forwards;
 }
-@keyframes logoIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-html.loaded .curtain { transform: translateY(-100%); transition-delay: .25s; }
-html.leaving .curtain { transform: translateY(0); transition-delay: 0s; transition-duration: .75s; }
+html.loaded .curtain { transform: translate(12%, -106%) rotate(20deg); box-shadow: none; transition: transform 1.1s var(--ease-io) .25s, box-shadow 0s 1.4s; }   /* 開場：轉回右上方收走；收完再拿掉陰影，免得陰影露在螢幕頂端 */
+html.leaving .curtain { transform: none; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .55); transition: transform .75s cubic-bezier(.22, .9, .3, 1), box-shadow 0s; }   /* 換頁：從右上轉下來蓋住 */
 
 /* ===== 主視覺 ===== */
 .hero {
@@ -292,6 +294,7 @@ html.loaded .fade-up { opacity: 1; transform: none; }
 .media-zoom { position: absolute; inset: 0; overflow: hidden; transform: scale(1.06); transition: transform 1.6s var(--ease); }
 .in > .media-zoom { transform: scale(1); }
 .media-zoom img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); will-change: transform; }
+.topic-media .media-zoom img { transform: none; will-change: auto; }   /* 主題圖片不做捲動視差：固定不動，也不用預留放大的邊 */
 
 /* ===== 成員名冊：貼在筆記本上的拍立得 ===== */
 .roster-section { padding-top: 7vh; padding-bottom: 10vh; }
@@ -468,12 +471,13 @@ html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
 .topic-title {
   margin: .4em 0 0;
   font-family: var(--display);
-  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
   font-weight: 900; line-height: 1.15;   /* 中文標題走明體 Noto Serif TC，老上海感 */
   color: var(--title-ink);
 }
+.topic-head { width: fit-content; max-width: 100%; }   /* 寬度 = 標題寬，底下的線跟著對齊 */
 .topic-line[data-reveal] {
-  display: block; width: min(100%, 420px); height: 3px; margin: 28px 0 32px;
+  display: block; width: 100%; height: 3px; margin: 28px 0 32px;   /* 跟標題一樣長 */
   background: var(--accent); border-radius: 3px;
   opacity: 1; filter: none; transform: none;
   clip-path: inset(0 100% 0 0);
