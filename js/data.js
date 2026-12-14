@@ -22,7 +22,7 @@ window.SITE_DATA = {
     title: "1987 Team",
     subtitle: "我們各自從遙遠的星系出發，在同一片夜空下相遇。這裡記下每一顆星的名字，和我們一起點亮的光。",
     bannerImage: "",                         // 主視覺背景圖，例如 "images/banner.jpg"，留空為動態漸層
-    memberPages: false,                      // 能不能點進成員個人頁：false = 鎖住，true = 開放
+    memberPages: true,                       // 能不能點進成員個人頁：false = 鎖住，true = 開放
     en: { subtitle: "We set out from distant galaxies and met beneath the same night sky. Here we keep the name of every star, and the light we kindle together." },
     ja: { subtitle: "私たちはそれぞれ遠い銀河から旅立ち、同じ夜空の下で出会った。ここに、一つひとつの星の名前と、共に灯した光を記す。" }
   },
