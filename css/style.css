@@ -10,6 +10,9 @@
   --bg: #f3ead8;                        /* 羊皮紙 */
   --bg-2: #ece1ca;                      /* 橫線紙（稍深的羊皮紙） */
   --card: #fdfaf3;                      /* 拍立得 / 相框白邊（更白） */
+  --slip: #ffffff;                      /* 基本資料紙條底色 */
+  --slip-line: #ffffff;                 /* 基本資料紙條白框 */
+  --marker: rgba(255, 214, 64, .38);     /* 成員的話：螢光筆 */
   --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .24 0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");   /* 紙的纖維雜訊質感 */
   --frame: var(--card);                 /* 主題/個人頁相框邊、成員卡 */
   --member-card: var(--card);           /* 成員卡底色 */
@@ -21,6 +24,7 @@
   --soft: #4a4a52;
   --muted: #8a8172;
   --line: rgba(35, 41, 58, .2);
+  --dash-img: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2712%27%20height%3D%278%27%3E%3Crect%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27rgba%28255%2C255%2C255%2C.5%29%27/%3E%3Crect%20y%3D%273%27%20width%3D%276%27%20height%3D%272%27%20fill%3D%27rgba%2835%2C41%2C58%2C.2%29%27/%3E%3C/svg%3E");   /* 虛線分隔線：細虛線在中間，上下一圈半透明白底 */
   --line-strong: #23293a;
   --dot: rgba(35, 41, 58, .15);         /* 子彈筆記點陣 */
   --grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M0 .5H26M.5 0V26' stroke='rgba(35,41,58,.17)' stroke-width='1' stroke-dasharray='4 2.5' fill='none'/%3E%3C/svg%3E");   /* 背景虛線方格 */
@@ -34,6 +38,10 @@
   --fade-end: #d6c8a8;
   --tape-a: rgba(168, 116, 58, .6);     /* 紙膠帶：古銅 */
   --tape-b: rgba(31, 58, 95, .55);      /* 紙膠帶：墨藍 */
+  --tape-odd: var(--tape-b);            /* 主題區塊：藍底配藍膠帶 */
+  --kraft: #b48d62;                     /* 牛皮紙信封 */
+  --flap: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%200L34%2050L0%20100Z%27%20fill%3D%27rgba%2870%2C40%2C12%2C.10%29%27%20stroke%3D%27rgba%2870%2C40%2C12%2C.45%29%27%20stroke-width%3D%271.5%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3C/svg%3E");   /* 信封封口斜線（開口在左側） */
+  --tape-even: var(--tape-a);           /* 黃底（格子）配黃膠帶 */
   --shadow: rgba(60, 40, 20, .25);
   --accent: #1f3a5f;               /* 主色：墨藍，可自行更換 */
   --yellow: #a8743a;               /* 輔色：古銅 */
@@ -60,6 +68,9 @@ html[data-theme="dark"] {
   --bg: #2a3245;                        /* 夜晚的墨藍紙（不要太黑） */
   --bg-2: #30394d;
   --card: #353e52;
+  --slip: #414b61;
+  --slip-line: rgba(255, 255, 255, .55);
+  --marker: rgba(232, 176, 80, .28);
   --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .11 0 0 0 0 .15 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .9 0 0 0 0 .82 0 0 0 .45 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");   /* 深色紙紋：深色纖維 + 淺色亮點 */
   --frame: #646a7a;                     /* 深色主題：相框淺灰（主題圖、個人頁、成員卡） */
   --member-card: #646a7a;               /* 成員卡：比背景亮一階的藍灰，名字才能用亮色 */
@@ -69,6 +80,7 @@ html[data-theme="dark"] {
   --soft: #c9bfa9;
   --muted: #8c8471;
   --line: rgba(236, 227, 207, .16);
+  --dash-img: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2712%27%20height%3D%278%27%3E%3Crect%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27rgba%28255%2C255%2C255%2C.5%29%27/%3E%3Crect%20y%3D%273%27%20width%3D%276%27%20height%3D%272%27%20fill%3D%27rgba%28236%2C227%2C207%2C.16%29%27/%3E%3C/svg%3E");
   --line-strong: #ece3cf;
   --dot: rgba(236, 227, 207, .12);
   --grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M0 .5H26M.5 0V26' stroke='rgba(236,227,207,.11)' stroke-width='1' stroke-dasharray='4 2.5' fill='none'/%3E%3C/svg%3E");
@@ -84,6 +96,10 @@ html[data-theme="dark"] {
   --fade-end: #4a4438;
   --tape-a: rgba(190, 140, 80, .5);
   --tape-b: rgba(110, 130, 170, .4);
+  --tape-odd: var(--tape-a);            /* 深色主題：點點底是咖啡色，配黃膠帶 */
+  --kraft: #7a5c3c;
+  --flap: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%200L34%2050L0%20100Z%27%20fill%3D%27rgba%2820%2C12%2C4%2C.14%29%27%20stroke%3D%27rgba%2820%2C12%2C4%2C.55%29%27%20stroke-width%3D%271.5%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3C/svg%3E");
+  --tape-even: var(--tape-b);           /* 格子底是深藍，配藍膠帶 */
   --shadow: rgba(0, 0, 0, .55);
   --accent: #ece3cf;               /* 深色：按鈕、MEMBERS 與符號都用淺黃（米白） */
   --title-ink: #e0b673;                 /* 標題：金色，配墨藍底 = 藍黃互搭 */
@@ -268,6 +284,52 @@ html.loaded .fade-up { opacity: 1; transform: none; }
 .mq-outline { color: transparent; -webkit-text-stroke: 1px #f3ead8; opacity: .35; }
 .mq-star { color: var(--yellow); opacity: .75; font-size: .5em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
+.p-marquee {   /* 成員頁最上方的紙膠帶跑馬燈：實心墨藍（跟首頁疊在星空上看到的顏色一樣），比首頁小一號 */
+  --mq-fs: clamp(1.3rem, 2.6vw, 2.2rem); --mq-h: calc(var(--mq-fs) + 30px); margin-top: 10vh;   /* 跟上面的資訊卡拉開距離 */
+  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .025) 0 8px, transparent 8px 16px), #22324f;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.p-marquee .mq-solid { font-weight: 900; }   /* 中文名字用跟標題一樣的粗明體 */
+.p-marquee .marquee-track { animation-duration: 46s; }
+
+/* 社群連結：跑馬燈下面一條滿版凹槽，白色卡紙底，像展示櫃；方塊一顆顆立在凹槽底部 */
+.p-social { --groove: var(--slip); }   /* 白色卡紙 */
+.p-social {
+  position: relative; padding: 22px var(--pad) 14px;
+  background:   /* 展示櫃打光＋極淡方格：上方一道柔光往下灑、越往底越暗，底下墊一層淡化的虛線方格 */
+    radial-gradient(ellipse 60% 120% at 50% 0%, color-mix(in srgb, #fff 45%, transparent), transparent 70%),
+    linear-gradient(to bottom, transparent 45%, color-mix(in srgb, var(--text) 9%, transparent)),
+    linear-gradient(color-mix(in srgb, var(--groove) 50%, transparent), color-mix(in srgb, var(--groove) 50%, transparent)),
+    var(--grid) 50% 0 / 26px 26px,
+    var(--paper), var(--groove);
+  box-shadow: inset 0 8px 10px -7px var(--shadow), inset 0 -8px 10px -7px var(--shadow);   /* 上下內陰影＝凹下去 */
+}
+.p-social::before {   /* 底部邊界一道車縫線，跟頁尾、分隔線同款（--dash-img） */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 0; z-index: 1; pointer-events: none;   /* 往下移到凹槽外，上緣貼齊凹槽底邊 */
+  border-bottom: 8px solid; border-image: var(--dash-img) 0 0 100% 0 / 0 0 8px 0 repeat;
+}
+.p-social-card { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 12px; }   /* 緊密排列，底部齊平立在凹槽底 */
+.s-item { position: relative; display: inline-flex; color: var(--text); text-decoration: none; }
+.s-item::before {   /* 方塊落在凹槽底的影子：抬起來就變淡變小 */
+  content: ""; position: absolute; left: 8%; right: 8%; bottom: -3px; height: 8px; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, #000 30%, transparent), transparent);
+  transition: opacity .4s, scale .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+.s-tile {   /* 圓角方塊：上緣受光、下緣一道厚度，像立在檯面上的積木 */
+  position: relative; display: grid; place-items: center; width: 116px; height: 116px; border-radius: 10px 10px 6px 6px;
+  background: var(--accent); color: var(--bg);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.3), inset 0 -7px 0 rgba(0,0,0,.16);
+  transition: translate .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+.s-tile svg { width: 58px; height: 58px; margin-bottom: 6px; filter: drop-shadow(0 2px 1px rgba(0,0,0,.18)); }
+/* 品牌色：原色混一點白，淡一點、配紙張；圖示維持白色 */
+.s-tile[style*="--brand"] { background: color-mix(in srgb, var(--brand) 72%, #fff); color: #fff; }
+.s-tile[style*="--brand"] svg { width: 60px; height: 60px; }
+.s-tile.s-instagram { background: linear-gradient(45deg, #ffd776, #f77d6b 35%, #e5528f 62%, #a768d6); }   /* IG 官方漸層，調淡 */
+.s-item:hover .s-tile { translate: 0 -14px; }   /* 滑過：直直往上抬，不轉 */
+.s-item:hover::before { opacity: .45; scale: .75; }
+a.s-item:active .s-tile { translate: 0 -4px; transition-duration: .1s; }
+.s-item.is-off { opacity: .45; cursor: default; }   /* 還沒填網址 */
 
 /* ===== 區塊標題 ===== */
 .section { padding: 15vh var(--pad); }
@@ -300,8 +362,7 @@ html.loaded .fade-up { opacity: 1; transform: none; }
   100% { opacity: 1; transform: none; }
 }
 /* 紙膠帶：照片往上滑的同時，由左往右拉開貼上 */
-.tape, .member::after { clip-path: inset(0 100% 0 0); }
-.member.in::after { animation: tapeWipe .5s calc(var(--d, 0s) + .25s) cubic-bezier(.4, 0, .2, 1) both; }
+.tape { clip-path: inset(0 100% 0 0); }
 /* 主題照片 / 個人頁照片的膠帶在外層：跟著照片一起滑上來，同時由左往右拉開 */
 .topic-photo .tape, .p-photo .tape { opacity: 0; }
 .topic-photo:has(.in) .tape, .p-photo:has(.in) .tape {
@@ -315,17 +376,32 @@ html.loaded .fade-up { opacity: 1; transform: none; }
 
 /* ===== 成員名冊：貼在筆記本上的拍立得 ===== */
 .roster-section { padding-top: 7vh; padding-bottom: 10vh; }
-.head-actions { display: flex; align-items: center; gap: 28px; }
+/* 語言＋深淺色：兩顆連成一塊，中間虛線隔開；外框、內圈細框、陰影都畫在整組上 */
+.head-actions {
+  position: relative; display: flex; align-items: center; gap: 0;
+  border-radius: 6px; box-shadow: 0 2px 4px -1px var(--shadow), 0 10px 18px -8px var(--shadow);
+}
+.head-actions::after {   /* 整組共用一圈內細框 */
+  content: ""; position: absolute; inset: 6px; border-radius: 2px; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--bg) 55%, transparent);
+}
 .theme-toggle { position: relative; }
-/* 深淺色切換、語言切換：深色實心為主；滑過只放大，不換顏色 */
 .circle-btn.theme-toggle, .circle-btn.lang-btn {
   background: var(--accent); border-color: var(--accent); color: var(--bg);
-  outline: 1px solid color-mix(in srgb, var(--bg) 55%, transparent);   /* 內圈細框，和「認識團隊」按鈕同款 */
-  outline-offset: -6px;
-  transition: scale .45s cubic-bezier(.34, 1.56, .64, 1), box-shadow .45s;
+  box-shadow: none; transition: none;
 }
-.circle-btn.theme-toggle:hover, .circle-btn.lang-btn:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); scale: 1.08; }
-.circle-btn.theme-toggle:active, .circle-btn.lang-btn:active { scale: .95; transition-duration: .12s; }
+.circle-btn.lang-btn { border-radius: 6px 0 0 6px; }
+.circle-btn.theme-toggle { border-radius: 0 6px 6px 0; border-left: 0; }
+.circle-btn.theme-toggle::before {   /* 中間的虛線 */
+  content: ""; position: absolute; left: 0; top: 6px; bottom: 6px;
+  border-left: 1px dashed color-mix(in srgb, var(--bg) 55%, transparent);
+}
+.circle-btn.theme-toggle:hover, .circle-btn.lang-btn:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); box-shadow: none; }
+/* 滑過只放大裡面的 icon／字，按鈕本身不動 */
+.circle-btn.lang-btn > span { display: inline-block; }
+.circle-btn.theme-toggle .ic, .circle-btn.lang-btn > span { transition: opacity .4s, transform .6s var(--ease), scale .45s cubic-bezier(.34, 1.56, .64, 1); }
+.circle-btn.theme-toggle:hover .ic, .circle-btn.lang-btn:hover > span { scale: 1.25; }
+.circle-btn.theme-toggle:active .ic, .circle-btn.lang-btn:active > span { scale: .9; transition-duration: .12s; }
 
 /* 語言切換：按鈕顯示目前語言，按下往下展開一張小紙卡選單 */
 .roster-section .section-head { position: relative; z-index: 10; }   /* 選單要蓋在名冊卡片上 */
@@ -435,16 +511,9 @@ html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
 .member, .member[data-reveal] { transition: scale .55s cubic-bezier(.34, 1.56, .64, 1); }
 .member:hover { scale: 1.05; z-index: 2; }
 .member[data-reveal]:active { scale: .97; transition-duration: .12s; transition-timing-function: ease-out; }   /* 點擊：彈下去 */
-.member::after {                     /* 每張拍立得上的紙膠帶 */
-  content: "";
-  position: absolute; z-index: 5; top: -14px; height: 30px;
-  left: 12px; right: 12px;   /* 與照片內框同寬（拍立得白邊 12px） */
-  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .25) 0 6px, transparent 6px 12px), var(--tape-a);
-}
-.member:nth-child(2n)::after { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .25) 0 6px, transparent 6px 12px), var(--tape-b); }
 .member-card {
   position: relative;
-  padding: 12px 12px 0;
+  padding: 27px 12px 0;   /* 上方留一排撕線孔的位置 */
   border-radius: 2px;
   overflow: hidden;
   background: var(--paper), var(--member-card);   /* 紙紋疊在卡片底色上 */
@@ -452,6 +521,10 @@ html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
   transform-style: preserve-3d;
   transition: transform .9s var(--ease), box-shadow .6s;
   will-change: transform;
+}
+.member-card::before {   /* 頂端一排撕線孔：跟個人頁背景故事的筆記紙一樣 */
+  content: ""; position: absolute; left: 14px; right: 14px; top: 10px; height: 7px; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--text) 18%, transparent) 0 7px, transparent 7px 17px);
 }
 .member:hover .member-card { box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 28px 40px -16px var(--shadow); }
 .member-media { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 2px; }
@@ -474,7 +547,7 @@ html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
 
 
 /* ===== 主題專區：兩種紙輪流——① 藍灰點陣描圖紙 ② 虛線方格紙；格距同為 26px，點落在方格交點上 ===== */
-.topic { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; border-top: 2px dashed var(--line);
+.topic { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; border-top: 8px solid; border-image: var(--dash-img) 100% 0 0 0 / 8px 0 0 0 repeat;
   background: var(--grid) 0 0 / 26px 26px, var(--bg);   /* 方格從每個區塊左上角起算，和點陣對齊；要有底色蓋住頁面原本的方格，不然會疊成兩層 */
 }
 .topic:nth-child(odd) {
@@ -486,22 +559,22 @@ html[data-theme="dark"] .theme-toggle .ic-sun { opacity: 1; transform: none; }
   padding: 14vh var(--pad);
 }
 .topic-title {
-  margin: .4em 0 0;
+  margin: 0;
   font-family: var(--display);
   font-size: clamp(2rem, 3.6vw, 3.4rem);
-  font-weight: 900; line-height: 1.15;   /* 中文標題走明體 Noto Serif TC，老上海感 */
+  font-weight: 900; line-height: 1.15; line-height: round(up, 1.2em, 26px);   /* 行高取整到方格（26px）的倍數 */   /* 中文標題走明體 Noto Serif TC，老上海感 */
   color: var(--title-ink);
 }
 .topic-head { width: 100%; max-width: 540px; }   /* 跟說明文字框一樣寬，底下的分隔線跟著對齊 */
 .topic-line[data-reveal] {
-  display: block; width: 100%; height: 3px; margin: 28px 0 32px;   /* 跟標題一樣長 */
+  display: block; width: 100%; height: 3px; margin: 24px 0 25px;   /* 跟標題一樣長；含上下距共 52px＝兩格，線剛好壓在格線上 */
   background: var(--title-ink); border-radius: 3px;   /* 跟標題同色 */
   opacity: 1; filter: none; transform: none;
   clip-path: inset(0 100% 0 0);
   transition: clip-path 1.6s var(--ease-io) var(--d, 0s);
 }
 .topic-line[data-reveal].in { clip-path: inset(0 0 0 0); }
-.topic-desc { margin: 0 0 12px; max-width: 540px; font-family: "Iansui", var(--body); font-size: clamp(1.08rem, 1.35vw, 1.25rem); color: var(--soft); text-indent: 2em; }   /* 說明文字：芫荽，段首空兩個全形字 */
+.topic-desc { margin: 0 0 26px; max-width: 540px; font-family: "Iansui", var(--body); font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 26px; color: var(--soft); text-indent: 2em; }   /* 說明文字：芫荽，段首空兩個全形字 */
 html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
 .topic .topic-title { color: var(--topic-ink); }   /* 所有主題：標題、分隔線、說明同一色（淺色＝深藍、深色＝淺黃） */
 .topic .topic-line[data-reveal] { background: var(--topic-ink); }
@@ -511,7 +584,8 @@ html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
 .topic-photo, .p-photo { filter: drop-shadow(0 16px 18px var(--shadow)); }   /* 陰影放外層，才不會被進場的 clip-path 裁掉 */
 .topic-photo { position: relative; display: flex; padding: 12vh 5vw; }
 .topic-photo .tape { top: calc(12vh - 16px); left: calc(5vw + 14px); right: calc(5vw + 14px); }   /* 內框：外距 + 白邊 14px */
-.topic:nth-child(even) .topic-photo .tape { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .25) 0 6px, transparent 6px 12px), var(--tape-b); }
+.topic-photo .tape { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .25) 0 6px, transparent 6px 12px), var(--tape-odd); }
+.topic:nth-child(even) .topic-photo .tape { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .25) 0 6px, transparent 6px 12px), var(--tape-even); }
 .topic-media {
   position: relative; flex: 1; overflow: hidden; min-height: 60vh;
   border: 14px solid transparent; border-bottom-width: 40px;
@@ -544,8 +618,21 @@ html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
 .btn-arrow { font-family: var(--hand); letter-spacing: 0; transition: transform .6s var(--ease); }
 .btn:hover .btn-arrow { transform: translateX(6px); }
 
+/* 作品底部：作者標籤靠左、前往查看靠右，總寬跟說明文字框一樣 */
+.topic-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 26px; flex-wrap: wrap; width: 100%; max-width: 540px; margin-top: 0; }
+.topic-foot .btn { margin-top: 0; margin-left: auto; height: 52px; padding-top: 0; padding-bottom: 0; }   /* 按鈕高兩格 */
+.authors {   /* 作者：一整塊相連的底色，多位作者用頓號隔開 */
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; padding: 0 10px; line-height: 26px;   /* 高一格 */
+  font-family: var(--body); font-size: 1.15rem; font-weight: 700; letter-spacing: .12em;
+  color: var(--topic-ink); background: color-mix(in srgb, var(--topic-ink) 14%, transparent); border-radius: 4px;
+}
+.author-tag { display: inline-block; color: inherit; text-decoration: none; transition: scale .45s cubic-bezier(.34, 1.56, .64, 1); }
+.author-sep { letter-spacing: 0; }
+a.author-tag:hover { scale: 1.06; }
+a.author-tag:active { scale: .96; transition-duration: .12s; }
+
 /* ===== 頁尾 ===== */
-.footer { padding: 16vh var(--pad) 40px; border-top: 2px dashed var(--line); overflow: hidden; }
+.footer { padding: 16vh var(--pad) 40px; border-top: 8px solid; border-image: var(--dash-img) 100% 0 0 0 / 8px 0 0 0 repeat; overflow: hidden; }
 .footer-small { padding-top: 40px; }
 .footer-big {
   margin: 0;
@@ -554,6 +641,7 @@ html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
   font-weight: 400; line-height: 1;
   letter-spacing: .02em;
   white-space: nowrap;
+  padding: .12em .12em .22em; margin: -.12em -.12em -.22em;   /* 四周留白再用負邊距抵掉：Y 往左上伸出的襯線、g、y 的尾巴都不會被文字漸層裁掉 */
   background: linear-gradient(180deg, var(--text) 25%, var(--fade-end) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -568,6 +656,7 @@ html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
 }
 .link-line:hover::after { transform: scaleX(1); transform-origin: left; }
 .footer-row a:hover { color: var(--text); }
+.home-link { font-family: "Iansui", var(--body); font-size: 1.05rem; }
 
 /* ===== 游標 ===== */
 .cursor-dot, .cursor-ring {
@@ -591,7 +680,16 @@ html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
 .cursor-ring { width: 10px; height: 10px; margin: -5px 0 0 -5px; border: 0; }
 
 /* ===== 成員個人頁 ===== */
-.p-hero { display: grid; grid-template-columns: 5fr 6fr; min-height: 100vh; min-height: 100svh; }
+.p-hero { display: grid; grid-template-columns: 5fr 6fr; min-height: 100vh; min-height: 100svh; position: relative; }
+.back-btn {   /* 返回：左上角的深色方塊按鈕，跟深淺色切換同款 */
+  position: absolute; top: 32px; left: var(--pad); z-index: 5;
+  background: var(--accent); border-color: var(--accent); color: var(--bg);
+  outline: 1px solid color-mix(in srgb, var(--bg) 55%, transparent); outline-offset: -6px;
+  font-size: 1.4rem; line-height: 1;
+  transition: scale .45s cubic-bezier(.34, 1.56, .64, 1), box-shadow .45s;
+}
+.back-btn:hover { scale: 1.08; }
+.back-btn:active { scale: .95; transition-duration: .12s; }
 .p-photo { position: relative; display: flex; padding: 12vh 3vw 10vh 5vw; }
 .p-photo .tape { top: calc(12vh - 16px); left: calc(5vw + 14px); right: calc(3vw + 14px); background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .25) 0 6px, transparent 6px 12px), var(--tape-b); }
 .p-media {
@@ -617,12 +715,182 @@ html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
   font-size: clamp(1.15rem, 1.7vw, 1.5rem); color: var(--soft);
 }
 .p-summary::before { content: "✎ "; color: var(--accent); }
-.p-facts { margin: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); border-top: 2px dashed var(--line); }
-.p-facts div { padding: 18px 20px 18px 0; border-bottom: 2px dashed var(--line); }
+.p-facts { margin: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); border-top: 8px solid; border-image: var(--dash-img) 100% 0 0 0 / 8px 0 0 0 repeat; }
+.p-facts div { padding: 18px 20px 18px 0; border-bottom: 8px solid; border-image: var(--dash-img) 0 0 100% 0 / 0 0 8px 0 repeat; }
 .p-facts dt { font-family: var(--hand); font-size: 1rem; font-weight: 600; letter-spacing: .15em; line-height: 1.4; color: var(--muted); }
 .p-facts dt::before { content: "• "; color: var(--accent); }
 .p-facts dd { margin: 4px 0 0; font-size: 1.2rem; font-weight: 700; }
-.p-bio { display: grid; grid-template-columns: 1fr 3fr; align-items: start; gap: 5vw; padding: 18vh var(--pad); border-top: 2px dashed var(--line); }
+/* 全身照：直式相框，沒有照片時是一張空白紙 */
+.p-full-wrap { position: relative; width: min(100%, 52vh); margin: auto; }   /* 相框寬度跟著螢幕高度，整張都看得到 */
+.p-full-wrap .tape { top: -16px; left: 14px; right: 14px; }
+.p-full { display: block; aspect-ratio: 2 / 3; min-height: 0; }
+.p-full img { width: 100%; height: 100%; object-fit: cover; }
+.p-full-empty {
+  position: absolute; inset: 18px; display: grid; place-items: center;
+  border: 2px dashed var(--line); border-radius: 3px;
+  font-family: var(--hand); font-size: 1.05rem; font-weight: 600; letter-spacing: .2em; color: var(--muted);
+}
+.p-full-wrap.is-empty .p-full { border: 0; background: none; }   /* 沒有照片：只留虛線框，不要相框、膠帶、陰影 */
+.p-full-wrap.is-empty .p-full-empty { inset: 0; }
+.p-photo:has(.is-empty) { filter: none; }
+.p-hero .p-name { font-size: clamp(2.2rem, 4vw, 4.2rem); margin-bottom: .1em; }
+.p-nick { margin: 4px 0 4vh; font-family: var(--display); font-size: clamp(1.1rem, 1.6vw, 1.4rem); letter-spacing: .12em; color: var(--yellow); }
+.stamp {   /* 綽號：古銅色印章，圓角方框 + 內圈細線，墨色帶紙紋 */
+  display: inline-block; padding: 6px 16px 5px;
+  border: 2px solid currentColor; border-radius: 6px;
+  outline: 1px solid currentColor; outline-offset: -6px;
+  -webkit-mask: var(--paper), linear-gradient(#000 0 0); -webkit-mask-composite: source-over; opacity: .9;
+}
+
+/* ===== 手帳剪貼風：右側資料是一張貼上去的紙卡 ===== */
+.p-card {
+  position: relative; isolation: isolate; width: 100%; max-width: 680px;
+  padding: 48px 48px 40px;
+}
+.p-card::after {   /* 資料卡本體 */
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 3px;
+  background: var(--paper), var(--card);
+  box-shadow: 0 2px 4px -1px var(--shadow), 0 18px 32px -16px var(--shadow);
+}
+.p-card::before {   /* 底下墊一張略大的牛皮紙信封，歪一點 */
+  content: ""; position: absolute; inset: -18px; z-index: -2; border-radius: 3px;   /* 跟卡片置中，四邊露出一樣多 */
+  background: var(--flap) 0 0 / 100% 100% no-repeat, var(--paper), var(--kraft);
+  box-shadow: 0 2px 4px -1px var(--shadow), 0 14px 26px -14px var(--shadow);
+  transform: rotate(-2.5deg);
+}
+.p-card .p-name { margin-top: 0; position: relative; }
+.p-stamp {   /* 右上角：一張歪斜的郵票，貼著人物動畫頭像 */
+  position: absolute; top: -8px; right: 60px; z-index: 2; width: 156px; height: 180px; padding: 9px; box-sizing: border-box;
+  background:
+    linear-gradient(#fff, #fff) content-box,
+    radial-gradient(circle, transparent 3.6px, #fff 4.2px) -6px -6px / 12px 12px;   /* 四邊一圈齒孔 */
+  filter: drop-shadow(0 3px 4px var(--shadow));
+  rotate: 4deg;   /* 用 rotate 屬性，不會被淡入動畫的 transform 蓋掉 */
+}
+.p-clip {   /* 郵票右邊夾一根深藍色迴紋針 */
+  position: absolute; top: -30px; right: 6px; width: 34px; height: 90px; overflow: visible;
+  fill: none; stroke: #1f3a5f; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(1px 2px 1.5px rgba(0,0,0,.3)); rotate: -4deg;   /* 抵銷郵票的 4 度，迴紋針保持直立 */
+}
+.p-stamp img {
+  display: block; width: 100%; height: 100%; object-fit: cover; padding: 5px; box-sizing: border-box;
+  background: #fff; outline: 1.5px solid color-mix(in srgb, #1f3a5f 45%, transparent); outline-offset: -3px;
+}
+.p-watermark {   /* 卡片左上角，中文名字後面印一個大大淺淺的英文名 */
+  position: absolute; top: 6px; left: 10px; right: 10px;
+  font-family: var(--display); font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 1; letter-spacing: .02em;
+  color: var(--text); opacity: .16; white-space: nowrap; overflow: hidden; pointer-events: none;
+}
+.p-sub {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  margin: 3.5vh 0 0; font-family: var(--hand); font-size: 1.05rem; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--title-ink);
+}
+.p-sub::after { content: ""; flex: 1; height: 2px; background: var(--title-ink); opacity: .35; border-radius: 2px; }
+.p-hero .p-facts { grid-template-columns: 1fr; gap: 24px; border: 0; border-image: none; margin: 5vh 0 0; }   /* 基本資料：一張張紙條往下疊 */
+.p-hero .p-facts div {   /* 每張紙條：只有白框、底透明，從左到右一路淡入有顏色的圖案 */
+  position: relative; isolation: isolate; display: block;
+  padding: 16px 16px 10px; border: 2px solid var(--slip-line); border-image: none; border-radius: 3px;   /* 白框 */
+  background: none;
+}
+.p-hero .p-facts div { box-shadow: 0 2px 4px -1px var(--shadow); }   /* 白框外側陰影 */
+.p-hero .p-facts div::after {   /* 白框內側陰影：蓋在圖案上面，整圈都看得到 */
+  content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 1px; pointer-events: none;
+  box-shadow: inset 0 1px 4px var(--shadow);
+}
+.p-hero .p-facts dt {   /* 類別名稱：疊在上框線上，底色跟卡片一樣，框線不會穿過字 */
+  position: absolute; top: 0; left: 12px; transform: translateY(-50%); z-index: 2;
+  padding: 0 8px; font-size: .8rem; letter-spacing: .2em; line-height: 1.4;
+  background: var(--paper), var(--card); color: color-mix(in srgb, var(--title-ink) 75%, transparent);
+}
+.p-hero .p-facts dt::before { content: none; }
+.p-hero .p-facts dd { position: relative; z-index: 1; margin: 0; padding: 0 0 0 1.4em;   /* 內文往內縮排 */ border: 0; font-size: 1.25rem; line-height: 1.3; letter-spacing: .14em; }   /* 字距拉開 */
+.p-hero .p-facts div:nth-child(odd)  { --f-c: color-mix(in srgb, #1f3a5f 55%, var(--slip)); }   /* 圖案底色：藍、褐交錯 */
+.p-hero .p-facts div:nth-child(even) { --f-c: color-mix(in srgb, #a8743a 55%, var(--slip)); }
+.p-hero .p-facts .f-art {   /* 整張紙條底下：底紋＋拆開的字和指定圖案均勻散佈，左邊透明、往右一路淡入 */
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; background-color: var(--f-c);
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 95%); mask-image: linear-gradient(90deg, transparent 20%, #000 95%);
+}
+.p-hero .p-facts .f-art > span {
+  position: absolute; line-height: 1; font-family: "Iansui", var(--body); font-size: 1.75rem; font-weight: 700; color: #fff; -webkit-text-stroke: .25px #fff;   /* 加粗 */
+  transform: translate(-50%, -50%) rotate(var(--r));   /* 每個字以自己為中心旋轉 */
+}
+.p-hero .p-facts .f-art > span.mk { display: block; width: 1.6rem; height: 1.6rem; -webkit-text-stroke: 0; }   /* 指定圖案 */
+.p-hero .p-facts .f-art > span.mk svg { display: block; width: 100%; height: 100%; }
+.p-hero .p-facts .f-art > span.sym { font-family: var(--body); font-weight: 900; font-size: 1.9rem; }   /* 鍵盤符號：用粗黑體，比手寫字更像記號 */
+.p-hero .p-facts .pat-dots { background-image: radial-gradient(rgba(255,255,255,.4) 1.2px, transparent 1.8px); background-size: 9px 9px; }   /* 圓點 */
+.p-hero .p-facts .pat-grid {   /* 網格 */
+  background-image: linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+.p-hero .p-facts .pat-dash {   /* 虛線 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9'%3E%3Cpath d='M0 1h6' stroke='%23fff' stroke-opacity='.5' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+.p-quote {   /* 成員的話：芫荽手寫，句子用螢光筆畫線 */
+  max-width: 620px; margin: 5vh 0 0; text-align: center; font-family: "Iansui", var(--body); font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.7; color: var(--text);
+}
+.p-quote mark {
+  color: inherit; padding: 0 .15em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(100deg, transparent .2em, var(--marker) .3em, var(--marker) calc(100% - .4em), transparent calc(100% - .2em)) 0 62% / 100% 52% no-repeat;
+}
+.p-quote + .p-story { margin-top: 2.5vh; }
+.p-story {   /* 背景故事：一張撕下來的橫線筆記紙 */
+  position: relative; max-width: 620px; margin-top: 5vh; padding: 30px 26px 10px;
+  font-size: clamp(1.08rem, 1.3vw, 1.22rem); line-height: 1.9;
+  background: linear-gradient(to bottom, transparent calc(1.9em - 1px), color-mix(in srgb, var(--title-ink) 22%, transparent) 0) content-box 0 0 / 100% 1.9em,
+              color-mix(in srgb, var(--card) 70%, #fff);
+  box-shadow: 0 1px 3px -1px var(--shadow);
+}
+html[data-theme="dark"] .p-story { background: linear-gradient(to bottom, transparent calc(1.9em - 1px), color-mix(in srgb, var(--text) 20%, transparent) 0) content-box 0 0 / 100% 1.9em, color-mix(in srgb, var(--card) 88%, #fff); }
+.p-story::before {   /* 頂端一排撕線孔 */
+  content: ""; position: absolute; left: 14px; right: 14px; top: 10px; height: 7px; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--text) 18%, transparent) 0 7px, transparent 7px 17px);
+}
+.p-story p { margin: 0; font-family: "Iansui", var(--body); font-size: 1em; line-height: inherit; text-indent: 2em; color: var(--soft); }
+html:lang(en) .p-story p { text-indent: 0; }
+
+/* 作品區：跟首頁主題專區同樣的區塊；上方一排書籤當過濾標籤 */
+.p-works { }
+.tabs { display: flex; flex-wrap: wrap; gap: 0; padding: 10vh var(--pad) 0; position: relative; z-index: 2; border-bottom: 5px solid var(--accent); }   /* 書籤列底下一條粗橫線（放這裡，切換淡出時線不會跟著閃） */
+.tab {
+  position: relative; display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 26px 12px;
+  font-family: var(--body); font-size: 1.08rem; font-weight: 600; letter-spacing: .18em; color: color-mix(in srgb, var(--topic-ink) 65%, transparent);
+  background: var(--paper), var(--bg-3); border: 1px solid color-mix(in srgb, var(--topic-ink) 18%, transparent); border-bottom: 0; border-radius: 6px 6px 0 0;   /* 跟下方點點底區塊同色系 + 紙紋 */
+  box-shadow: inset 0 -10px 10px -10px color-mix(in srgb, var(--topic-ink) 30%, transparent),   /* 底部淡內陰影：像壓在後面一層 */
+    5px 0 8px -4px var(--shadow);   /* 右側陰影，疊在下一張書籤上 */
+  cursor: pointer; transform-origin: 50% 100%; isolation: isolate; overflow: hidden;
+  transition: color .45s var(--ease), border-color .45s var(--ease);
+}
+.tab::after {   /* 滑過時由下往上填滿深色 */
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper), var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);   /* 頂端細亮邊：站在最前面 */
+  transform: scaleY(0); transform-origin: 50% 100%; transition: transform .45s var(--ease);
+}
+.tab::before {   /* 內縮一圈車縫線（滑過與選中時出現），底邊開口接粗線 */
+  content: ""; position: absolute; inset: 5px 5px 0; pointer-events: none;
+  border: 1.5px dashed color-mix(in srgb, var(--bg) 60%, transparent); border-bottom: 0; border-radius: 3px 3px 0 0;   /* 車縫線 */
+  opacity: 0; transition: opacity .45s var(--ease);
+}
+.tab:hover::before, .tab[aria-selected="true"]::before { opacity: 1; }
+.tab:hover { color: var(--bg); }
+.tab:hover::after, .tab[aria-selected="true"]::after { transform: scaleY(1); }
+.tab[aria-selected="true"] {   /* 選中的書籤：整塊填滿深色（深色主題是淺黃） */
+  color: var(--bg); z-index: 1;
+  background: var(--accent); border-color: var(--accent);
+}
+.tab + .tab { margin-left: -1px; }   /* 書籤緊貼，相鄰框線疊成一條 */
+.tab:nth-child(1) { z-index: 6; } .tab:nth-child(2) { z-index: 5; } .tab:nth-child(3) { z-index: 4; }   /* 左邊的書籤蓋在右邊上面，右側陰影才看得到 */
+.tab:nth-child(4) { z-index: 3; } .tab:nth-child(5) { z-index: 2; } .tab:nth-child(6) { z-index: 1; }
+.tab[aria-selected="true"] { z-index: 7; }
+#works .topic > * { transition: opacity .3s ease; }   /* 切換時只淡出內容，區塊底色不動，不會閃底下的黃色 */
+#works > .topic:first-child { border-top: 0; border-image: none; }   /* 粗線下面不再多一條虛線 */
+#works.out .topic > * { opacity: 0; }   /* 切換時內容淡出淡入，不位移 */
+#works.instant [data-reveal] { transition: none !important; }
+.works-empty { display: grid; grid-template-columns: 1fr; place-items: center; min-height: 50vh; }
+.works-empty p { margin: 0; font-family: "Iansui", var(--body); font-size: 1.2rem; letter-spacing: .12em; color: var(--muted); }
+
+
+.p-bio { display: grid; grid-template-columns: 1fr 3fr; align-items: start; gap: 5vw; padding: 18vh var(--pad); border-top: 8px solid; border-image: var(--dash-img) 100% 0 0 0 / 8px 0 0 0 repeat; }
 .p-bio-text p {
   margin: 0 0 .9em;
   font-size: clamp(1.4rem, 2.6vw, 2.3rem);
@@ -632,7 +900,7 @@ html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
   position: relative; isolation: isolate;
   display: flex; flex-direction: column; gap: 10px;
   padding: 16vh var(--pad);
-  border-top: 2px dashed var(--line);
+  border-top: 8px solid; border-image: var(--dash-img) 100% 0 0 0 / 8px 0 0 0 repeat;
   overflow: hidden;
 }
 .p-next::before {
@@ -655,6 +923,7 @@ html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
 
 /* ===== 手機 / 平板 ===== */
 @media (max-width: 860px) {
+  .s-tile { width: 76px; height: 76px; border-radius: 7px 7px 4px 4px; } .s-tile svg, .s-tile[style*="--brand"] svg { width: 40px; height: 40px; } .p-social-card { gap: 8px; }   /* 手機：社群方塊縮小，一排放得下 */
   .topic, .p-hero, .p-bio { grid-template-columns: 1fr; }
   .topic { min-height: 0; }
   .topic .topic-photo, .topic.reverse .topic-photo { order: -1; padding: 8vh 7vw 2vh; }
@@ -666,6 +935,9 @@ html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
   .p-photo { padding: 8vh 9vw 2vh; }
   .p-media { min-height: 0; aspect-ratio: 4 / 5; }
   .p-info { padding-top: 6vh; }
+  .p-full-wrap { width: min(100%, 420px); }
+  .tabs { padding: 7vh var(--pad) 0; }
+  .tab { padding: 12px 16px 10px; letter-spacing: .1em; }
   .member { flex-basis: 68vw; }
   :root { --fade: var(--pad); }
   .roster-arrow { display: none; }   /* 手機直接用手指滑 */
@@ -675,9 +947,10 @@ html:lang(en) .topic-desc { text-indent: 0; }   /* 英文段落不空格 */
 
 /* ===== 減少動態（尊重系統設定） ===== */
 @media (prefers-reduced-motion: reduce) {
+  .s-tile { transition: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   [data-reveal], .fade-up, .char > span { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
   .media-zoom, .media-zoom img { transform: none !important; }
-  .tape, .member::after { opacity: 1 !important; clip-path: none !important; }
+  .tape { opacity: 1 !important; clip-path: none !important; }
   .curtain { display: none; }
 }

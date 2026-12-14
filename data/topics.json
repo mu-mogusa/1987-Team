@@ -4,6 +4,7 @@
     "description": "一款課堂用的多人角色扮演遊戲，帶大家體驗現實治療理論。每位學生用手機或電腦加入、抽一張任務卡，在每一幕故事裡做出選擇，承擔 HP 與 SAN 的代價。最後看誰完成了自己的目標，再一起討論選擇背後的需求與後果。",
     "image": "images/topics/magic-grad-adventure.png",
     "link": "https://pioneer-remove-recognize-salaries.trycloudflare.com/",
+    "author": ["yeee", "momu"],
     "en": {
       "title": "Magic Graduate ☆ Adventure",
       "description": "A multiplayer classroom RPG that brings Reality Therapy to life. Students join from a phone or computer and draw a secret mission card. In every scene they make choices that cost HP and SAN. At the end, the class sees who reached their goal and talks about the needs and consequences behind each choice."
@@ -18,6 +19,7 @@
     "description": "一場為拯救寵物餐廳而展開的奇幻冒險。與狗狗建立羈絆、挑戰重重關卡、蒐集線索，揭開魔王與公主之間不為人知的秘密。適合 2～4 人遊玩的 CoC 7th 歡樂向 TRPG 劇本，遊玩時間約 3 小時。",
     "image": "images/topics/pet-cafe.png",
     "link": "https://ruby-cheddar-046.notion.site/Pet-Cafe-2db8b0b9bca88015b029f00c179b0287",
+    "author": ["momu"],
     "en": {
       "title": "幽名犬心 Pet Cafe",
       "description": "A whimsical adventure to save a struggling pet cafe. Bond with your canine companions, overcome challenges, gather clues, and uncover the hidden secret between the Demon King and the princess. A lighthearted Call of Cthulhu 7th Edition TRPG scenario for 2–4 players, with an estimated playtime of 3 hours."

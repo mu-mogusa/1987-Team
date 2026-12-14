@@ -17,25 +17,55 @@ const PALETTE = {
 const INK = "#1f3a5f";   // 墨藍
 const tone = (s) => hueOf(s) % 2 ? "navy" : "gold";
 const imgOr = (src, fallback) => (src && String(src).trim()) ? src : fallback;
-/* 成員個人頁是否開放：data.js 的 site.memberPages（true 開放 / false 鎖住） */
-const MEMBER_PAGES = !!(window.SITE_DATA && SITE_DATA.site && SITE_DATA.site.memberPages);
+/* 成員個人頁是否開放：正式版看 data.js 的 site.memberPages（true 開放 / false 鎖住）；本機測試一律開放 */
+const IS_LOCAL = ["localhost", "127.0.0.1", ""].includes(location.hostname);   // 本機測試環境
+const MEMBER_PAGES = IS_LOCAL || !!(window.SITE_DATA && SITE_DATA.site && SITE_DATA.site.memberPages);   // 本機永遠開放，正式版看設定
 
 /* ===== 多語言：中文（預設）/ English / 日本語，選擇記在 localStorage "lang" ===== */
 const LANGS = {
   zh: { html: "zh-Hant", short: "中", name: "中文", ui: {
     top: "回到頂部 ↑", home: "回到首頁", back: "返回成員", notFound: "找不到這位成員", backList: "回到成員列表",
-    theme: "切換深色 / 淺色", prev: "上一位", next: "下一位", lang: "切換語言", profile: "成員介紹", viewMore: "前往查看" } },
+    theme: "切換深色 / 淺色", prev: "上一位", next: "下一位", lang: "切換語言", profile: "成員介紹", viewMore: "前往查看", name: "姓名", nickname: "綽號", basics: "基本資料", story: "背景故事", fullBody: "全身照準備中", works: "作品", all: "全部", empty: "作品整理中，敬請期待", social: "社群連結", soon: "尚未開放" } },
   en: { html: "en", short: "EN", name: "English", ui: {
     top: "Back to top ↑", home: "Home", back: "Back to members", notFound: "Member not found", backList: "Back to members",
-    theme: "Toggle dark / light", prev: "Previous", next: "Next", lang: "Change language", profile: "Member", viewMore: "View more" } },
+    theme: "Toggle dark / light", prev: "Previous", next: "Next", lang: "Change language", profile: "Member", viewMore: "View more", name: "Name", nickname: "Nickname", basics: "Profile", story: "Backstory", fullBody: "Full-body portrait coming soon", works: "Works", all: "All", empty: "Works coming soon", social: "Social links", soon: "Coming soon" } },
   ja: { html: "ja", short: "日", name: "日本語", ui: {
     top: "トップへ戻る ↑", home: "ホームへ", back: "メンバー一覧へ", notFound: "メンバーが見つかりません", backList: "メンバー一覧へ戻る",
-    theme: "ダーク / ライト切替", prev: "前へ", next: "次へ", lang: "言語を切り替える", profile: "メンバー紹介", viewMore: "詳しく見る" } }
+    theme: "ダーク / ライト切替", prev: "前へ", next: "次へ", lang: "言語を切り替える", profile: "メンバー紹介", viewMore: "詳しく見る", name: "名前", nickname: "ニックネーム", basics: "プロフィール", story: "ストーリー", fullBody: "全身イラスト準備中", works: "作品", all: "すべて", empty: "作品は準備中です", social: "SNS リンク", soon: "準備中" } }
 };
 const LANG = (() => { try { const l = localStorage.getItem("lang"); return LANGS[l] ? l : "zh"; } catch (e) { return "zh"; } })();
 document.documentElement.lang = LANGS[LANG].html;
 const T = (k) => LANGS[LANG].ui[k] ?? LANGS.zh.ui[k];                                    // 介面文字
 const L = (o, k) => (o && o[LANG] && o[LANG][k] != null) ? o[LANG][k] : (o ? o[k] : "");   // data.js 的翻譯，沒填就用中文
+/* 成員的名字、英文名統一讀 data/profiles.json，讀到後寫回 SITE_DATA.staff（首頁名冊、作者標籤、個人頁都用同一份） */
+const PROFILES = fetch("data/profiles.json", { cache: "no-cache" })
+  .then((r) => r.json())
+  .catch((e) => { console.error("讀不到 data/profiles.json", e); return {}; })
+  .then((all) => {
+    (SITE_DATA.staff || []).forEach((p) => {
+      const pr = all[p.id];
+      if (!pr) return;
+      if (pr.name) p.name = pr.name;
+      if (pr.enName) p.enName = pr.enName;
+      if (pr.credit) p.credit = pr.credit;
+      ["en", "ja"].forEach((l) => ["name", "credit"].forEach((k) => { if (pr[l] && pr[l][k]) (p[l] = p[l] || {})[k] = pr[l][k]; }));
+    });
+    return all;
+  });
+/* 作品底部一列：作者標籤（左）＋「前往查看 →」（右）。author 可填成員 id 或名字，多位用陣列 */
+const footHtml = (author, link, d, linkable = true) => {
+  const ids = [].concat(author || []).filter(Boolean);
+  const tags = ids.map((a) => {
+    const m = (SITE_DATA.staff || []).find((x) => x.id === a);
+    const name = m ? (L(m, "credit") || L(m, "name")) : a;
+    return MEMBER_PAGES && m && linkable
+      ? `<a class="author-tag" href="person.html?id=${encodeURIComponent(m.id)}">${esc(name)}</a>`
+      : `<span class="author-tag">${esc(name)}</span>`;
+  }).join('<span class="author-sep">、</span>');
+  const ext = /^https?:/.test(link || "");
+  const btn = link ? `<a class="btn" href="${esc(link)}"${ext ? ' target="_blank" rel="noopener"' : ""}><span class="btn-fill"></span><span class="btn-label">${esc(T("viewMore"))}</span><span class="btn-arrow">→</span></a>` : "";
+  return (tags || btn) ? `<div class="topic-foot" data-reveal style="--d:${d}ms">${tags ? `<div class="authors">${tags}</div>` : "<span></span>"}${btn}</div>` : "";
+};
 
 /* 成員預設圖：依名字產生粉彩紙 + 手寫風的名字第一個字 */
 function avatarFallback(name) {
@@ -78,6 +108,17 @@ function imageFallback(seed) {
 /* =========================================================
  *  Motion：絲滑捲動、進場動畫、視差、游標、3D 傾斜、換頁
  * ========================================================= */
+/* 主題／作品區的文字對齊背景的點與方格（26px 一格）：把文字欄微調到最近的格線上 */
+const GRID = 26;
+const snapGrid = () => document.querySelectorAll(".topic-text").forEach((el) => {
+  const first = el.firstElementChild;
+  if (!first) return;
+  const snap = (v) => { const d = ((v % GRID) + GRID) % GRID; return d < GRID / 2 ? -d : GRID - d; };
+  el.style.translate = `${snap(first.offsetLeft)}px ${snap(first.offsetTop)}px`;   // offsetLeft/Top 不受 translate 影響，重複呼叫也不會越移越多
+});
+addEventListener("resize", () => { clearTimeout(snapGrid.t); snapGrid.t = setTimeout(snapGrid, 120); });
+if (document.fonts) document.fonts.ready.then(() => snapGrid());
+
 const Motion = (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;

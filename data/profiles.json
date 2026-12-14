@@ -1,0 +1,236 @@
+{
+  "_說明": [
+    "成員個人頁的資訊卡內容，一位成員一段，名字（key）要跟 js/data.js 的 id 一樣。",
+    "name 中文名字、enName 英文名：卡片上的大標題、英文浮水印、跑馬燈、頁底大字都讀這兩個，不會出現在資料紙條裡。",
+    "credit：作品作者標籤顯示的簡稱，沒填就用 name。",
+    "social：社群連結，照順序排在跑馬燈下方的凹槽。platform 平台、handle 帳號名稱（可留空）、url 網址；url 留空會顯示成灰色、不能點。",
+    "platform 可填：instagram、facebook、x、threads、youtube、tiktok、twitch、discord、bluesky、github、pixiv、plurk、website 網站、email（url 填 mailto:信箱）。",
+    "facts：資料紙條，由上往下排。label 標籤、value 內容、icon 圖案、pattern 底紋（dots 圓點 / grid 網格 / dash 虛線）。",
+    "icon：紙條花紋裡混著撒的符號，填鍵盤上打得出來的符號就好，例如 @ # * ! ? & % $ + ~ ^ = ★ ♥ ♪。可以一次填好幾個（例如 \"@#\"），會隨機混著用。",
+    "icon 也可以填圖示名稱：user 人像、smile 笑臉、abc 字母、star 星星、calendar 月曆、heart 愛心、pen 畫筆、camera 相機、code 程式、moon 月亮、sun 太陽、ghost 鬼魂、mugwort 艾草、chat 對話、music 音符、game 手把、book 書本。圖示一覽：http://127.0.0.1:8001/icons.html",
+    "quote：成員的話，會用螢光筆畫線，放在背景故事上面。story：背景故事，每一段一個字串。",
+    "en / ja 是英文、日文翻譯：facts 只要填 label、value，圖案和底紋沿用中文那一筆；沒填的欄位直接顯示中文。"
+  ],
+  "momu": {
+    "name": "茂谷紗 姆",
+    "enName": "Mogusa Mu",
+    "credit": "茂姆",
+    "social": [
+      { "platform": "youtube", "handle": "@mu_mogusa", "url": "https://www.youtube.com/@mu_mogusa" },
+      { "platform": "twitch", "handle": "", "url": "" },
+      { "platform": "discord", "handle": "", "url": "" },
+      { "platform": "facebook", "handle": "", "url": "" },
+      { "platform": "instagram", "handle": "", "url": "" },
+      { "platform": "threads", "handle": "@mu_mogusa", "url": "https://www.threads.com/@mu_mogusa" },
+      { "platform": "x", "handle": "@mu_mogusa", "url": "https://x.com/mu_mogusa" }
+    ],
+    "quote": "想吃蛋餅。",
+    "facts": [
+      { "label": "綽號", "value": "茂姆", "icon": "mugwort", "pattern": "grid" },
+      { "label": "種族", "value": "心魄", "icon": "ghost", "pattern": "dots" },
+      { "label": "紀念日", "value": "農曆夏至", "icon": "sun", "pattern": "grid" },
+      { "label": "職位", "value": "程式擔當", "icon": "code", "pattern": "dots" }
+    ],
+    "story": [
+      "兩千年前的流浪亡魂，某一天受到呼喚而附身在了某個人類女孩身上。",
+      "對於科技的進步感到驚艷不已，探索電腦科學變成了這隻靈魂的興趣，或許附在人類的神經元上跟操控電腦神經元有著某種相似之處吧。"
+    ],
+    "en": {
+      "quote": "Craving a Taiwanese egg crepe.",
+      "facts": [
+        { "label": "Species", "value": "Spirit" },
+        { "label": "Anniversary", "value": "Summer Solstice (lunar calendar)" },
+        { "label": "Role", "value": "Code Lead" }
+      ],
+      "story": [
+        "A wandering soul from two thousand years ago who, one day, answered a call and came to dwell in a human girl.",
+        "Utterly amazed by how far technology had come, the spirit took up computer science as a hobby — perhaps inhabiting human neurons has something in common with steering a computer's."
+      ]
+    },
+    "ja": {
+      "quote": "蛋餅（ダンビン）が食べたい。",
+      "facts": [
+        { "label": "種族", "value": "心魄" },
+        { "label": "記念日", "value": "旧暦の夏至" },
+        { "label": "役職", "value": "プログラム担当" }
+      ],
+      "story": [
+        "二千年前からさまよう亡霊。ある日、呼び声に導かれて、ひとりの人間の少女に憑依した。",
+        "科学技術の進歩にすっかり心を奪われ、コンピューターサイエンスの探究がこの魂の趣味になった。人間のニューロンに宿ることと、コンピューターのニューロンを操ることには、どこか似たところがあるのかもしれない。"
+      ]
+    }
+  },
+  "yeee": {
+    "name": "亞音",
+    "enName": "Yeee",
+    "social": [
+      { "platform": "youtube", "handle": "", "url": "" },
+      { "platform": "twitch", "handle": "", "url": "" },
+      { "platform": "discord", "handle": "", "url": "" },
+      { "platform": "facebook", "handle": "", "url": "" },
+      { "platform": "instagram", "handle": "", "url": "" },
+      { "platform": "threads", "handle": "", "url": "" },
+      { "platform": "x", "handle": "", "url": "" }
+    ],
+    "quote": "---",
+    "facts": [
+      { "label": "", "value": "", "icon": "@", "pattern": "dots" },
+      { "label": "", "value": "", "icon": "*", "pattern": "grid" },
+      { "label": "", "value": "", "icon": "#", "pattern": "dash" }
+    ],
+    "story": [
+      "---"
+    ],
+    "en": {
+      "quote": "---",
+      "facts": [
+        { "label": "", "value": "" },
+        { "label": "", "value": "" },
+        { "label": "", "value": "" }
+      ],
+      "story": [
+        "---"
+      ]
+    },
+    "ja": {
+      "quote": "---",
+      "facts": [
+        { "label": "", "value": "" },
+        { "label": "", "value": "" },
+        { "label": "", "value": "" }
+      ],
+      "story": [
+        "---"
+      ]
+    }
+  },
+  "liwei": {
+    "name": "利維",
+    "enName": "Li Wei",
+    "social": [
+      { "platform": "youtube", "handle": "", "url": "" },
+      { "platform": "twitch", "handle": "", "url": "" },
+      { "platform": "discord", "handle": "", "url": "" },
+      { "platform": "facebook", "handle": "", "url": "" },
+      { "platform": "instagram", "handle": "", "url": "" },
+      { "platform": "threads", "handle": "", "url": "" },
+      { "platform": "x", "handle": "", "url": "" }
+    ],
+    "quote": "---",
+    "facts": [
+      { "label": "", "value": "", "icon": "@", "pattern": "dots" },
+      { "label": "", "value": "", "icon": "*", "pattern": "grid" },
+      { "label": "", "value": "", "icon": "#", "pattern": "dash" }
+    ],
+    "story": [
+      "---"
+    ],
+    "en": {
+      "quote": "---",
+      "facts": [
+        { "label": "", "value": "" },
+        { "label": "", "value": "" },
+        { "label": "", "value": "" }
+      ],
+      "story": [
+        "---"
+      ]
+    },
+    "ja": {
+      "quote": "---",
+      "facts": [
+        { "label": "", "value": "" },
+        { "label": "", "value": "" },
+        { "label": "", "value": "" }
+      ],
+      "story": [
+        "---"
+      ]
+    }
+  },
+  "after": {
+    "name": "After",
+    "enName": "After",
+    "social": [
+      { "platform": "youtube", "handle": "", "url": "" },
+      { "platform": "twitch", "handle": "", "url": "" },
+      { "platform": "discord", "handle": "", "url": "" },
+      { "platform": "facebook", "handle": "", "url": "" },
+      { "platform": "instagram", "handle": "", "url": "" },
+      { "platform": "threads", "handle": "", "url": "" },
+      { "platform": "x", "handle": "", "url": "" }
+    ],
+    "quote": "---",
+    "facts": [
+      { "label": "", "value": "", "icon": "@", "pattern": "dots" },
+      { "label": "", "value": "", "icon": "*", "pattern": "grid" },
+      { "label": "", "value": "", "icon": "#", "pattern": "dash" }
+    ],
+    "story": [
+      "---"
+    ],
+    "en": {
+      "quote": "---",
+      "facts": [
+        { "label": "", "value": "" },
+        { "label": "", "value": "" },
+        { "label": "", "value": "" }
+      ],
+      "story": [
+        "---"
+      ]
+    },
+    "ja": {
+      "quote": "---",
+      "facts": [
+        { "label": "", "value": "" },
+        { "label": "", "value": "" },
+        { "label": "", "value": "" }
+      ],
+      "story": [
+        "---"
+      ]
+    }
+  },
+  "mrmoon": {
+    "name": "月亮先生",
+    "enName": "Mr. Moon",
+    "social": [
+      { "platform": "youtube", "handle": "", "url": "" },
+      { "platform": "twitch", "handle": "", "url": "" },
+      { "platform": "discord", "handle": "", "url": "" },
+      { "platform": "facebook", "handle": "", "url": "" },
+      { "platform": "instagram", "handle": "", "url": "" },
+      { "platform": "threads", "handle": "", "url": "" },
+      { "platform": "x", "handle": "", "url": "" }
+    ],
+    "quote": "我是好醫生。",
+    "facts": [
+      { "label": "綽號", "value": "庸醫", "icon": "moon", "pattern": "dots" },
+      { "label": "職位", "value": "團欺擔當", "icon": "*", "pattern": "grid" }
+    ],
+    "story": [
+      "1987前院長，創辦了這個團隊之後因為欠款大量債務就捲款跑路，至今還有不少醫療糾紛仍未解決，而月亮先生仍不知下落。"
+    ],
+    "en": {
+      "quote": "I'm a good doctor.",
+      "facts": [
+        { "label": "Nickname", "value": "The Quack" },
+        { "label": "Role", "value": "Team Punching Bag" }
+         ],
+      "story": [
+        "Former director of 1987. Soon after founding the team, Mr. Moon ran off with the money to escape a mountain of debt. Plenty of malpractice disputes remain unresolved to this day, and Mr. Moon's whereabouts are still unknown."
+      ]
+    },
+    "ja": {
+      "quote": "私はいい医者です。",
+      "facts": [
+        { "label": "あだ名", "value": "ヤブ医者" },
+        { "label": "役職", "value": "いじられ担当" }
+           ],
+      "story": [
+        "1987の元院長。チームを立ち上げたあと、多額の借金を抱えて金を持ち逃げした。未解決の医療トラブルは今も数多く残り、月亮先生の行方はいまだ分かっていない。"
+      ]
+    }
+  }
+}

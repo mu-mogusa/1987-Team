@@ -83,20 +83,19 @@
   $("marquee").innerHTML = `<div class="marquee-track">${unit.repeat(4)}${unit.repeat(4)}</div>`;
 
   /* 成員名冊 */
-  // 英文名：取自 data.js 的 info 欄位「英文名」
-  const enName = (p) => ((p.info || []).find((f) => f.label === "英文名") || {}).value || "";
+  // 名字、英文名：取自 data/profiles.json（等 PROFILES 讀完才排）
   const roster = $("roster");
-  roster.innerHTML = staff.map((p, i) => `
+  const renderRoster = () => { roster.innerHTML = staff.map((p, i) => `
     <${MEMBER_PAGES ? `a href="person.html?id=${encodeURIComponent(p.id)}"` : "div"} class="member" data-reveal style="--d:${i * 90}ms">
       <div class="member-card" data-tilt>
         <div class="member-media"><img src="${esc(imgOr(p.avatar, avatarFallback(p.name)))}" alt="${esc(p.name)}" loading="lazy" draggable="false"></div>
         <div class="member-glare"></div>
         <div class="member-meta">
-          <span class="member-name">${esc(p.name)}</span>
-          <span class="member-en">${esc(enName(p))}</span>
+          <span class="member-name">${esc(L(p, "name"))}</span>
+          <span class="member-en">${esc(p.enName || "")}</span>
         </div>
       </div>
-    </${MEMBER_PAGES ? "a" : "div"}>`).join("");
+    </${MEMBER_PAGES ? "a" : "div"}>`).join(""); requestAnimationFrame(updCtrl); };
 
   /* 名冊：箭頭、滑鼠拖曳 */
   const step = () => (roster.querySelector(".member")?.offsetWidth || 300) + 34;   // 34 = 卡片間距
@@ -128,15 +127,9 @@
   /* 主題專區：讀取 data/topics.json，有幾筆就依序往下排幾個區塊（自動左右交錯） */
   const renderTopics = (topics) => {
   $("topics").innerHTML = topics.map((t, i) => {
-    const title = L(t, "title"), text = L(t, "description"), label = T("viewMore");   // 按鈕一律「前往查看」
+    const title = L(t, "title"), text = L(t, "description");
     const desc = Array.isArray(text) ? text : [text || ""];
-    const ext = /^https?:/.test(t.link || "");
-    const btn = t.link ? `
-      <div data-reveal style="--d:${300 + desc.length * 80}ms">
-        <a class="btn" href="${esc(t.link || "#")}"${ext ? ' target="_blank" rel="noopener"' : ""}>
-          <span class="btn-fill"></span><span class="btn-label">${esc(label)}</span><span class="btn-arrow">→</span>
-        </a>
-      </div>` : "";
+    const btn = footHtml(t.author, t.link, 300 + desc.length * 80);
     return `
     <article class="topic${i % 2 ? " reverse" : ""}">
       <div class="topic-text">
@@ -157,9 +150,10 @@
   }).join("");
   };
 
-  fetch("data/topics.json", { cache: "no-cache" })
+  PROFILES.then(renderRoster)
+    .then(() => fetch("data/topics.json", { cache: "no-cache" }))
     .then((r) => r.json())
     .then((list) => renderTopics(Array.isArray(list) ? list : []))
     .catch((e) => console.error("讀不到 data/topics.json（格式錯誤，或直接用檔案開啟而不是透過網址）", e))
-    .finally(() => Motion.init());
+    .finally(() => { snapGrid(); Motion.init(); });
 })();

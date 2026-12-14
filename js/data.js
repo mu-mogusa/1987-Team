@@ -1,7 +1,8 @@
 /* =========================================================
  *  1987 Team — 網站資料檔
  *  ---------------------------------------------------------
- *  這個檔案管理網站標題與成員；主題專區請編輯 data/topics.json。
+ *  這個檔案管理網站標題與成員；主題專區請編輯 data/topics.json，
+ *  成員的名字、英文名、作者標籤簡稱，和個人頁資訊卡（資料紙條、成員的話、背景故事）請編輯 data/profiles.json。
  *
  *  ◆ 新增成員：在 staff 陣列裡複製一整段 { ... }，貼在後面，
  *    每段之間要用逗號 , 隔開，並給它一個「不重複」的 id。
@@ -29,142 +30,112 @@ window.SITE_DATA = {
   /* ---------- 成員名冊 ---------- */
   staff: [
     {
-      id: "mogusa",                                // 網址用的代號（英數字，不可重複）
-      name: "茂谷紗 姆",
+      id: "momu",                                  // 網址用的代號（英數字，不可重複）
       role: "創辦人 / 創意總監",
       avatar: "images/member/mogusa.webp",                               // 照片，例如 "images/leo.jpg"
+      fullBody: "",                             // 個人頁左側的全身照，留空顯示空白相框
+      works: [                                  // 下方書籤列：每個 { tab: 書籤名, items: [作品…] }，可自由增減
+      { tab: "遊戲", en: { tab: "Games" }, ja: { tab: "ゲーム" }, items: [
+          { title: "魔法研究生☆大冒險", author: ["yeee", "momu"], desc: "一款課堂用的多人角色扮演遊戲，帶大家體驗現實治療理論。每位學生用手機或電腦加入、抽一張任務卡，在每一幕故事裡做出選擇，承擔 HP 與 SAN 的代價。最後看誰完成了自己的目標，再一起討論選擇背後的需求與後果。", image: "images/topics/magic-grad-adventure.png", link: "https://pioneer-remove-recognize-salaries.trycloudflare.com/",
+            en: { title: "Magic Graduate ☆ Adventure", desc: "A multiplayer classroom RPG that brings Reality Therapy to life. Students join from a phone or computer and draw a secret mission card. In every scene they make choices that cost HP and SAN. At the end, the class sees who reached their goal and talks about the needs and consequences behind each choice." }, ja: { title: "魔法研究生☆大冒険", desc: "リアリティセラピーを体験できる、授業向けのマルチプレイRPG。学生はスマホやパソコンから参加して任務カードを1枚引き、各シーンで選択をしてHPとSANの代償を負います。最後に誰が目標を達成したかを確かめ、選択の裏にある欲求と結果をみんなで話し合います。" } }
+        ] },
+      { tab: "劇本", en: { tab: "Scripts" }, ja: { tab: "シナリオ" }, items: [
+          { title: "幽名犬心 Pet Cafe", desc: "一場為拯救寵物餐廳而展開的奇幻冒險。與狗狗建立羈絆、挑戰重重關卡、蒐集線索，揭開魔王與公主之間不為人知的秘密。適合 2～4 人遊玩的 CoC 7th 歡樂向 TRPG 劇本，遊玩時間約 3 小時。", image: "images/topics/pet-cafe.png", link: "https://ruby-cheddar-046.notion.site/Pet-Cafe-2db8b0b9bca88015b029f00c179b0287",
+            en: { title: "幽名犬心 Pet Cafe", desc: "A whimsical adventure to save a struggling pet cafe. Bond with your canine companions, overcome challenges, gather clues, and uncover the hidden secret between the Demon King and the princess. A lighthearted Call of Cthulhu 7th Edition TRPG scenario for 2–4 players, with an estimated playtime of 3 hours." }, ja: { title: "幽名犬心 Pet Cafe", desc: "経営難に陥ったペットカフェを救うために始まる、愉快で不思議な冒険。犬たちとの絆を深め、数々の試練を乗り越え、手がかりを集めながら、魔王と姫の間に隠された秘密を解き明かそう。2～4人向け、プレイ時間約3時間のクトゥルフ神話TRPG第7版シナリオです。" } }
+        ] },
+      { tab: "插畫", en: { tab: "Art" }, ja: { tab: "イラスト" }, items: [] }
+      ],
       summary: "把模糊的想法，變成清楚的方向。",   // 一句話簡介
-      info: [                                   // 個人資料欄位，可自由增減
-        { label: "英文名", value: "Mogusa Mu" },
-        { label: "專長", value: "品牌策略" },
-        { label: "加入", value: "2019" }
-      ],
-      bio: [                                    // 詳細介紹，每一段一個字串
-        "1987 Team 的發起人，負責團隊的整體方向與創意把關。",
-        "相信每一個專案都值得被認真對待，從第一次會議到最後一個像素。"
-      ],
       en: {
         role: "Founder / Creative Director",
         summary: "Turning vague ideas into a clear direction.",
-        info: [{ label: "English name", value: "Mogusa Mu" }, { label: "Expertise", value: "Brand Strategy" }, { label: "Joined", value: "2019" }],
-        bio: ["The founder of 1987 Team, guiding the overall direction and creative quality.", "Believes every project deserves care — from the first meeting to the very last pixel."]
       },
       ja: {
         role: "創業者 / クリエイティブディレクター",
         summary: "ぼんやりした発想を、はっきりした方向へ。",
-        info: [{ label: "英語名", value: "Mogusa Mu" }, { label: "専門", value: "ブランド戦略" }, { label: "加入", value: "2019" }],
-        bio: ["1987 Team の発起人。チーム全体の方向性とクリエイティブの品質を担う。", "最初の打ち合わせから最後の1ピクセルまで、すべてのプロジェクトに真剣に向き合う。"]
       }
     },
     {
       id: "yeee",
-      name: "亞音",
       role: "視覺設計師",
       avatar: "images/member/yeee.webp",
+      fullBody: "",                             // 個人頁左側的全身照，留空顯示空白相框
+      works: [                                  // 下方書籤列：每個 { tab: 書籤名, items: [作品…] }，可自由增減
+      { tab: "遊戲", en: { tab: "Games" }, ja: { tab: "ゲーム" }, items: [
+          { title: "魔法研究生☆大冒險", author: ["yeee", "momu"], desc: "一款課堂用的多人角色扮演遊戲，帶大家體驗現實治療理論。每位學生用手機或電腦加入、抽一張任務卡，在每一幕故事裡做出選擇，承擔 HP 與 SAN 的代價。最後看誰完成了自己的目標，再一起討論選擇背後的需求與後果。", image: "images/topics/magic-grad-adventure.png", link: "https://pioneer-remove-recognize-salaries.trycloudflare.com/",
+            en: { title: "Magic Graduate ☆ Adventure", desc: "A multiplayer classroom RPG that brings Reality Therapy to life. Students join from a phone or computer and draw a secret mission card. In every scene they make choices that cost HP and SAN. At the end, the class sees who reached their goal and talks about the needs and consequences behind each choice." }, ja: { title: "魔法研究生☆大冒険", desc: "リアリティセラピーを体験できる、授業向けのマルチプレイRPG。学生はスマホやパソコンから参加して任務カードを1枚引き、各シーンで選択をしてHPとSANの代償を負います。最後に誰が目標を達成したかを確かめ、選択の裏にある欲求と結果をみんなで話し合います。" } }
+        ] },
+      { tab: "劇本", en: { tab: "Scripts" }, ja: { tab: "シナリオ" }, items: [] },
+      { tab: "插畫", en: { tab: "Art" }, ja: { tab: "イラスト" }, items: [] }
+      ],
       summary: "用排版說故事的人。",
-      info: [
-        { label: "英文名", value: "Yeee" },
-        { label: "專長", value: "視覺 / 動態設計" },
-        { label: "加入", value: "2020" }
-      ],
-      bio: [
-        "負責品牌視覺、介面設計與動態影像。",
-        "喜歡在留白裡找答案，堅持細節會讓作品被記住。"
-      ],
       en: {
         role: "Visual Designer",
         summary: "Someone who tells stories through layout.",
-        info: [{ label: "English name", value: "Yeee" }, { label: "Expertise", value: "Visual / Motion Design" }, { label: "Joined", value: "2020" }],
-        bio: ["Leads brand visuals, interface design and motion graphics.", "Finds answers in white space, and believes care for detail makes work memorable."]
       },
       ja: {
         role: "ビジュアルデザイナー",
         summary: "レイアウトで物語を語る人。",
-        info: [{ label: "英語名", value: "Yeee" }, { label: "専門", value: "ビジュアル / モーションデザイン" }, { label: "加入", value: "2020" }],
-        bio: ["ブランドビジュアル、UIデザイン、モーショングラフィックスを担当。", "余白の中に答えを探し、細部へのこだわりが作品を記憶に残すと信じている。"]
       }
     },
     {
       id: "liwei",
-      name: "立委",
       role: "前端工程師",
       avatar: "images/member/liwei.webp",
+      fullBody: "",                             // 個人頁左側的全身照，留空顯示空白相框
+      works: [                                  // 下方書籤列：每個 { tab: 書籤名, items: [作品…] }，可自由增減
+      { tab: "遊戲", en: { tab: "Games" }, ja: { tab: "ゲーム" }, items: [] },
+      { tab: "劇本", en: { tab: "Scripts" }, ja: { tab: "シナリオ" }, items: [] },
+      { tab: "插畫", en: { tab: "Art" }, ja: { tab: "イラスト" }, items: [] }
+      ],
       summary: "讓畫面動起來，而且動得剛剛好。",
-      info: [
-        { label: "英文名", value: "Li Wei" },
-        { label: "專長", value: "互動網頁 / 動畫" },
-        { label: "加入", value: "2021" }
-      ],
-      bio: [
-        "把設計稿變成真正可以使用的網站與產品。",
-        "在意每一毫秒的流暢度，也在意每一個使用者的感受。"
-      ],
       en: {
         role: "Front-end Engineer",
         summary: "Making things move — and move just right.",
-        info: [{ label: "English name", value: "Li Wei" }, { label: "Expertise", value: "Interactive Web / Animation" }, { label: "Joined", value: "2021" }],
-        bio: ["Turns design mockups into websites and products people can actually use.", "Cares about every millisecond of smoothness, and about how every user feels."]
       },
       ja: {
         role: "フロントエンドエンジニア",
         summary: "画面を動かす、ちょうどいい具合に。",
-        info: [{ label: "英語名", value: "Li Wei" }, { label: "専門", value: "インタラクティブWeb / アニメーション" }, { label: "加入", value: "2021" }],
-        bio: ["デザインを、実際に使えるウェブサイトやプロダクトへと形にする。", "1ミリ秒の滑らかさにも、一人ひとりのユーザーの感覚にもこだわる。"]
       }
     },
     {
       id: "after",
-      name: "After",
       role: "攝影 / 影像",
       avatar: "images/member/after.webp",
+      fullBody: "",                             // 個人頁左側的全身照，留空顯示空白相框
+      works: [                                  // 下方書籤列：每個 { tab: 書籤名, items: [作品…] }，可自由增減
+      { tab: "遊戲", en: { tab: "Games" }, ja: { tab: "ゲーム" }, items: [] },
+      { tab: "劇本", en: { tab: "Scripts" }, ja: { tab: "シナリオ" }, items: [] },
+      { tab: "插畫", en: { tab: "Art" }, ja: { tab: "イラスト" }, items: [] }
+      ],
       summary: "按下快門前，先看見光。",
-      info: [
-        { label: "英文名", value: "After" },
-        { label: "專長", value: "攝影 / 剪輯" },
-        { label: "加入", value: "2022" }
-      ],
-      bio: [
-        "負責團隊所有的影像內容，從產品攝影到品牌短片。",
-        "相信一張好照片，勝過一千字的說明。"
-      ],
       en: {
         role: "Photography / Video",
         summary: "Before the shutter, see the light.",
-        info: [{ label: "English name", value: "After" }, { label: "Expertise", value: "Photography / Editing" }, { label: "Joined", value: "2022" }],
-        bio: ["Handles all of the team's visual content, from product photography to brand films.", "Believes one good photo is worth a thousand words."]
       },
       ja: {
         role: "撮影 / 映像",
         summary: "シャッターを切る前に、光を見る。",
-        info: [{ label: "英語名", value: "After" }, { label: "専門", value: "撮影 / 編集" }, { label: "加入", value: "2022" }],
-        bio: ["製品撮影からブランドムービーまで、チームの映像コンテンツすべてを担当。", "一枚の良い写真は、千の言葉に勝ると信じている。"]
       }
     },
     {
       id: "mrmoon",
-      name: "月亮先生",
       role: "專案企劃",
       avatar: "images/member/mrmoon.webp",
+      fullBody: "",                             // 個人頁左側的全身照，留空顯示空白相框
+      works: [                                  // 下方書籤列：每個 { tab: 書籤名, items: [作品…] }，可自由增減
+      { tab: "遊戲", en: { tab: "Games" }, ja: { tab: "ゲーム" }, items: [] },
+      { tab: "劇本", en: { tab: "Scripts" }, ja: { tab: "シナリオ" }, items: [] },
+      { tab: "插畫", en: { tab: "Art" }, ja: { tab: "イラスト" }, items: [] }
+      ],
       summary: "讓每件事都準時、而且好好地發生。",
-      info: [
-        { label: "英文名", value: "Mr. Moon" },
-        { label: "專長", value: "企劃 / 溝通" },
-        { label: "加入", value: "2021" }
-      ],
-      bio: [
-        "團隊與客戶之間的橋樑，負責時程、需求與所有的「然後呢？」。"
-      ],
       en: {
         role: "Project Planner",
         summary: "Making sure everything happens on time — and happens well.",
-        info: [{ label: "English name", value: "Mr. Moon" }, { label: "Expertise", value: "Planning / Communication" }, { label: "Joined", value: "2021" }],
-        bio: ["The bridge between the team and our clients — in charge of schedules, requirements and every “what next?”."]
       },
       ja: {
         role: "プロジェクトプランナー",
         summary: "すべてを時間通りに、きちんと実現させる。",
-        info: [{ label: "英語名", value: "Mr. Moon" }, { label: "専門", value: "企画 / コミュニケーション" }, { label: "加入", value: "2021" }],
-        bio: ["チームとクライアントの架け橋。スケジュール、要件、そしてすべての「それで次は？」を担当。"]
       }
     }
   ]
