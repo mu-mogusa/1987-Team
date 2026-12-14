@@ -102,7 +102,7 @@
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       const x = ((((c + 0.5 + (r % 2 ? 0.5 : 0) + (rnd() - 0.5) * 0.4) / COLS) % 1) * 100).toFixed(1);   /* 第二排錯開半格；超出右邊的繞回左邊，左右兩端一樣密 */
       const y = ((r + 0.5 + (rnd() - 0.5) * 0.3) / ROWS * 100).toFixed(1);
-      const mark = rnd() < 0.5;   /* 約一半的格子放指定圖案 */
+      const mark = rnd() < 2 / 3;   /* 圖案：字 ＝ 2：1 */
       const rot = Math.round(rnd() * 360);   /* 0～360 度隨機旋轉 */
       out += `<span style="left:${x}%;top:${y}%;--r:${rot}deg;opacity:${(0.65 + rnd() * 0.35).toFixed(2)}"${mark ? ` class="${syms ? "sym" : "mk"}"` : ""}>${mark ? (syms ? esc(syms[Math.floor(rnd() * syms.length)]) : svgIcon(icon)) : esc(chars[n++ % chars.length])}</span>`;
     }
