@@ -113,6 +113,9 @@ html::-webkit-scrollbar { display: none; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+/* 禁止左右滑：超出螢幕的東西（斜放的信封、郵票等）直接裁掉；用 clip 不會變成捲動容器，也不影響 sticky */
+html, body { overflow-x: clip; }
+.p-hero { overflow-x: clip; }
 
 body {
   margin: 0;
@@ -124,7 +127,7 @@ body {
   font-size: 17px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: hidden; overflow-x: clip;   /* 舊瀏覽器不支援 clip 時退回 hidden */
   transition: background-color .5s var(--ease), color .5s var(--ease);
 }
 /* 紙張纖維質感 */
