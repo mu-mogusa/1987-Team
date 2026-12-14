@@ -935,10 +935,10 @@ html:lang(en) .p-story p { text-indent: 0; }
   .p-photo { padding: 8vh 9vw 2vh; }
   .p-media { min-height: 0; aspect-ratio: 4 / 5; }
   .p-info { padding-top: 6vh; }
-  /* 手機資料卡：卡片紙撐滿整個螢幕寬（後面的信封不管它，直接收起來）；郵票縮小靠右，名字讓出位置 */
+  /* 手機資料卡：卡片紙撐滿整個螢幕寬（後面的信封照原樣斜放，左右被螢幕切掉）；郵票縮小靠右，名字讓出位置 */
   .p-card { width: auto; max-width: none; align-self: stretch; margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); padding: 40px var(--pad) 32px; }
   .p-card::after { border-radius: 0; }
-  .p-card::before { display: none; }
+  .p-marquee { margin-top: 5vh; }   /* 手機：跑馬燈跟上面資料卡的距離縮小 */
   .p-stamp { top: -24px; right: 6px; width: 100px; height: 116px; padding: 7px; background: linear-gradient(#fff, #fff) content-box, radial-gradient(circle, transparent 3px, #fff 3.5px) -5px -5px / 10px 10px; }
   .p-stamp img { padding: 3px; }
   .p-clip { top: -20px; right: 2px; width: 24px; height: 64px; }
