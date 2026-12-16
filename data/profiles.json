@@ -119,7 +119,7 @@
     ],
     "quote": "---",
     "facts": [
-      { "label": "", "value": "", "icon": "@", "pattern": "dots" },
+      { "label": "物種", "value": "女人的狗", "icon": "@", "pattern": "dots" },
       { "label": "", "value": "", "icon": "*", "pattern": "grid" },
       { "label": "", "value": "", "icon": "#", "pattern": "dash" }
     ],
