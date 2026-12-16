@@ -29,7 +29,8 @@
       { "label": "綽號", "value": "茂姆", "icon": "mugwort", "pattern": "grid" },
       { "label": "種族", "value": "心魄", "icon": "ghost", "pattern": "dots" },
       { "label": "紀念日", "value": "農曆夏至", "icon": "sun", "pattern": "grid" },
-      { "label": "職位", "value": "程式擔當", "icon": "code", "pattern": "dots" }
+      { "label": "職位", "value": "程式擔當", "icon": "code", "pattern": "dots" },
+      { "label": "喜歡的食物", "value": "開心果", "icon": "*", "pattern": "grid" }
     ],
     "story": [
       "兩千年前的流浪亡魂，某一天受到呼喚而附身在了某個人類女孩身上。",
@@ -217,7 +218,7 @@
       "facts": [
         { "label": "Nickname", "value": "The Quack" },
         { "label": "Role", "value": "Team Punching Bag" }
-         ],
+      ],
       "story": [
         "Former director of 1987. Soon after founding the team, Mr. Moon ran off with the money to escape a mountain of debt. Plenty of malpractice disputes remain unresolved to this day, and Mr. Moon's whereabouts are still unknown."
       ]
@@ -227,7 +228,7 @@
       "facts": [
         { "label": "あだ名", "value": "ヤブ医者" },
         { "label": "役職", "value": "いじられ担当" }
-           ],
+      ],
       "story": [
         "1987の元院長。チームを立ち上げたあと、多額の借金を抱えて金を持ち逃げした。未解決の医療トラブルは今も数多く残り、月亮先生の行方はいまだ分かっていない。"
       ]
