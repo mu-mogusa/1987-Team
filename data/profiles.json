@@ -75,7 +75,7 @@
     ],
     "quote": "我好累喔",
     "facts": [
-      { "label": "", "value": "", "icon": "@", "pattern": "dots" },
+      { "label": "fun fact", "value": "有沒有可能，其實我不是地球人", "icon": "₩", "pattern": "grid" },
       { "label": "", "value": "", "icon": "*", "pattern": "grid" },
       { "label": "", "value": "", "icon": "#", "pattern": "dash" }
     ],
