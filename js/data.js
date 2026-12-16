@@ -33,7 +33,7 @@ window.SITE_DATA = {
       id: "momu",                                  // 網址用的代號（英數字，不可重複）
       role: "創辦人 / 創意總監",
       avatar: "images/member/mogusa.webp",                               // 照片，例如 "images/leo.jpg"
-      fullBody: "",                             // 個人頁左側的全身照，留空顯示空白相框
+      fullBody: "images/member/mogusa-full.webp", // 個人頁左側的全身照，留空顯示空白相框
       works: [                                  // 下方書籤列：每個 { tab: 書籤名, items: [作品…] }，可自由增減
       { tab: "遊戲", en: { tab: "Games" }, ja: { tab: "ゲーム" }, items: [
           { title: "魔法研究生☆大冒險", author: ["yeee", "momu"], desc: "一款課堂用的多人角色扮演遊戲，帶大家體驗現實治療理論。每位學生用手機或電腦加入、抽一張任務卡，在每一幕故事裡做出選擇，承擔 HP 與 SAN 的代價。最後看誰完成了自己的目標，再一起討論選擇背後的需求與後果。", image: "images/topics/magic-grad-adventure.png", link: "https://pioneer-remove-recognize-salaries.trycloudflare.com/",

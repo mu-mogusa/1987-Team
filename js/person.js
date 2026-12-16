@@ -145,7 +145,6 @@
       <a class="circle-btn back-btn" href="index.html#members" aria-label="${esc(T("back"))}" title="${esc(T("back"))}">←</a>
       <div class="p-photo">
         <div class="p-full-wrap${p.fullBody ? "" : " is-empty"}">
-          ${p.fullBody ? '<span class="tape" aria-hidden="true"></span>' : ""}
           <div class="p-media p-full" data-reveal="clip">
             ${p.fullBody ? `<img src="${esc(p.fullBody)}" alt="${esc(name)}">` : `<span class="p-full-empty">${esc(T("fullBody"))}</span>`}
           </div>

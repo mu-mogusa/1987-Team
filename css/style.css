@@ -683,7 +683,7 @@ a.author-tag:active { scale: .96; transition-duration: .12s; }
 .cursor-ring { width: 10px; height: 10px; margin: -5px 0 0 -5px; border: 0; }
 
 /* ===== 成員個人頁 ===== */
-.p-hero { display: grid; grid-template-columns: 5fr 6fr; min-height: 100vh; min-height: 100svh; position: relative; }
+.p-hero { display: grid; grid-template-columns: minmax(0, 50vw) minmax(0, 50vw);   /* 左右兩欄最寬各佔畫面一半 */ min-height: 100vh; min-height: 100svh; position: relative; }
 .back-btn {   /* 返回：左上角的深色方塊按鈕，跟深淺色切換同款 */
   position: absolute; top: 32px; left: var(--pad); z-index: 5;
   background: var(--accent); border-color: var(--accent); color: var(--bg);
@@ -735,7 +735,14 @@ a.author-tag:active { scale: .96; transition-duration: .12s; }
 }
 .p-full-wrap.is-empty .p-full { border: 0; background: none; }   /* 沒有照片：只留虛線框，不要相框、膠帶、陰影 */
 .p-full-wrap.is-empty .p-full-empty { inset: 0; }
-.p-photo:has(.is-empty) { filter: none; }
+/* 有全身照：不要相框、膠帶，去背圖直接站在頁面上；不固定比例，依圖片本身比例撐到最大（寬不超過欄位、高不超過螢幕） */
+.p-full-wrap:not(.is-empty) { width: 100%; display: flex; justify-content: center; }
+.p-full-wrap:not(.is-empty) .p-full { aspect-ratio: auto; flex: none; width: auto; height: auto; border: 0; background: none; overflow: visible; }
+.p-full-wrap:not(.is-empty) .p-full { width: 100%; }
+.p-full-wrap:not(.is-empty) .p-full img { display: block; width: 100%; height: auto; }   /* 寬度填滿左欄，高度照圖片比例 */
+.p-photo:not(:has(.is-empty)) { padding: 12vh 2vw 4vh 3vw; align-items: flex-start; }   /* 有全身照：從上方開始排，不再往下推到欄位底部 */
+.p-photo:not(:has(.is-empty)) .p-full-wrap { margin: 0 auto; }
+.p-photo { filter: none; }   /* 個人頁全身照：不要陰影 */
 .p-hero .p-name { font-size: clamp(2.2rem, 4vw, 4.2rem); margin-bottom: .1em; }
 .p-nick { margin: 4px 0 4vh; font-family: var(--display); font-size: clamp(1.1rem, 1.6vw, 1.4rem); letter-spacing: .12em; color: var(--yellow); }
 .stamp {   /* 綽號：古銅色印章，圓角方框 + 內圈細線，墨色帶紙紋 */
@@ -946,7 +953,7 @@ html:lang(en) .p-story p { text-indent: 0; }
   .p-stamp img { padding: 3px; }
   .p-clip { top: -20px; right: 2px; width: 24px; height: 64px; }
   .p-card .p-name, .p-watermark { padding-right: 96px; }
-  .p-full-wrap { width: min(100%, 420px); }
+  .p-full-wrap.is-empty { width: min(100%, 420px); }
   .tabs { padding: 7vh var(--pad) 0; }
   .tab { padding: 12px 16px 10px; letter-spacing: .1em; }
   .member { flex-basis: 68vw; }
