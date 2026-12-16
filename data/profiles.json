@@ -120,7 +120,7 @@
     "quote": "---",
     "facts": [
       { "label": "綽號", "value": "一切的同音詞", "icon": "@", "pattern": "dots" },
-      { "label": "", "value": "", "icon": "*", "pattern": "grid" },
+      { "label": "物種", "value": "女人的狗", "icon": "*", "pattern": "grid" },
       { "label": "", "value": "", "icon": "#", "pattern": "dash" }
     ],
     "story": [
