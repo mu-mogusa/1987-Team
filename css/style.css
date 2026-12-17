@@ -813,7 +813,11 @@ a.author-tag:active { scale: .96; transition-duration: .12s; }
   background: var(--paper), var(--card); color: color-mix(in srgb, var(--title-ink) 75%, transparent);
 }
 .p-hero .p-facts dt::before { content: none; }
-.p-hero .p-facts dd { position: relative; z-index: 1; margin: 0; padding: 0 0 0 1.4em;   /* 內文往內縮排 */ border: 0; font-size: 1.25rem; line-height: 1.3; letter-spacing: .14em; }   /* 字距拉開 */
+.p-hero .p-facts dd { position: relative; z-index: 1; margin: 0; padding: 0 0 0 1.4em;   /* 內文往內縮排 */ border: 0; font-size: 1.25rem; line-height: 1.3; letter-spacing: .14em;   /* 字距拉開 */
+  --halo: #fff;   /* 白色描邊：字疊在有顏色的圖案上也看得清楚 */
+  text-shadow: 2px 0 0 var(--halo), -2px 0 0 var(--halo), 0 2px 0 var(--halo), 0 -2px 0 var(--halo),
+    1.5px 1.5px 0 var(--halo), -1.5px 1.5px 0 var(--halo), 1.5px -1.5px 0 var(--halo), -1.5px -1.5px 0 var(--halo); }
+html[data-theme="dark"] .p-hero .p-facts dd { --halo: var(--slip); }   /* 深色模式字是淺色，白邊會糊成一團，改用紙條的深底色描邊 */
 .p-hero .p-facts div:nth-child(odd)  { --f-c: color-mix(in srgb, #1f3a5f 55%, var(--slip)); }   /* 圖案底色：藍、褐交錯 */
 .p-hero .p-facts div:nth-child(even) { --f-c: color-mix(in srgb, #a8743a 55%, var(--slip)); }
 .p-hero .p-facts .f-art {   /* 整張紙條底下：底紋＋拆開的字和指定圖案均勻散佈，左邊透明、往右一路淡入 */
