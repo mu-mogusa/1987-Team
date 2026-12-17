@@ -35,9 +35,11 @@
     "en": {
       "quote": "Craving a Taiwanese egg crepe.",
       "facts": [
+        { "label": "Nickname", "value": "Momu" },
         { "label": "Species", "value": "Spirit" },
         { "label": "Anniversary", "value": "Summer Solstice (lunar calendar)" },
-        { "label": "Role", "value": "Code Lead" }
+        { "label": "Role", "value": "Code Lead" },
+        { "label": "Favorite Food", "value": "Pistachios" }
       ],
       "story": [
         "A wandering soul from two thousand years ago who, one day, answered a call and came to dwell in a human girl.",
@@ -47,9 +49,11 @@
     "ja": {
       "quote": "蛋餅（ダンビン）が食べたい。",
       "facts": [
+        { "label": "あだ名", "value": "茂姆（モム）" },
         { "label": "種族", "value": "心魄" },
         { "label": "記念日", "value": "旧暦の夏至" },
-        { "label": "役職", "value": "プログラム担当" }
+        { "label": "役職", "value": "プログラム担当" },
+        { "label": "好きな食べ物", "value": "ピスタチオ" }
       ],
       "story": [
         "二千年前からさまよう亡霊。ある日、呼び声に導かれて、ひとりの人間の少女に憑依した。",
@@ -70,15 +74,25 @@
       "哇哈哈哈哈嘟嘟嘟啦啦啦"
     ],
     "en": {
-      "quote": "---",
+      "quote": "I'm so tired...",
+      "facts": [
+        { "label": "Fun Fact", "value": "Could it be that I'm not actually from Earth? And what even is an Earthling, anyway?" },
+        { "label": "Fun Fact", "value": "Did you know? If you can't write your thesis, you can just... not write it!" },
+        { "label": "Fun Fact", "value": "Tetrapods are actually a species, and every one of them is named by number. Take Tetrapod No. 2735, for example." }
+      ],
       "story": [
-        "---"
+        "Wahahahaha doo-doo-doo la-la-la"
       ]
     },
     "ja": {
-      "quote": "---",
+      "quote": "もう疲れたよ〜",
+      "facts": [
+        { "label": "豆知識", "value": "もしかして、わたしって地球人じゃないのかも？そもそも地球人って何なの？" },
+        { "label": "豆知識", "value": "知ってた？論文が書けないなら、書かなければいいんだよ！" },
+        { "label": "豆知識", "value": "実は消波ブロックはひとつの種族で、個体はみんな番号で呼ばれている。たとえば消波ブロック2735号。" }
+      ],
       "story": [
-        "---"
+        "わはははは どぅどぅどぅ ららら"
       ]
     }
   },
@@ -94,15 +108,23 @@
       "哇嘎嘎---"
     ],
     "en": {
-      "quote": "---",
+      "quote": "Woof woof woof",
+      "facts": [
+        { "label": "Nickname", "value": "Every word that sounds like it" },
+        { "label": "Species", "value": "A woman's dog" }
+      ],
       "story": [
-        "---"
+        "Wagaga---"
       ]
     },
     "ja": {
-      "quote": "---",
+      "quote": "ワンワンワン",
+      "facts": [
+        { "label": "あだ名", "value": "あらゆる同音異義語" },
+        { "label": "種族", "value": "女の犬" }
+      ],
       "story": [
-        "---"
+        "ワガガ———"
       ]
     }
   },
@@ -112,19 +134,7 @@
     "quote": "---",
     "story": [
       "---"
-    ],
-    "en": {
-      "quote": "---",
-      "story": [
-        "---"
-      ]
-    },
-    "ja": {
-      "quote": "---",
-      "story": [
-        "---"
-      ]
-    }
+    ]
   },
   "mrmoon": {
     "name": "月亮先生",
