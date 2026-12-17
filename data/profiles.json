@@ -76,7 +76,7 @@
     "quote": "我好累喔",
     "facts": [
       { "label": "fun fact", "value": "有沒有可能其實我不是地球人？說到底地球人究竟是什麼？", "icon": "₩", "pattern": "grid" },
-      { "label": "fun fact", "value": "你知道嗎？，如果論文寫不出來的話，不要寫就好了喔！", "icon": "？", "pattern": "dash" },
+      { "label": "fun fact", "value": "你知道嗎？如果論文寫不出來的話，不要寫就好了喔！", "icon": "？", "pattern": "dash" },
       { "label": "fun fact", "value": "其實消波塊是一個種族，裡面的個體都是以編號命名。例如消波塊2735號", "icon": "！", "pattern": "dots" }
     ],
     "story": [
