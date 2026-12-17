@@ -106,7 +106,8 @@
       { "label": "綽號", "value": "一切的同音詞", "icon": "@", "pattern": "dots" },
       { "label": "物種", "value": "女人的狗", "icon": "*", "pattern": "grid" },
       { "label": "瘋狂症狀", "value": "永無止境的怠惰", "icon": "*", "pattern": "dash" },
-      { "label": "罪惡", "value": "■■", "icon": "*", "pattern": "dots" }
+      { "label": "罪惡", "value": "■■", "icon": "*", "pattern": "dots" },
+      { "label": "國籍", "value": "自由之民", "icon": "*", "pattern": "grid" }
     ],
     "story": [
       "哇嘎嘎---"
