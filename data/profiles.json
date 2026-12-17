@@ -107,7 +107,8 @@
       { "label": "物種", "value": "女人的狗", "icon": "*", "pattern": "grid" },
       { "label": "瘋狂症狀", "value": "永無止境的怠惰", "icon": "*", "pattern": "dash" },
       { "label": "罪惡", "value": "■■", "icon": "*", "pattern": "dots" },
-      { "label": "國籍", "value": "自由之民", "icon": "*", "pattern": "grid" }
+      { "label": "國籍", "value": "自由之民", "icon": "*", "pattern": "grid" },
+      { "label": "職位", "value": "姑且算是寫手吧，劇本之類的，大概", "icon": "*", "pattern": "dash" }
     ],
     "story": [
       "利維可以是渺小的，巨大的，方的，三角形的，愚蠢的，聰慧的，高的，矮的，弱小的，強大的，堅硬的，柔軟的，富裕的，貧困的，中庸的，無趣的，有趣的……等等，利維可以是一切事物，除了圓型。"
