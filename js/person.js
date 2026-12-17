@@ -27,10 +27,15 @@
 
   function render(prof) {
   /* 資訊卡內容來自 data/profiles.json；翻譯的 facts 只填 label、value，圖案和底紋沿用中文那一筆 */
+  /* 空白的欄位不顯示：翻譯沒填的 label、value 用中文那一筆，兩個都空的紙條整張拿掉 */
+  const blank = (x) => x == null || String(x).trim() === "";
   const baseFacts = prof.facts || [];
-  const facts = (L(prof, "facts") || baseFacts).map((f, i) => ({ ...baseFacts[i], ...f }));
+  const facts = (L(prof, "facts") || baseFacts).map((f, i) => {
+    const b = baseFacts[i] || {};
+    return { ...b, ...f, label: blank(f.label) ? b.label : f.label, value: blank(f.value) ? b.value : f.value };
+  }).filter((f) => !blank(f.label) || !blank(f.value));
   const quote = L(prof, "quote") || "", bioText = L(prof, "story") || [];
-  const story = Array.isArray(bioText) ? bioText : [bioText];
+  const story = (Array.isArray(bioText) ? bioText : [bioText]).filter((s) => !blank(s));
   const works = (p.works || []).filter((w) => w && w.tab);
   const name = L(prof, "name") || p.name || "", enName = L(prof, "enName") || p.enName || "";   /* 名字、英文名：JSON 裡獨立的欄位，不放在紙條 */
   document.title = `${name}｜${site.title || ""}`;

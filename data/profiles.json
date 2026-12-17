@@ -3,7 +3,7 @@
     "成員個人頁的資訊卡內容，一位成員一段，名字（key）要跟 js/data.js 的 id 一樣。",
     "name 中文名字、enName 英文名：卡片上的大標題、英文浮水印、跑馬燈、頁底大字都讀這兩個，不會出現在資料紙條裡。",
     "credit：作品作者標籤顯示的簡稱，沒填就用 name。",
-    "social：社群連結，照順序排在跑馬燈下方的凹槽。platform 平台、handle 帳號名稱（可留空）、url 網址；url 留空會顯示成灰色、不能點。",
+    "social：社群連結，照順序排在跑馬燈下方的凹槽。platform 平台、handle 帳號名稱（可留空）、url 網址；沒有網址的平台不用寫進來（網址留空也不會顯示）。",
     "platform 可填：instagram、facebook、x、threads、youtube、tiktok、twitch、discord、bluesky、github、pixiv、plurk、website 網站、email（url 填 mailto:信箱）。",
     "facts：資料紙條，由上往下排。label 標籤、value 內容、icon 圖案、pattern 底紋（dots 圓點 / grid 網格 / dash 虛線）。",
     "icon：紙條花紋裡混著撒的符號，填鍵盤上打得出來的符號就好，例如 @ # * ! ? & % $ + ~ ^ = ★ ♥ ♪。可以一次填好幾個（例如 \"@#\"），會隨機混著用。",
@@ -17,10 +17,6 @@
     "credit": "茂姆",
     "social": [
       { "platform": "youtube", "handle": "@mu_mogusa", "url": "https://www.youtube.com/@mu_mogusa" },
-      { "platform": "twitch", "handle": "", "url": "" },
-      { "platform": "discord", "handle": "", "url": "" },
-      { "platform": "facebook", "handle": "", "url": "" },
-      { "platform": "instagram", "handle": "", "url": "" },
       { "platform": "threads", "handle": "@mu_mogusa", "url": "https://www.threads.com/@mu_mogusa" },
       { "platform": "x", "handle": "@mu_mogusa", "url": "https://x.com/mu_mogusa" }
     ],
@@ -64,15 +60,6 @@
   "yeee": {
     "name": "天崩開局廢宅轉生章魚女僕整頓奈亞拉托提普但是整天大失敗亞音",
     "enName": "Yeee",
-    "social": [
-      { "platform": "youtube", "handle": "", "url": "" },
-      { "platform": "twitch", "handle": "", "url": "" },
-      { "platform": "discord", "handle": "", "url": "" },
-      { "platform": "facebook", "handle": "", "url": "" },
-      { "platform": "instagram", "handle": "", "url": "" },
-      { "platform": "threads", "handle": "", "url": "" },
-      { "platform": "x", "handle": "", "url": "" }
-    ],
     "quote": "我好累喔",
     "facts": [
       { "label": "fun fact", "value": "有沒有可能其實我不是地球人？說到底地球人究竟是什麼？", "icon": "₩", "pattern": "grid" },
@@ -84,22 +71,12 @@
     ],
     "en": {
       "quote": "---",
-      "facts": [
-        { "label": "", "value": "" },
-        { "label": "", "value": "" },
-        { "label": "", "value": "" }
-      ],
       "story": [
         "---"
       ]
     },
     "ja": {
       "quote": "---",
-      "facts": [
-        { "label": "", "value": "" },
-        { "label": "", "value": "" },
-        { "label": "", "value": "" }
-      ],
       "story": [
         "---"
       ]
@@ -108,42 +85,22 @@
   "liwei": {
     "name": "利維",
     "enName": "Li Wei",
-    "social": [
-      { "platform": "youtube", "handle": "", "url": "" },
-      { "platform": "twitch", "handle": "", "url": "" },
-      { "platform": "discord", "handle": "", "url": "" },
-      { "platform": "facebook", "handle": "", "url": "" },
-      { "platform": "instagram", "handle": "", "url": "" },
-      { "platform": "threads", "handle": "", "url": "" },
-      { "platform": "x", "handle": "", "url": "" }
-    ],
     "quote": "汪汪汪",
     "facts": [
       { "label": "綽號", "value": "一切的同音詞", "icon": "@", "pattern": "dots" },
-      { "label": "物種", "value": "女人的狗", "icon": "*", "pattern": "grid" },
-      { "label": "", "value": "", "icon": "#", "pattern": "dash" }
+      { "label": "物種", "value": "女人的狗", "icon": "*", "pattern": "grid" }
     ],
     "story": [
       "哇嘎嘎---"
     ],
     "en": {
       "quote": "---",
-      "facts": [
-        { "label": "", "value": "" },
-        { "label": "", "value": "" },
-        { "label": "", "value": "" }
-      ],
       "story": [
         "---"
       ]
     },
     "ja": {
       "quote": "---",
-      "facts": [
-        { "label": "", "value": "" },
-        { "label": "", "value": "" },
-        { "label": "", "value": "" }
-      ],
       "story": [
         "---"
       ]
@@ -152,42 +109,18 @@
   "after": {
     "name": "After",
     "enName": "After",
-    "social": [
-      { "platform": "youtube", "handle": "", "url": "" },
-      { "platform": "twitch", "handle": "", "url": "" },
-      { "platform": "discord", "handle": "", "url": "" },
-      { "platform": "facebook", "handle": "", "url": "" },
-      { "platform": "instagram", "handle": "", "url": "" },
-      { "platform": "threads", "handle": "", "url": "" },
-      { "platform": "x", "handle": "", "url": "" }
-    ],
     "quote": "---",
-    "facts": [
-      { "label": "", "value": "", "icon": "@", "pattern": "dots" },
-      { "label": "", "value": "", "icon": "*", "pattern": "grid" },
-      { "label": "", "value": "", "icon": "#", "pattern": "dash" }
-    ],
     "story": [
       "---"
     ],
     "en": {
       "quote": "---",
-      "facts": [
-        { "label": "", "value": "" },
-        { "label": "", "value": "" },
-        { "label": "", "value": "" }
-      ],
       "story": [
         "---"
       ]
     },
     "ja": {
       "quote": "---",
-      "facts": [
-        { "label": "", "value": "" },
-        { "label": "", "value": "" },
-        { "label": "", "value": "" }
-      ],
       "story": [
         "---"
       ]
@@ -196,15 +129,6 @@
   "mrmoon": {
     "name": "月亮先生",
     "enName": "Mr. Moon",
-    "social": [
-      { "platform": "youtube", "handle": "", "url": "" },
-      { "platform": "twitch", "handle": "", "url": "" },
-      { "platform": "discord", "handle": "", "url": "" },
-      { "platform": "facebook", "handle": "", "url": "" },
-      { "platform": "instagram", "handle": "", "url": "" },
-      { "platform": "threads", "handle": "", "url": "" },
-      { "platform": "x", "handle": "", "url": "" }
-    ],
     "quote": "我是好醫生。",
     "facts": [
       { "label": "綽號", "value": "庸醫", "icon": "moon", "pattern": "dots" },
