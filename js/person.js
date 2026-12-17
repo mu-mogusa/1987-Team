@@ -30,9 +30,10 @@
   /* 空白的欄位不顯示：翻譯沒填的 label、value 用中文那一筆，兩個都空的紙條整張拿掉 */
   const blank = (x) => x == null || String(x).trim() === "";
   const baseFacts = prof.facts || [];
-  const facts = (L(prof, "facts") || baseFacts).map((f, i) => {
-    const b = baseFacts[i] || {};
-    return { ...b, ...f, label: blank(f.label) ? b.label : f.label, value: blank(f.value) ? b.value : f.value };
+  const trFacts = (prof[LANG] && prof[LANG].facts) || [];   /* 以中文紙條為準，同一格有翻譯就用翻譯，沒有就顯示中文 */
+  const facts = baseFacts.map((b, i) => {
+    const f = trFacts[i] || {};
+    return { ...b, label: blank(f.label) ? b.label : f.label, value: blank(f.value) ? b.value : f.value };
   }).filter((f) => !blank(f.label) || !blank(f.value));
   const quote = L(prof, "quote") || "", bioText = L(prof, "story") || [];
   const story = (Array.isArray(bioText) ? bioText : [bioText]).filter((s) => !blank(s));
