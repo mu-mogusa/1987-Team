@@ -3,6 +3,7 @@
     "成員個人頁的資訊卡內容，一位成員一段，名字（key）要跟 js/data.js 的 id 一樣。",
     "name 中文名字、enName 英文名：卡片上的大標題、英文浮水印、跑馬燈、頁底大字都讀這兩個，不會出現在資料紙條裡。",
     "credit：作品作者標籤顯示的簡稱，沒填就用 name。",
+    "avatar 頭像、fullBody 全身照：有填就蓋掉 js/data.js 裡的預設圖。通常由 Discord 機器人的 /profile image 自動填，圖檔放在 images/member/uploads/。",
     "social：社群連結，照順序排在跑馬燈下方的凹槽。platform 平台、handle 帳號名稱（可留空）、url 網址；沒有網址的平台不用寫進來（網址留空也不會顯示）。",
     "platform 可填：instagram、facebook、x、threads、youtube、tiktok、twitch、discord、bluesky、github、pixiv、plurk、website 網站、email（url 填 mailto:信箱）。",
     "facts：資料紙條，由上往下排。label 標籤、value 內容、icon 圖案、pattern 底紋（dots 圓點 / grid 網格 / dash 虛線）。",

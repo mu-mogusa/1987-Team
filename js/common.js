@@ -48,6 +48,8 @@ const PROFILES = fetch("data/profiles.json", { cache: "no-cache" })
       if (pr.name) p.name = pr.name;
       if (pr.enName) p.enName = pr.enName;
       if (pr.credit) p.credit = pr.credit;
+      if (pr.avatar) p.avatar = pr.avatar;       // 用機器人換過的頭像、全身照，蓋掉 data.js 的預設圖
+      if (pr.fullBody) p.fullBody = pr.fullBody;
       ["en", "ja"].forEach((l) => ["name", "credit"].forEach((k) => { if (pr[l] && pr[l][k]) (p[l] = p[l] || {})[k] = pr[l][k]; }));
     });
     return all;
