@@ -131,11 +131,7 @@
   },
   "after": {
     "name": "After",
-    "enName": "After",
-    "quote": "---",
-    "story": [
-      "---"
-    ]
+    "enName": "After"
   },
   "mrmoon": {
     "name": "月亮先生",
