@@ -47,6 +47,18 @@
   const story = (Array.isArray(bioText) ? bioText : [bioText]).filter((s) => !blank(s));
   const name = L(prof, "name") || p.name || "", enName = L(prof, "enName") || p.enName || "";   /* 名字、英文名：JSON 裡獨立的欄位，不放在紙條 */
   document.title = `${name}｜${site.title || ""}`;
+  /* 搜尋結果的內文（meta description）：名字＋英文名、成員的話、作品名、背景故事，整段不截斷 */
+  {
+    const works = topics.filter((t) => Array.isArray(t.author) && t.author.includes(p.id)).map((t) => `《${L(t, "title")}》`).join("、");
+    const desc = [
+      `${name}${enName && enName !== name ? `（${enName}）` : ""}，${site.title || ""} 成員。`,
+      quote ? `「${quote}」` : "",
+      works ? `作品：${works}。` : "",
+      story.join(""),
+    ].join("");
+    const meta = document.querySelector('meta[name="description"]') || document.head.appendChild(Object.assign(document.createElement("meta"), { name: "description" }));
+    meta.content = desc;
+  }
 
   /* 資料紙條右側：底紋（圓點／網格／虛線）＋指定圖案＋對應內文 */
   const ICONS = {
