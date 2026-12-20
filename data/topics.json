@@ -71,5 +71,19 @@
       "title": "伊卡約克忒",
       "description": "洛王市在住のコスプレイヤーは大学時代に目の病気を患った。彼はすぐに学校を中退し、ロールプレイングに興味を持ち始めました。日に日に人気が高まる中、ある組織に発見されてしまい……。"
     }
+  },
+  {
+    "title": "the storyteller",
+    "description": "",
+    "image": "images/topics/uploads/yeee-1797769031741.webp",
+    "link": "",
+    "author": ["yeee"],
+    "category": "art",
+    "en": {
+      "title": "the storyteller"
+    },
+    "ja": {
+      "title": "語り手"
+    }
   }
 ]
