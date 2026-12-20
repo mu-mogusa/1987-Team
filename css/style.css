@@ -660,6 +660,17 @@ a.author-tag:active { scale: .96; transition-duration: .12s; }
 .link-line:hover::after { transform: scaleX(1); transform-origin: left; }
 .footer-row a:hover { color: var(--text); }
 .home-link { font-family: "Iansui", var(--body); font-size: 1.05rem; }
+/* 線框按鈕（上一頁、回到頂部）：上下兩條線夾著文字，透明底，顏色同原本頁尾的字；滑過時淡咖啡色填滿（上一頁由左往右，回到頂部由右往左） */
+.line-btn {
+  --fill: linear-gradient(color-mix(in srgb, var(--kraft) 50%, transparent), color-mix(in srgb, var(--kraft) 50%, transparent));
+  display: inline-block; padding: 8px 18px;
+  border-top: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
+  font-family: "Iansui", var(--body); font-size: 1.05rem; letter-spacing: .1em; line-height: 1.4; color: var(--muted);
+  background: var(--fill) left center / 0% 100% no-repeat;
+  transition: background-size .5s var(--ease), color .5s var(--ease);
+}
+.home-link.line-btn { background-position: right center; margin-right: calc(var(--pad) * -1); padding-right: 24px; }   /* 回到頂部：線延伸到螢幕右邊，從右邊開始填 */
+.line-btn:hover, .footer-row .line-btn:hover { color: #fff; background-size: 100% 100%; }
 
 /* ===== 游標 ===== */
 .cursor-dot, .cursor-ring {
@@ -684,15 +695,7 @@ a.author-tag:active { scale: .96; transition-duration: .12s; }
 
 /* ===== 成員個人頁 ===== */
 .p-hero { display: grid; grid-template-columns: minmax(0, 50vw) minmax(0, 50vw);   /* 左右兩欄最寬各佔畫面一半 */ min-height: 100vh; min-height: 100svh; position: relative; }
-.back-btn {   /* 返回：左上角的深色方塊按鈕，跟深淺色切換同款 */
-  position: absolute; top: 32px; left: var(--pad); z-index: 5;
-  background: var(--accent); border-color: var(--accent); color: var(--bg);
-  outline: 1px solid color-mix(in srgb, var(--bg) 55%, transparent); outline-offset: -6px;
-  font-size: 1.4rem; line-height: 1;
-  transition: scale .45s cubic-bezier(.34, 1.56, .64, 1), box-shadow .45s;
-}
-.back-btn:hover { scale: 1.08; }
-.back-btn:active { scale: .95; transition-duration: .12s; }
+.back-btn { position: absolute; top: 32px; left: 0; z-index: 5; padding-left: 24px; }   /* 返回：左上角，線從螢幕左邊開始；樣式見 .line-btn */
 .p-photo { position: relative; display: flex; padding: 12vh 3vw 10vh 5vw; }
 .p-photo .tape { top: calc(12vh - 16px); left: calc(5vw + 14px); right: calc(3vw + 14px); background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .25) 0 6px, transparent 6px 12px), var(--tape-b); }
 .p-media {
@@ -769,6 +772,7 @@ a.author-tag:active { scale: .96; transition-duration: .12s; }
   transform: rotate(-2.5deg);
 }
 .p-card .p-name { margin-top: 0; position: relative; }
+.p-card .p-name::before { content: ""; float: right; width: 180px; height: 130px; }   /* 只有跟郵票同高的那幾行讓開郵票，郵票下面的行照常排滿卡片 */
 .p-stamp {   /* 右上角：一張歪斜的郵票，貼著人物動畫頭像 */
   position: absolute; top: -8px; right: 60px; z-index: 2; width: 156px; height: 180px; padding: 9px; box-sizing: border-box;
   background:
@@ -859,7 +863,7 @@ html[data-theme="dark"] .p-story { background: linear-gradient(to bottom, transp
   content: ""; position: absolute; left: 14px; right: 14px; top: 10px; height: 7px; border-radius: 2px;
   background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--text) 18%, transparent) 0 7px, transparent 7px 17px);
 }
-.p-story p { margin: 0; font-family: "Iansui", var(--body); font-size: 1em; line-height: inherit; text-indent: 2em; color: var(--soft); }
+.p-story p { margin: 0; white-space: pre-line; font-family: "Iansui", var(--body); font-size: 1em; line-height: inherit; text-indent: 2em; color: var(--soft); }
 html:lang(en) .p-story p { text-indent: 0; }
 
 /* 作品區：跟首頁主題專區同樣的區塊；上方一排書籤當過濾標籤 */
@@ -956,7 +960,8 @@ html:lang(en) .p-story p { text-indent: 0; }
   .p-stamp { top: -24px; right: 6px; width: 100px; height: 116px; padding: 7px; background: linear-gradient(#fff, #fff) content-box, radial-gradient(circle, transparent 3px, #fff 3.5px) -5px -5px / 10px 10px; }
   .p-stamp img { padding: 3px; }
   .p-clip { top: -20px; right: 2px; width: 24px; height: 64px; }
-  .p-card .p-name, .p-watermark { padding-right: 96px; }
+  .p-watermark { padding-right: 96px; }
+  .p-card .p-name::before { width: 96px; height: 60px; }   /* 手機：郵票較小，讓位的範圍也跟著縮小 */
   .p-full-wrap.is-empty { width: min(100%, 420px); }
   .tabs { padding: 7vh var(--pad) 0; }
   .tab { padding: 12px 16px 10px; letter-spacing: .1em; }

@@ -148,7 +148,7 @@
            + (enName ? `<span class="mq-outline">${esc(enName)}</span><span class="mq-star">✦</span>` : "");   // 頂端紙膠帶跑馬燈：名字 ✦ 英文名 ✦
   root.innerHTML = `
     <section class="p-hero">
-      <a class="circle-btn back-btn" href="index.html#members" aria-label="${esc(T("back"))}" title="${esc(T("back"))}">←</a>
+      <a class="line-btn back-btn" href="index.html#members">← ${esc(T("back"))}</a>
       <div class="p-photo">
         <div class="p-full-wrap${p.fullBody ? "" : " is-empty"}">
           <div class="p-media p-full" data-reveal="clip">
@@ -175,13 +175,13 @@
     ${works.length ? `
     <div class="marquee p-marquee" aria-hidden="true"><div class="marquee-track">${mq.repeat(5)}${mq.repeat(5)}</div></div>
     ${socialHtml}
-    <section class="p-works">
+    ${all.length ? `<section class="p-works">
       <div class="tabs" role="tablist" aria-label="${esc(T("works"))}">
         ${filters.map((f, i) => `<button class="tab" role="tab" id="tab-${i}" aria-controls="works" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">
           ${esc(f.label)}</button>`).join("")}
       </div>
       <div class="topics" id="works" role="tabpanel" aria-labelledby="tab-0">${listHtml(filters[0].list)}</div>
-    </section>` : ""}`;
+    </section>` : ""}` : ""}`;   /* 一件作品都沒有：書籤和作品區整塊不顯示 */
 
   /* 過濾標籤：點書籤或用左右鍵，下方作品淡出、換成該分類再淡入 */
   const tabs = [...root.querySelectorAll(".tab")];
