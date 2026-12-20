@@ -125,7 +125,9 @@
   roster.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; } }, true);
 
   /* 主題專區：讀取 data/topics.json，有幾筆就依序往下排幾個區塊（自動左右交錯） */
-  const renderTopics = (topics) => {
+  const renderTopics = (topics, cats) => {
+  /* 分類標籤：跟個人頁一樣貼在紙膠帶左邊，一律寫英文名（categories.json 的 en.name） */
+  const catTag = (t) => { const c = cats.find((x) => x.id === t.category); const label = c && ((c.en && c.en.name) || c.name); return label ? `<span class="tape-tag">${esc(label)}</span>` : ""; };
   $("topics").innerHTML = topics.map((t, i) => {
     const title = L(t, "title"), text = L(t, "description");
     const desc = Array.isArray(text) ? text : [text || ""];
@@ -141,7 +143,7 @@
         ${btn}
       </div>
       <div class="topic-photo">
-        <span class="tape" aria-hidden="true"></span>
+        <span class="tape" aria-hidden="true">${catTag(t)}</span>
         <div class="topic-media" data-reveal="clip">
           <div class="media-zoom"><img src="${esc(imgOr(t.image, imageFallback(t.title + i)))}" alt="${esc(title)}" loading="lazy"></div>
         </div>
@@ -151,12 +153,15 @@
   };
 
   /* 分類在 data/categories.json 標 "home": false 的作品（例如角色卡）只放個人頁，不上首頁 */
-  const offHome = fetch("data/categories.json", { cache: "no-cache" })
-    .then((r) => r.json()).then((list) => (Array.isArray(list) ? list : []).filter((c) => c.home === false).map((c) => c.id))
+  const CATS = fetch("data/categories.json", { cache: "no-cache" })
+    .then((r) => r.json()).then((list) => (Array.isArray(list) ? list : []))
     .catch(() => []);
   PROFILES.then(renderRoster)
-    .then(() => Promise.all([fetch("data/topics.json", { cache: "no-cache" }).then((r) => r.json()), offHome]))
-    .then(([list, hide]) => renderTopics((Array.isArray(list) ? list : []).filter((t) => !hide.includes(t.category))))
+    .then(() => Promise.all([fetch("data/topics.json", { cache: "no-cache" }).then((r) => r.json()), CATS]))
+    .then(([list, cats]) => {
+      const hide = cats.filter((c) => c.home === false).map((c) => c.id);
+      renderTopics((Array.isArray(list) ? list : []).filter((t) => !hide.includes(t.category)), cats);
+    })
     .catch((e) => console.error("讀不到 data/topics.json（格式錯誤，或直接用檔案開啟而不是透過網址）", e))
     .finally(() => { snapGrid(); Motion.init(); });
 })();
