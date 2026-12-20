@@ -85,5 +85,30 @@
     "ja": {
       "title": "語り手"
     }
+  },
+  {
+    "title": "Rosalia Ennis 羅莎莉亞・恩尼斯",
+    "description": [
+      "來自19世紀的倫敦。曾是個混混、殺手、女僕，現任某位偵探的私人護衛兼任助手。性情溫和而拘謹，待人有禮，擅長照料他人。她精通各式家務與上流社會的禮儀，同樣也精通如何在最短的時間內奪去一個人的性命。舉手投足間流露著與其出身不甚相符的教養，以及令人不寒而慄的冷靜。",
+      "她對自己的未來並沒有太多的期許，失去得太多，以至於幾乎忘記了如何擁有。倘若能夠守護所珍愛之人的平凡生活，便已是莫大的幸福。"
+    ],
+    "image": "images/topics/uploads/yeee-1797787103503.webp",
+    "link": "",
+    "author": ["yeee"],
+    "category": "character",
+    "en": {
+      "title": "Rosalia Ennis Rosalia Ennis",
+      "description": [
+        "From 19th century London. Once a gangster, a killer, a maid, and now a detective's personal bodyguard and assistant. He has a gentle and reserved temperament, is polite to others, and is good at taking care of others. She is proficient in all kinds of household chores and the etiquette of upper class society. She is also proficient in how to take a person's life in the shortest time. His movements reveal an upbringing that is incompatible with his origins, as well as a chilling calmness.",
+        "She didn't have many expectations for her future, and she had lost so much that she almost forgot how to have it. If you can protect the ordinary life of the one you cherish, it will be a great happiness."
+      ]
+    },
+    "ja": {
+      "title": "ロザリア・エニス ロザリア・エニス",
+      "description": [
+        "19世紀のロンドンから。かつてはギャング、殺し屋、メイド、そして今は刑事の専属ボディガード兼助手。穏やかで控えめな性格で、他人に対して礼儀正しく、面倒見が良いです。彼女はあらゆる種類の家事と上流社会の礼儀作法に精通しています。人の命を最短時間で奪う術にも長けている。彼の動きには、その出自とは相容れない生い立ちと、身も凍るような冷静さが表れている。",
+        "彼女は自分の将来にあまり期待していなかったし、あまりにも多くのものを失ったので、それをどう持つか忘れそうになった。大切な人の当たり前の暮らしを守ることができたら、それはとても幸せなことです。"
+      ]
+    }
   }
 ]
