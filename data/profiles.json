@@ -21,7 +21,7 @@
       { "platform": "threads", "handle": "@mu_mogusa", "url": "https://www.threads.com/@mu_mogusa" },
       { "platform": "x", "handle": "@mu_mogusa", "url": "https://x.com/mu_mogusa" }
     ],
-    "quote": "想吃蛋餅。",
+    "quote": "現在的祝福是為了遙遠的以後能聽見你的聲音，所有的苦難終將迎來平靜。",
     "facts": [
       { "label": "綽號", "value": "茂姆", "icon": "mugwort", "pattern": "grid" },
       { "label": "種族", "value": "心魄", "icon": "ghost", "pattern": "dots" },
@@ -34,7 +34,7 @@
       "對於科技的進步感到驚艷不已，探索電腦科學變成了這隻靈魂的興趣，或許附在人類的神經元上跟操控電腦神經元有著某種相似之處吧。"
     ],
     "en": {
-      "quote": "Craving a Taiwanese egg crepe.",
+      "quote": "The blessing now is so that I can hear your voice in the distant future, and all the suffering will finally be peaceful.",
       "facts": [
         { "label": "Nickname", "value": "Momu" },
         { "label": "Species", "value": "Spirit" },
@@ -48,7 +48,7 @@
       ]
     },
     "ja": {
-      "quote": "蛋餅（ダンビン）が食べたい。",
+      "quote": "今の祝福は、遠い未来にあなたの声が聞こえるようになり、すべての苦しみがついに平和になることです。",
       "facts": [
         { "label": "あだ名", "value": "茂姆（モム）" },
         { "label": "種族", "value": "心魄" },
