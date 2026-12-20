@@ -944,6 +944,7 @@ html:lang(en) .p-story p { text-indent: 0; }
 .p-next:hover .p-next-arrow { transform: translateX(1.5vw) rotate(-45deg); }
 .p-next-role { color: var(--muted); }
 .p-missing { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 var(--pad); }
+.p-static { position: absolute; opacity: 0; pointer-events: none; }   /* member-*.html 裡給搜尋引擎讀的文字：JS 畫好正式版面前先藏起來，避免閃一下 */
 
 /* ===== 手機 / 平板 ===== */
 @media (max-width: 860px) {

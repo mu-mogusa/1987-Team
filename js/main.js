@@ -86,7 +86,7 @@
   // 名字、英文名：取自 data/profiles.json（等 PROFILES 讀完才排）
   const roster = $("roster");
   const renderRoster = () => { roster.innerHTML = staff.map((p, i) => `
-    <${MEMBER_PAGES ? `a href="person.html?id=${encodeURIComponent(p.id)}"` : "div"} class="member" data-reveal style="--d:${i * 90}ms">
+    <${MEMBER_PAGES ? `a href="${memberUrl(p.id)}"` : "div"} class="member" data-reveal style="--d:${i * 90}ms">
       <div class="member-card" data-tilt>
         <div class="member-media"><img src="${esc(imgOr(p.avatar, avatarFallback(p.name)))}" alt="${esc(p.name)}" loading="lazy" draggable="false"></div>
         <div class="member-glare"></div>

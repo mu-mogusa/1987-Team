@@ -1,12 +1,14 @@
-/* 成員個人頁：讀取網址 ?id=xxx 並顯示對應成員 */
+/* 成員個人頁：member-<id>.html（tools/build-members.js 產生，<html data-member>）或舊網址 person.html?id=xxx */
 (function () {
   const data = window.SITE_DATA || {};
   const staff = data.staff || [];
   const site = data.site || {};
-  const id = new URLSearchParams(location.search).get("id");
+  const staticId = document.documentElement.dataset.member;
+  const id = staticId || new URLSearchParams(location.search).get("id");
   const idx = staff.findIndex((p) => String(p.id) === id);
   const root = document.getElementById("profile");
   if (!MEMBER_PAGES) { location.replace("index.html#members"); return; }   // 個人頁尚未開放：直接回首頁名冊
+  if (!staticId && idx >= 0) { location.replace(memberUrl(id) + location.hash); return; }   // 舊網址 person.html?id=xxx：轉到成員自己的頁面
 
   if (idx < 0) {
     root.innerHTML = `
