@@ -1,4 +1,4 @@
-/* 產生成員靜態頁：member-<id>.html（一位成員一頁）和 sitemap.xml
+/* 產生成員靜態頁：members/<id>/index.html（網址 members/<id>/，一位成員一頁）和 sitemap.xml
  *
  * 為什麼要這樣：個人頁的內容是 JS 讀 JSON 之後才畫出來的，Google 不一定會執行 JS。
  * 這支腳本把名字、標題、搜尋結果的內文（meta description）、背景故事直接寫進 HTML，
@@ -7,7 +7,7 @@
  * 用法：node tools/build-members.js
  * GitHub 上 data/ 或 js/data.js、person.html 有變動時，.github/workflows/build-members.yml 會自動執行，
  * 所以 Discord 機器人改了資料也會跟著更新，不用手動跑。
- * 版型來自 person.html：要改個人頁的 <head> 或結構，改 person.html，不要直接改 member-*.html。
+ * 版型來自 person.html：要改個人頁的 <head> 或結構，改 person.html，不要直接改 members/ 裡的檔案。
  */
 const fs = require("fs");
 const path = require("path");
@@ -44,7 +44,7 @@ for (const p of staff) {
   const story = [].concat(prof.story || []).filter((s) => !blank(s));
   const works = topics.filter((t) => Array.isArray(t.author) && t.author.includes(id));
   const title = `${name}｜${site.title || "1987 Team"}`;
-  const url = `${SITE_URL}member-${id}.html`;
+  const url = `${SITE_URL}members/${id}/`;
 
   /* 內文的組法跟 js/person.js 一樣：名字＋英文名、成員的話、作品名、背景故事 */
   const desc = [
@@ -67,23 +67,25 @@ for (const p of staff) {
 
   const html = template
     .replace('<html lang="zh-Hant">', `<!-- 這個檔案是 tools/build-members.js 自動產生的，不要直接修改：要改內容請改 data/profiles.json，要改版型請改 person.html -->\n<html lang="zh-Hant" data-member="${esc(id)}">`)
+    .replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  <base href="../../"><!-- 頁面在 members/<id>/ 裡：css、js、圖片、資料檔都從網站根目錄讀 -->')
     .replace("<title>成員介紹</title>", `<title>${esc(title)}</title>`)
     .replace(/<meta name="description" content="1987 Team 成員介紹">(<!--.*?-->)?/, `<meta name="description" content="${esc(desc)}">\n  <link rel="canonical" href="${esc(url)}">\n  <meta property="og:site_name" content="${esc(site.title || "1987 Team")}">`)
     .replace('<main id="profile"></main>', `<main id="profile">\n    ${body}\n  </main>`);
 
-  fs.writeFileSync(path.join(ROOT, `member-${id}.html`), html);
+  fs.mkdirSync(path.join(ROOT, "members", id), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, "members", id, "index.html"), html);
   out.push(id);
 }
 
-/* 清掉已經不在名冊裡的舊頁面 */
-fs.readdirSync(ROOT).forEach((f) => {
-  const m = f.match(/^member-(.+)\.html$/);
-  if (m && !out.includes(m[1])) { fs.unlinkSync(path.join(ROOT, f)); console.log(`刪除 ${f}（名冊裡已經沒有這位成員）`); }
+/* 清掉已經不在名冊裡的成員資料夾，以及舊版的 member-<id>.html */
+if (fs.existsSync(path.join(ROOT, "members"))) fs.readdirSync(path.join(ROOT, "members")).forEach((d) => {
+  if (!out.includes(d)) { fs.rmSync(path.join(ROOT, "members", d), { recursive: true, force: true }); console.log(`刪除 members/${d}/（名冊裡已經沒有這位成員）`); }
 });
+fs.readdirSync(ROOT).filter((f) => /^member-.+\.html$/.test(f)).forEach((f) => { fs.unlinkSync(path.join(ROOT, f)); console.log(`刪除舊版 ${f}`); });
 
 /* sitemap.xml：首頁＋每位成員的頁面 */
-const urls = [SITE_URL, ...out.map((id) => `${SITE_URL}member-${id}.html`)];
+const urls = [SITE_URL, ...out.map((id) => `${SITE_URL}members/${id}/`)];
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 
-console.log(`產生 ${out.length} 個成員頁：${out.map((id) => `member-${id}.html`).join("、")}，並更新 sitemap.xml`);
+console.log(`產生 ${out.length} 個成員頁：${out.map((id) => `members/${id}/`).join("、")}，並更新 sitemap.xml`);

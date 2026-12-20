@@ -7,9 +7,9 @@ https://mu-mogusa.github.io/1987-Team/
 
 ```
 index.html             首頁（主視覺、跑馬燈、成員名冊、主題專區）
-person.html            成員個人頁的版型；舊網址 person.html?id=成員id 會自動轉到 member-成員id.html
-member-*.html          成員個人頁（自動產生，不要直接改）
-tools/build-members.js 產生 member-*.html 和 sitemap.xml 的腳本
+person.html            成員個人頁的版型；舊網址 person.html?id=成員id 會自動轉到 members/成員id/
+members/成員id/        成員個人頁（自動產生，不要直接改）
+tools/build-members.js 產生 members/ 個人頁和 sitemap.xml 的腳本
 .github/workflows/     GitHub 上自動執行產生腳本的設定
 data/profiles.json     ★ 成員資料卡：名字、紙條、成員的話、故事背景、社群連結
 data/topics.json       ★ 主題與作品：首頁主題專區、成員個人頁的作品區都讀這裡
@@ -75,11 +75,11 @@ JSON 不能寫註解，文字裡的雙引號要寫成 `\"` 或改用「」。網
 
 `staff` 裡每位成員一段。新增成員時複製一段、給一個不重複的 `id`，再到 `data/profiles.json` 加上同 id 的資料。`site.memberPages` 設成 `false` 可以暫時鎖住所有個人頁。
 
-### 成員個人頁：`member-*.html`
+### 成員個人頁：`members/成員id/`
 
-個人頁的內容原本是 JS 讀 JSON 後才畫出來，Google 不一定讀得到。所以每位成員另外產生一個靜態頁 `member-成員id.html`，名字、標題、搜尋結果的內文和背景故事直接寫在 HTML 裡；打開後仍由 `js/person.js` 畫出正式版面，看起來跟原本一樣。
+個人頁的內容原本是 JS 讀 JSON 後才畫出來，Google 不一定讀得到。所以每位成員另外產生一個靜態頁 `members/成員id/`（檔案是 `members/成員id/index.html`），名字、標題、搜尋結果的內文和背景故事直接寫在 HTML 裡；打開後仍由 `js/person.js` 畫出正式版面，看起來跟原本一樣。
 
-- 不要直接改 `member-*.html`：內容改 `data/profiles.json`，版型改 `person.html`
+- 不要直接改 `members/` 裡的檔案：內容改 `data/profiles.json`，版型改 `person.html`
 - GitHub 上 `data/`、`js/data.js`、`person.html` 有變動時，GitHub Actions 會自動重新產生並 commit 一筆「Build member pages」，機器人改的資料也一樣
 - 本機想先看結果，執行 `node tools/build-members.js`
 - 新增或刪除成員時，頁面和 sitemap.xml 也會跟著自動新增、刪除
@@ -107,7 +107,7 @@ git pull
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-改了 CSS / JS 後，記得把 `index.html`、`person.html` 裡的 `?v=` 版本號一起改掉，瀏覽器才不會讀到舊的快取；再執行 `node tools/build-members.js`，讓 `member-*.html` 也換成新的版本號。
+改了 CSS / JS 後，記得把 `index.html`、`person.html` 裡的 `?v=` 版本號一起改掉，瀏覽器才不會讀到舊的快取；再執行 `node tools/build-members.js`，讓 `members/` 裡的個人頁也換成新的版本號。
 
 ## 更新網站
 

@@ -1,4 +1,4 @@
-# 成員資料有變動時，自動重新產生 member-*.html 和 sitemap.xml（tools/build-members.js）
+# 成員資料有變動時，自動重新產生 members/<id>/ 個人頁和 sitemap.xml（tools/build-members.js）
 # Discord 機器人改 data/profiles.json、data/topics.json 後也會觸發，不用手動跑
 name: Build member pages
 
@@ -27,7 +27,8 @@ jobs:
       - run: node tools/build-members.js
       - name: Commit if changed
         run: |
-          git add -A member-*.html sitemap.xml
+          git add -A members sitemap.xml
+          git add -u
           if git diff --cached --quiet; then echo "成員頁沒有變動"; exit 0; fi
           git config user.name "mu-mogusa"
           git config user.email "368495653+mu-mogusa@users.noreply.github.com"

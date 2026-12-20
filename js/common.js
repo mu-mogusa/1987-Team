@@ -20,7 +20,7 @@ const imgOr = (src, fallback) => (src && String(src).trim()) ? src : fallback;
 /* 成員個人頁是否開放：正式版看 data.js 的 site.memberPages（true 開放 / false 鎖住）；本機測試一律開放 */
 const IS_LOCAL = ["localhost", "127.0.0.1", ""].includes(location.hostname);   // 本機測試環境
 const MEMBER_PAGES = IS_LOCAL || !!(window.SITE_DATA && SITE_DATA.site && SITE_DATA.site.memberPages);   // 本機永遠開放，正式版看設定
-const memberUrl = (id) => `member-${encodeURIComponent(id)}.html`;   // 成員個人頁網址（tools/build-members.js 產生的靜態頁）
+const memberUrl = (id) => `members/${encodeURIComponent(id)}/`;   // 成員個人頁網址（tools/build-members.js 產生的靜態頁）
 
 /* ===== 多語言：中文（預設）/ English / 日本語，選擇記在 localStorage "lang" ===== */
 const LANGS = {

@@ -1,4 +1,4 @@
-/* 成員個人頁：member-<id>.html（tools/build-members.js 產生，<html data-member>）或舊網址 person.html?id=xxx */
+/* 成員個人頁：members/<id>/（tools/build-members.js 產生，<html data-member>）或舊網址 person.html?id=xxx */
 (function () {
   const data = window.SITE_DATA || {};
   const staff = data.staff || [];
