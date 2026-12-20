@@ -150,10 +150,13 @@
   }).join("");
   };
 
+  /* 分類在 data/categories.json 標 "home": false 的作品（例如角色卡）只放個人頁，不上首頁 */
+  const offHome = fetch("data/categories.json", { cache: "no-cache" })
+    .then((r) => r.json()).then((list) => (Array.isArray(list) ? list : []).filter((c) => c.home === false).map((c) => c.id))
+    .catch(() => []);
   PROFILES.then(renderRoster)
-    .then(() => fetch("data/topics.json", { cache: "no-cache" }))
-    .then((r) => r.json())
-    .then((list) => renderTopics(Array.isArray(list) ? list : []))
+    .then(() => Promise.all([fetch("data/topics.json", { cache: "no-cache" }).then((r) => r.json()), offHome]))
+    .then(([list, hide]) => renderTopics((Array.isArray(list) ? list : []).filter((t) => !hide.includes(t.category))))
     .catch((e) => console.error("讀不到 data/topics.json（格式錯誤，或直接用檔案開啟而不是透過網址）", e))
     .finally(() => { snapGrid(); Motion.init(); });
 })();

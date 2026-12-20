@@ -5,6 +5,7 @@
     "image": "images/topics/magic-grad-adventure.png",
     "link": "https://pioneer-remove-recognize-salaries.trycloudflare.com/",
     "author": ["yeee", "momu"],
+    "category": "game",
     "en": {
       "title": "Magic Graduate ☆ Adventure",
       "description": "A multiplayer classroom RPG that brings Reality Therapy to life. Students join from a phone or computer and draw a secret mission card. In every scene they make choices that cost HP and SAN. At the end, the class sees who reached their goal and talks about the needs and consequences behind each choice."
@@ -20,6 +21,7 @@
     "image": "images/topics/pet-cafe.png",
     "link": "https://ruby-cheddar-046.notion.site/Pet-Cafe-2db8b0b9bca88015b029f00c179b0287",
     "author": ["momu"],
+    "category": "script",
     "en": {
       "title": "幽名犬心 Pet Cafe",
       "description": "A whimsical adventure to save a struggling pet cafe. Bond with your canine companions, overcome challenges, gather clues, and uncover the hidden secret between the Demon King and the princess. A lighthearted Call of Cthulhu 7th Edition TRPG scenario for 2–4 players, with an estimated playtime of 3 hours."
@@ -27,6 +29,33 @@
     "ja": {
       "title": "幽名犬心 Pet Cafe",
       "description": "経営難に陥ったペットカフェを救うために始まる、愉快で不思議な冒険。犬たちとの絆を深め、数々の試練を乗り越え、手がかりを集めながら、魔王と姫の間に隠された秘密を解き明かそう。2～4人向け、プレイ時間約3時間のクトゥルフ神話TRPG第7版シナリオです。"
+    }
+  },
+  {
+    "title": "茵可佩菈",
+    "description": [
+      "主角出生於美國西部、鄰近加州的內華達州。她的天資並不突出，自認只是個理解能力普通、做事踏實的人。如果沒有意外，她大概會像大多數人一樣，畢業、找份普通工作，過著平凡的人生。",
+      "然而在她求學期間，一位被稱為「老師」的恩人改變了她的人生... ..."
+    ],
+    "image": "images/topics/inkpela.webp",
+    "link": "https://docs.google.com/spreadsheets/d/1r9VdVFz8CoZT2WC4KncH4U8-ZeX-CnWJwhGrrrA3XPI/edit?usp=sharing",
+    "author": [
+      "momu"
+    ],
+    "category": "character",
+    "en": {
+      "title": "茵可佩菈",
+      "description": [
+        "The protagonist was born in Nevada, in the American West, right next to California. She isn't especially gifted, and sees herself as someone of ordinary understanding who simply works steadily. Barring the unexpected, she would probably have lived like most people: graduate, find an ordinary job, and lead an ordinary life.",
+        "But while she was still a student, a benefactor known as \"the Teacher\" changed her life... ..."
+      ]
+    },
+    "ja": {
+      "title": "茵可佩菈",
+      "description": [
+        "主人公はアメリカ西部、カリフォルニアに隣接するネバダ州で生まれた。特別な才能があるわけではなく、自分のことを理解力は人並みで、こつこつ物事をこなすだけの人間だと思っている。何事もなければ、多くの人と同じように卒業し、普通の仕事に就いて、平凡な人生を送っていただろう。",
+        "しかし学生時代、「先生」と呼ばれる恩人が彼女の人生を変えた... ..."
+      ]
     }
   }
 ]

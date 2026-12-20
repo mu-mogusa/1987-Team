@@ -1,0 +1,6 @@
+[
+  { "id": "game",   "name": "遊戲", "en": { "name": "Games" },   "ja": { "name": "ゲーム" } },
+  { "id": "script", "name": "劇本", "en": { "name": "Scripts" }, "ja": { "name": "シナリオ" } },
+  { "id": "art",    "name": "插畫", "en": { "name": "Art" },     "ja": { "name": "イラスト" } },
+  { "id": "character", "name": "角色卡", "en": { "name": "Characters" }, "ja": { "name": "キャラクター" }, "home": false }
+]

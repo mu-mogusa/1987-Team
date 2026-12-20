@@ -34,17 +34,6 @@ window.SITE_DATA = {
       role: "創辦人 / 創意總監",
       avatar: "images/member/mogusa.webp",                               // 照片，例如 "images/leo.jpg"
       fullBody: "images/member/mogusa-full.webp", // 個人頁左側的全身照，留空顯示空白相框
-      works: [                                  // 下方書籤列：每個 { tab: 書籤名, items: [作品…] }，可自由增減
-      { tab: "遊戲", en: { tab: "Games" }, ja: { tab: "ゲーム" }, items: [
-          { title: "魔法研究生☆大冒險", author: ["yeee", "momu"], desc: "一款課堂用的多人角色扮演遊戲，帶大家體驗現實治療理論。每位學生用手機或電腦加入、抽一張任務卡，在每一幕故事裡做出選擇，承擔 HP 與 SAN 的代價。最後看誰完成了自己的目標，再一起討論選擇背後的需求與後果。", image: "images/topics/magic-grad-adventure.png", link: "https://pioneer-remove-recognize-salaries.trycloudflare.com/",
-            en: { title: "Magic Graduate ☆ Adventure", desc: "A multiplayer classroom RPG that brings Reality Therapy to life. Students join from a phone or computer and draw a secret mission card. In every scene they make choices that cost HP and SAN. At the end, the class sees who reached their goal and talks about the needs and consequences behind each choice." }, ja: { title: "魔法研究生☆大冒険", desc: "リアリティセラピーを体験できる、授業向けのマルチプレイRPG。学生はスマホやパソコンから参加して任務カードを1枚引き、各シーンで選択をしてHPとSANの代償を負います。最後に誰が目標を達成したかを確かめ、選択の裏にある欲求と結果をみんなで話し合います。" } }
-        ] },
-      { tab: "劇本", en: { tab: "Scripts" }, ja: { tab: "シナリオ" }, items: [
-          { title: "幽名犬心 Pet Cafe", desc: "一場為拯救寵物餐廳而展開的奇幻冒險。與狗狗建立羈絆、挑戰重重關卡、蒐集線索，揭開魔王與公主之間不為人知的秘密。適合 2～4 人遊玩的 CoC 7th 歡樂向 TRPG 劇本，遊玩時間約 3 小時。", image: "images/topics/pet-cafe.png", link: "https://ruby-cheddar-046.notion.site/Pet-Cafe-2db8b0b9bca88015b029f00c179b0287",
-            en: { title: "幽名犬心 Pet Cafe", desc: "A whimsical adventure to save a struggling pet cafe. Bond with your canine companions, overcome challenges, gather clues, and uncover the hidden secret between the Demon King and the princess. A lighthearted Call of Cthulhu 7th Edition TRPG scenario for 2–4 players, with an estimated playtime of 3 hours." }, ja: { title: "幽名犬心 Pet Cafe", desc: "経営難に陥ったペットカフェを救うために始まる、愉快で不思議な冒険。犬たちとの絆を深め、数々の試練を乗り越え、手がかりを集めながら、魔王と姫の間に隠された秘密を解き明かそう。2～4人向け、プレイ時間約3時間のクトゥルフ神話TRPG第7版シナリオです。" } }
-        ] },
-      { tab: "插畫", en: { tab: "Art" }, ja: { tab: "イラスト" }, items: [] }
-      ],
       summary: "把模糊的想法，變成清楚的方向。",   // 一句話簡介
       en: {
         role: "Founder / Creative Director",
@@ -60,14 +49,6 @@ window.SITE_DATA = {
       role: "視覺設計師",
       avatar: "images/member/yeee.webp",
       fullBody: "",                             // 個人頁左側的全身照，留空顯示空白相框
-      works: [                                  // 下方書籤列：每個 { tab: 書籤名, items: [作品…] }，可自由增減
-      { tab: "遊戲", en: { tab: "Games" }, ja: { tab: "ゲーム" }, items: [
-          { title: "魔法研究生☆大冒險", author: ["yeee", "momu"], desc: "一款課堂用的多人角色扮演遊戲，帶大家體驗現實治療理論。每位學生用手機或電腦加入、抽一張任務卡，在每一幕故事裡做出選擇，承擔 HP 與 SAN 的代價。最後看誰完成了自己的目標，再一起討論選擇背後的需求與後果。", image: "images/topics/magic-grad-adventure.png", link: "https://pioneer-remove-recognize-salaries.trycloudflare.com/",
-            en: { title: "Magic Graduate ☆ Adventure", desc: "A multiplayer classroom RPG that brings Reality Therapy to life. Students join from a phone or computer and draw a secret mission card. In every scene they make choices that cost HP and SAN. At the end, the class sees who reached their goal and talks about the needs and consequences behind each choice." }, ja: { title: "魔法研究生☆大冒険", desc: "リアリティセラピーを体験できる、授業向けのマルチプレイRPG。学生はスマホやパソコンから参加して任務カードを1枚引き、各シーンで選択をしてHPとSANの代償を負います。最後に誰が目標を達成したかを確かめ、選択の裏にある欲求と結果をみんなで話し合います。" } }
-        ] },
-      { tab: "劇本", en: { tab: "Scripts" }, ja: { tab: "シナリオ" }, items: [] },
-      { tab: "插畫", en: { tab: "Art" }, ja: { tab: "イラスト" }, items: [] }
-      ],
       summary: "用排版說故事的人。",
       en: {
         role: "Visual Designer",
@@ -83,11 +64,6 @@ window.SITE_DATA = {
       role: "前端工程師",
       avatar: "images/member/liwei.webp",
       fullBody: "",                             // 個人頁左側的全身照，留空顯示空白相框
-      works: [                                  // 下方書籤列：每個 { tab: 書籤名, items: [作品…] }，可自由增減
-      { tab: "遊戲", en: { tab: "Games" }, ja: { tab: "ゲーム" }, items: [] },
-      { tab: "劇本", en: { tab: "Scripts" }, ja: { tab: "シナリオ" }, items: [] },
-      { tab: "插畫", en: { tab: "Art" }, ja: { tab: "イラスト" }, items: [] }
-      ],
       summary: "讓畫面動起來，而且動得剛剛好。",
       en: {
         role: "Front-end Engineer",
@@ -103,11 +79,6 @@ window.SITE_DATA = {
       role: "攝影 / 影像",
       avatar: "images/member/after.webp",
       fullBody: "",                             // 個人頁左側的全身照，留空顯示空白相框
-      works: [                                  // 下方書籤列：每個 { tab: 書籤名, items: [作品…] }，可自由增減
-      { tab: "遊戲", en: { tab: "Games" }, ja: { tab: "ゲーム" }, items: [] },
-      { tab: "劇本", en: { tab: "Scripts" }, ja: { tab: "シナリオ" }, items: [] },
-      { tab: "插畫", en: { tab: "Art" }, ja: { tab: "イラスト" }, items: [] }
-      ],
       summary: "按下快門前，先看見光。",
       en: {
         role: "Photography / Video",
@@ -123,11 +94,6 @@ window.SITE_DATA = {
       role: "專案企劃",
       avatar: "images/member/mrmoon.webp",
       fullBody: "",                             // 個人頁左側的全身照，留空顯示空白相框
-      works: [                                  // 下方書籤列：每個 { tab: 書籤名, items: [作品…] }，可自由增減
-      { tab: "遊戲", en: { tab: "Games" }, ja: { tab: "ゲーム" }, items: [] },
-      { tab: "劇本", en: { tab: "Scripts" }, ja: { tab: "シナリオ" }, items: [] },
-      { tab: "插畫", en: { tab: "Art" }, ja: { tab: "イラスト" }, items: [] }
-      ],
       summary: "讓每件事都準時、而且好好地發生。",
       en: {
         role: "Project Planner",

@@ -23,9 +23,17 @@
   }
 
   const p = staff[idx];
-  PROFILES.then((all) => render(all[p.id] || {}));   /* 資訊卡內容：data/profiles.json */
+  /* 作品：data/topics.json 裡 author 有這位成員的主題 */
+  const TOPICS = fetch("data/topics.json", { cache: "no-cache" })
+    .then((r) => r.json()).then((list) => (Array.isArray(list) ? list : []))
+    .catch((e) => { console.error("讀不到 data/topics.json", e); return []; });
+  /* 作品分類：data/categories.json，書籤照檔案裡的順序 */
+  const CATS = fetch("data/categories.json", { cache: "no-cache" })
+    .then((r) => r.json()).then((list) => (Array.isArray(list) ? list : []))
+    .catch((e) => { console.error("讀不到 data/categories.json", e); return []; });
+  Promise.all([PROFILES, TOPICS, CATS]).then(([all, topics, cats]) => render(all[p.id] || {}, topics, cats));   /* 資訊卡內容：data/profiles.json */
 
-  function render(prof) {
+  function render(prof, topics, cats) {
   /* 資訊卡內容來自 data/profiles.json；翻譯的 facts 只填 label、value，圖案和底紋沿用中文那一筆 */
   /* 空白的欄位不顯示：翻譯沒填的 label、value 用中文那一筆，兩個都空的紙條整張拿掉 */
   const blank = (x) => x == null || /^[\s\-—–－_]*$/.test(String(x));   // 空白、或只有 --- 這種佔位符號，都當成沒填
@@ -37,7 +45,6 @@
   }).filter((f) => !blank(f.label) || !blank(f.value));
   const quote = blank(L(prof, "quote")) ? "" : L(prof, "quote"), bioText = L(prof, "story") || [];
   const story = (Array.isArray(bioText) ? bioText : [bioText]).filter((s) => !blank(s));
-  const works = (p.works || []).filter((w) => w && w.tab);
   const name = L(prof, "name") || p.name || "", enName = L(prof, "enName") || p.enName || "";   /* 名字、英文名：JSON 裡獨立的欄位，不放在紙條 */
   document.title = `${name}｜${site.title || ""}`;
 
@@ -117,12 +124,14 @@
   const factHtml = (f, i) => `<div class="fade-up" style="--d:${1 + i * 0.06}s"><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd>`
     + `<span class="f-art pat-${esc(f.pattern || ["dots", "grid", "dash"][i % 3])}" aria-hidden="true">${scatter(String(f.value), f.icon)}</span></div>`;
 
-  /* 作品：每一筆都排成跟首頁主題專區一樣的區塊（左右交錯），上方書籤當過濾標籤 */
-  const lead = (w) => ([].concat(w.author || p.id)[0] === p.id ? 0 : 1);   // 自己排第一作者的作品排前面
-  const all = works.flatMap((g) => (g.items || []).map((w) => ({ ...w, _tab: g }))).sort((a, b) => lead(a) - lead(b));
-  const filters = [{ label: T("all"), list: all }, ...works.map((g) => ({ label: L(g, "tab"), list: all.filter((w) => w._tab === g) })).filter((f) => f.list.length)];   // 沒有作品的分類不顯示書籤
+  /* 作品：每一筆都排成跟首頁主題專區一樣的區塊（左右交錯），上方書籤當過濾標籤
+     來源是 data/topics.json：author 有這位成員的主題；每筆的 category 填 data/categories.json 的 id，書籤照那個檔案的順序 */
+  const lead = (w) => ([].concat(w.author || [])[0] === p.id ? 0 : 1);   // 自己排第一作者的作品排前面
+  const all = (topics || []).filter((t) => t && [].concat(t.author || []).includes(p.id)).sort((a, b) => lead(a) - lead(b));
+  all.forEach((w) => { if (w.category && !cats.some((c) => c.id === w.category)) console.warn(`「${w.title}」的 category「${w.category}」不在 data/categories.json 裡，只會出現在「全部」`); });
+  const filters = [{ label: T("all"), list: all }, ...cats.map((c) => ({ label: L(c, "name"), list: all.filter((w) => w.category === c.id) })).filter((f) => f.list.length)];   // 沒有作品的分類不顯示書籤
   const workBlock = (w, i) => {
-    const title = L(w, "title"), text = L(w, "desc");
+    const title = L(w, "title"), text = L(w, "description");
     const desc = Array.isArray(text) ? text : [text || ""];
     return `
     <article class="topic${i % 2 ? " reverse" : ""}">
@@ -172,7 +181,6 @@
       </div>
     </section>
 
-    ${works.length ? `
     <div class="marquee p-marquee" aria-hidden="true"><div class="marquee-track">${mq.repeat(5)}${mq.repeat(5)}</div></div>
     ${socialHtml}
     ${all.length ? `<section class="p-works">
@@ -181,7 +189,7 @@
           ${esc(f.label)}</button>`).join("")}
       </div>
       <div class="topics" id="works" role="tabpanel" aria-labelledby="tab-0">${listHtml(filters[0].list)}</div>
-    </section>` : ""}` : ""}`;   /* 一件作品都沒有：書籤和作品區整塊不顯示 */
+    </section>` : ""}`;   /* 一件作品都沒有：書籤和作品區整塊不顯示 */
 
   /* 過濾標籤：點書籤或用左右鍵，下方作品淡出、換成該分類再淡入 */
   const tabs = [...root.querySelectorAll(".tab")];
