@@ -39,9 +39,7 @@
     ],
     "image": "images/topics/inkpela.webp",
     "link": "https://docs.google.com/spreadsheets/d/1r9VdVFz8CoZT2WC4KncH4U8-ZeX-CnWJwhGrrrA3XPI/edit?usp=sharing",
-    "author": [
-      "momu"
-    ],
+    "author": ["momu"],
     "category": "character",
     "en": {
       "title": "茵可佩菈",
@@ -56,6 +54,22 @@
         "主人公はアメリカ西部、カリフォルニアに隣接するネバダ州で生まれた。特別な才能があるわけではなく、自分のことを理解力は人並みで、こつこつ物事をこなすだけの人間だと思っている。何事もなければ、多くの人と同じように卒業し、普通の仕事に就いて、平凡な人生を送っていただろう。",
         "しかし学生時代、「先生」と呼ばれる恩人が彼女の人生を変えた... ..."
       ]
+    }
+  },
+  {
+    "title": "伊卡約克忒",
+    "description": "生活在若望市的一個Cosplayer，大學時期罹患了眼疾，不久後就休學了，開始培養起自己的角色扮演興趣，當熱度一天天培養起來時，被某位組織發現了... ...",
+    "image": "images/topics/uploads/momu-1797760969262.webp",
+    "link": "https://docs.google.com/spreadsheets/d/1XSn-yrDNsob1F-zGRHz8zfTJXOwmaaRgmZ8Mch9NYHo/edit?usp=drivesdk",
+    "author": ["momu"],
+    "category": "character",
+    "en": {
+      "title": "伊卡約克忒",
+      "description": "A Cosplayer living in Ruowang City suffered from eye disease in college. He dropped out of school soon after and began to develop his interest in role-playing. As the popularity grew day by day, he was discovered by an organization..."
+    },
+    "ja": {
+      "title": "伊卡約克忒",
+      "description": "洛王市在住のコスプレイヤーは大学時代に目の病気を患った。彼はすぐに学校を中退し、ロールプレイングに興味を持ち始めました。日に日に人気が高まる中、ある組織に発見されてしまい……。"
     }
   }
 ]
