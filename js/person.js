@@ -130,6 +130,8 @@
   const all = (topics || []).filter((t) => t && [].concat(t.author || []).includes(p.id)).sort((a, b) => lead(a) - lead(b));
   all.forEach((w) => { if (w.category && !cats.some((c) => c.id === w.category)) console.warn(`「${w.title}」的 category「${w.category}」不在 data/categories.json 裡，只會出現在「全部」`); });
   const filters = [{ label: T("all"), list: all }, ...cats.map((c) => ({ label: L(c, "name"), list: all.filter((w) => w.category === c.id) })).filter((f) => f.list.length)];   // 沒有作品的分類不顯示書籤
+  /* 分類標籤：貼在紙膠帶左邊，一律寫英文名（categories.json 的 en.name） */
+  const catTag = (w) => { const c = cats.find((x) => x.id === w.category); const label = c && ((c.en && c.en.name) || c.name); return label ? `<span class="tape-tag">${esc(label)}</span>` : ""; };
   const workBlock = (w, i) => {
     const title = L(w, "title"), text = L(w, "description");
     const desc = Array.isArray(text) ? text : [text || ""];
@@ -144,7 +146,7 @@
         ${footHtml(w.author || p.id, w.link, 300 + desc.length * 80, false)}
       </div>
       <div class="topic-photo">
-        <span class="tape" aria-hidden="true"></span>
+        <span class="tape" aria-hidden="true">${catTag(w)}</span>
         <div class="topic-media" data-reveal="clip">
           <div class="media-zoom"><img src="${esc(imgOr(w.image, imageFallback(w.title + i)))}" alt="${esc(title)}"></div>
         </div>
