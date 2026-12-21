@@ -47,6 +47,16 @@ for (const p of staff) {
   const works = topics.filter((t) => Array.isArray(t.author) && t.author.includes(id));
   const title = `${name}｜${site.title || "1987 Team"}`;
   const url = `${SITE_URL}members/${id}/`;
+  /* 圖片：頭像、全身照、作品圖。寫進 HTML 讓 Google 不執行 JS 也看得到 */
+  const avatar = blank(prof.avatar) ? (blank(p.avatar) ? "" : p.avatar) : prof.avatar;
+  const fullBody = blank(prof.fullBody) ? (blank(p.fullBody) ? "" : p.fullBody) : prof.fullBody;
+  const abs = (src) => /^https?:\/\//.test(src) ? src : SITE_URL + src.replace(/^\.?\//, "");
+  const images = [
+    fullBody && { src: fullBody, alt: name },
+    avatar && { src: avatar, alt: name },
+    ...works.filter((w) => !blank(w.image)).map((w) => ({ src: w.image, alt: `${w.title}（${name}）` })),
+  ].filter(Boolean);
+  const ogImage = avatar || fullBody;
 
   /* 內文的組法跟 js/person.js 一樣：名字＋英文名、成員的話、作品名、背景故事 */
   const desc = [
@@ -64,6 +74,7 @@ for (const p of staff) {
     quote ? `      <blockquote>${esc(quote)}</blockquote>` : "",
     ...story.map((s) => `      <p>${esc(s)}</p>`),
     works.length ? `      <ul>${works.map((w) => `<li>${esc(w.title)}</li>`).join("")}</ul>` : "",
+    ...images.map((im) => `      <img src="${esc(im.src)}" alt="${esc(im.alt)}" loading="lazy">`),
     `    </article>`,
   ].filter(Boolean).join("\n");
 
@@ -71,24 +82,26 @@ for (const p of staff) {
     .replace('<html lang="zh-Hant">', () => `<!-- 這個檔案是 tools/build-members.js 自動產生的，不要直接修改：要改內容請改 data/profiles.json，要改版型請改 person.html -->\n<html lang="zh-Hant" data-member="${esc(id)}">`)
     .replace('<meta charset="UTF-8">', () => '<meta charset="UTF-8">\n  <base href="../../"><!-- 頁面在 members/<id>/ 裡：css、js、圖片、資料檔都從網站根目錄讀 -->')
     .replace("<title>成員介紹</title>", () => `<title>${esc(title)}</title>`)
-    .replace(/<meta name="description" content="1987 Team 成員介紹">(<!--.*?-->)?/, () => `<meta name="description" content="${esc(desc)}">\n  <link rel="canonical" href="${esc(url)}">\n  <meta property="og:site_name" content="${esc(site.title || "1987 Team")}">`)
+    .replace(/<meta name="description" content="1987 Team 成員介紹">(<!--.*?-->)?/, () => `<meta name="description" content="${esc(desc)}">\n  <link rel="canonical" href="${esc(url)}">\n  <meta property="og:site_name" content="${esc(site.title || "1987 Team")}">${ogImage ? `\n  <meta property="og:image" content="${esc(abs(ogImage))}">` : ""}`)
     .replace('<main id="profile"></main>', () => `<main id="profile">\n    ${body}\n  </main>`)
     .replace('<script src="js/data.js', () => `<script>window.PROFILES_DATA = ${PROFILES_INLINE};</script><!-- 成員資料直接寫在頁面裡：搜尋引擎執行 JS 時不一定讀得到 data/profiles.json -->\n  <script src="js/data.js`);
 
   fs.mkdirSync(path.join(ROOT, "members", id), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "members", id, "index.html"), html);
-  out.push(id);
+  out.push({ id, images: images.map((im) => abs(im.src)) });
 }
 
 /* 清掉已經不在名冊裡的成員資料夾，以及舊版的 member-<id>.html */
 if (fs.existsSync(path.join(ROOT, "members"))) fs.readdirSync(path.join(ROOT, "members")).forEach((d) => {
-  if (!out.includes(d)) { fs.rmSync(path.join(ROOT, "members", d), { recursive: true, force: true }); console.log(`刪除 members/${d}/（名冊裡已經沒有這位成員）`); }
+  if (!out.some((m) => m.id === d)) { fs.rmSync(path.join(ROOT, "members", d), { recursive: true, force: true }); console.log(`刪除 members/${d}/（名冊裡已經沒有這位成員）`); }
 });
 fs.readdirSync(ROOT).filter((f) => /^member-.+\.html$/.test(f)).forEach((f) => { fs.unlinkSync(path.join(ROOT, f)); console.log(`刪除舊版 ${f}`); });
 
-/* sitemap.xml：首頁＋每位成員的頁面 */
-const urls = [SITE_URL, ...out.map((id) => `${SITE_URL}members/${id}/`)];
+/* sitemap.xml：首頁＋每位成員的頁面，成員頁附上頁面裡的圖片（給 Google 圖片搜尋） */
+const xml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const entries = [`  <url><loc>${SITE_URL}</loc></url>`, ...out.map((m) =>
+  `  <url><loc>${SITE_URL}members/${m.id}/</loc>${[...new Set(m.images)].map((src) => `<image:image><image:loc>${xml(src)}</image:loc></image:image>`).join("")}</url>`)];
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join("\n")}\n</urlset>\n`);
 
-console.log(`產生 ${out.length} 個成員頁：${out.map((id) => `members/${id}/`).join("、")}，並更新 sitemap.xml`);
+console.log(`產生 ${out.length} 個成員頁：${out.map((m) => `members/${m.id}/`).join("、")}，並更新 sitemap.xml`);

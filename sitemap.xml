@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://mu-mogusa.github.io/1987-Team/</loc></url>
-  <url><loc>https://mu-mogusa.github.io/1987-Team/members/momu/</loc></url>
-  <url><loc>https://mu-mogusa.github.io/1987-Team/members/yeee/</loc></url>
-  <url><loc>https://mu-mogusa.github.io/1987-Team/members/liwei/</loc></url>
-  <url><loc>https://mu-mogusa.github.io/1987-Team/members/after/</loc></url>
-  <url><loc>https://mu-mogusa.github.io/1987-Team/members/mrmoon/</loc></url>
+  <url><loc>https://mu-mogusa.github.io/1987-Team/members/momu/</loc><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/member/mogusa-full.webp</image:loc></image:image><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/member/mogusa.webp</image:loc></image:image><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/topics/magic-grad-adventure.png</image:loc></image:image><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/topics/pet-cafe.png</image:loc></image:image><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/topics/inkpela.webp</image:loc></image:image><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/topics/uploads/momu-1797760969262.webp</image:loc></image:image></url>
+  <url><loc>https://mu-mogusa.github.io/1987-Team/members/yeee/</loc><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/member/uploads/yeee-full-1797608295233.webp</image:loc></image:image><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/member/yeee.webp</image:loc></image:image><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/topics/magic-grad-adventure.png</image:loc></image:image><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/topics/uploads/yeee-1797769031741.webp</image:loc></image:image><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/topics/uploads/yeee-1797787103503.webp</image:loc></image:image></url>
+  <url><loc>https://mu-mogusa.github.io/1987-Team/members/liwei/</loc><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/member/uploads/liwei-full-1797523475381.webp</image:loc></image:image><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/member/liwei.webp</image:loc></image:image></url>
+  <url><loc>https://mu-mogusa.github.io/1987-Team/members/after/</loc><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/member/after.webp</image:loc></image:image></url>
+  <url><loc>https://mu-mogusa.github.io/1987-Team/members/mrmoon/</loc><image:image><image:loc>https://mu-mogusa.github.io/1987-Team/images/member/mrmoon.webp</image:loc></image:image></url>
 </urlset>
