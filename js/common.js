@@ -41,6 +41,7 @@ const L = (o, k) => (o && o[LANG] && o[LANG][k] != null) ? o[LANG][k] : (o ? o[k
 /* 成員的名字、英文名統一讀 data/profiles.json，讀到後寫回 SITE_DATA.staff（首頁名冊、作者標籤、個人頁都用同一份） */
 const PROFILES = fetch("data/profiles.json", { cache: "no-cache" })
   .then((r) => r.json())
+  .catch(() => fetch("data/profiles.json").then((r) => r.json()))   // 第一次沒讀到就再試一次（搜尋引擎執行 JS 時偶爾會讀取失敗）
   .catch((e) => { console.error("讀不到 data/profiles.json", e); return {}; })
   .then((all) => {
     (SITE_DATA.staff || []).forEach((p) => {

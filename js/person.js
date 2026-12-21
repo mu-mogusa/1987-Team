@@ -48,9 +48,11 @@
   const quote = blank(L(prof, "quote")) ? "" : L(prof, "quote"), bioText = L(prof, "story") || [];
   const story = (Array.isArray(bioText) ? bioText : [bioText]).filter((s) => !blank(s));
   const name = L(prof, "name") || p.name || "", enName = L(prof, "enName") || p.enName || "";   /* 名字、英文名：JSON 裡獨立的欄位，不放在紙條 */
-  document.title = `${name}｜${site.title || ""}`;
-  /* 搜尋結果的內文（meta description）：名字＋英文名、成員的話、作品名、背景故事，整段不截斷 */
-  {
+  /* 標題和搜尋結果的內文（meta description）：名字＋英文名、成員的話、作品名、背景故事，整段不截斷
+     members/<id>/ 的中文版已經由 tools/build-members.js 寫好，不再改；只有切到英文、日文才換成翻譯。
+     資料沒讀到（名字是空的）時也不改，避免把寫好的標題和內文蓋成空白 */
+  if (name && (!staticId || LANG !== "zh")) {
+    document.title = `${name}｜${site.title || ""}`;
     const works = topics.filter((t) => Array.isArray(t.author) && t.author.includes(p.id)).map((t) => `《${L(t, "title")}》`).join("、");
     const desc = [
       `${name}${enName && enName !== name ? `（${enName}）` : ""}，${site.title || ""} 成員。`,
@@ -169,6 +171,7 @@
   };
   const listHtml = (list) => list.length ? list.map(workBlock).join("") : `<div class="topic works-empty"><p>${esc(T("empty"))}</p></div>`;
 
+  const seo = root.querySelector(".p-static");   // members/<id>/ 裡給搜尋引擎讀的文字：畫完版面後放回去
   const mq = `<span class="mq-solid">${esc(name)}</span><span class="mq-star">✦</span>`
            + (enName ? `<span class="mq-outline">${esc(enName)}</span><span class="mq-star">✦</span>` : "");   // 頂端紙膠帶跑馬燈：名字 ✦ 英文名 ✦
   root.innerHTML = `
@@ -206,6 +209,7 @@
       </div>
       <div class="topics" id="works" role="tabpanel" aria-labelledby="tab-0">${listHtml(filters[0].list)}</div>
     </section>` : ""}`;   /* 一件作品都沒有：書籤和作品區整塊不顯示 */
+  if (seo) root.appendChild(seo);
 
   /* 過濾標籤：點書籤或用左右鍵，下方作品淡出、換成該分類再淡入 */
   const tabs = [...root.querySelectorAll(".tab")];
