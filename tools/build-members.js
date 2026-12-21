@@ -28,9 +28,11 @@ const staff = data.staff || [];
 const profiles = JSON.parse(read("data/profiles.json"));
 const topics = JSON.parse(read("data/topics.json"));
 const template = read("person.html");
+/* 寫進頁面的成員資料：拿掉給人看的 _說明，< 轉成 \u003c 避免提早結束 <script> */
+const PROFILES_INLINE = JSON.stringify(Object.fromEntries(Object.entries(profiles).filter(([k]) => !k.startsWith("_")))).replace(/</g, "\\u003c");
 
 /* 確定版型裡有要替換的地方，沒有就停下來，避免產生壞掉的頁面 */
-const MARKS = ['<html lang="zh-Hant">', "<title>成員介紹</title>", '<meta name="description" content="1987 Team 成員介紹">', '<main id="profile"></main>'];
+const MARKS = ['<html lang="zh-Hant">', "<title>成員介紹</title>", '<meta name="description" content="1987 Team 成員介紹">', '<main id="profile"></main>', '<script src="js/data.js'];
 MARKS.forEach((m) => { if (!template.includes(m)) throw new Error(`person.html 裡找不到「${m}」，請檢查版型`); });
 
 const out = [];
@@ -66,11 +68,12 @@ for (const p of staff) {
   ].filter(Boolean).join("\n");
 
   const html = template
-    .replace('<html lang="zh-Hant">', `<!-- 這個檔案是 tools/build-members.js 自動產生的，不要直接修改：要改內容請改 data/profiles.json，要改版型請改 person.html -->\n<html lang="zh-Hant" data-member="${esc(id)}">`)
-    .replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  <base href="../../"><!-- 頁面在 members/<id>/ 裡：css、js、圖片、資料檔都從網站根目錄讀 -->')
-    .replace("<title>成員介紹</title>", `<title>${esc(title)}</title>`)
-    .replace(/<meta name="description" content="1987 Team 成員介紹">(<!--.*?-->)?/, `<meta name="description" content="${esc(desc)}">\n  <link rel="canonical" href="${esc(url)}">\n  <meta property="og:site_name" content="${esc(site.title || "1987 Team")}">`)
-    .replace('<main id="profile"></main>', `<main id="profile">\n    ${body}\n  </main>`);
+    .replace('<html lang="zh-Hant">', () => `<!-- 這個檔案是 tools/build-members.js 自動產生的，不要直接修改：要改內容請改 data/profiles.json，要改版型請改 person.html -->\n<html lang="zh-Hant" data-member="${esc(id)}">`)
+    .replace('<meta charset="UTF-8">', () => '<meta charset="UTF-8">\n  <base href="../../"><!-- 頁面在 members/<id>/ 裡：css、js、圖片、資料檔都從網站根目錄讀 -->')
+    .replace("<title>成員介紹</title>", () => `<title>${esc(title)}</title>`)
+    .replace(/<meta name="description" content="1987 Team 成員介紹">(<!--.*?-->)?/, () => `<meta name="description" content="${esc(desc)}">\n  <link rel="canonical" href="${esc(url)}">\n  <meta property="og:site_name" content="${esc(site.title || "1987 Team")}">`)
+    .replace('<main id="profile"></main>', () => `<main id="profile">\n    ${body}\n  </main>`)
+    .replace('<script src="js/data.js', () => `<script>window.PROFILES_DATA = ${PROFILES_INLINE};</script><!-- 成員資料直接寫在頁面裡：搜尋引擎執行 JS 時不一定讀得到 data/profiles.json -->\n  <script src="js/data.js`);
 
   fs.mkdirSync(path.join(ROOT, "members", id), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "members", id, "index.html"), html);
